@@ -1,0 +1,83 @@
+{
+  "borrowborne-puzzle": {
+    "width": 2200,
+    "height": 1440,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "chonkgene-family": {
+    "width": 1608,
+    "height": 508,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "chonkgene-hero": {
+    "width": 992,
+    "height": 264,
+    "video": true
+  },
+  "chonkgene-pond": {
+    "width": 992,
+    "height": 214,
+    "video": true
+  },
+  "dotfiles-list": {
+    "width": 2160,
+    "height": 1280,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "gamegene-window": {
+    "width": 2000,
+    "height": 1360,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "glassblock-popup": {
+    "width": 544,
+    "height": 542,
+    "widths": [
+      480,
+      544
+    ]
+  },
+  "graphicgene-editor": {
+    "width": 2560,
+    "height": 1600,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "reelgene-window": {
+    "width": 1720,
+    "height": 1200,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "walkergene-logo": {
+    "width": 1524,
+    "height": 1102,
+    "widths": [
+      480,
+      960,
+      1524
+    ]
+  }
+}

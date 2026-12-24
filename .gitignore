@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+
+# next
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# tests
+test-results/
+playwright-report/
+blob-report/
+
+# python
+__pycache__/
+.venv/
+.pytest_cache/
+
+# rust
+target/
+
+# env and local
+.env
+.env.*
+!.env.example
+.DS_Store
+.vscode/
+.idea/

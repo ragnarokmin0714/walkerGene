@@ -1,0 +1,342 @@
+{
+  "site": {
+    "name": "行者基因博物館",
+    "wordmark": "WalkerGene",
+    "description": "一個人的數位博物館。自己寫的遊戲、編輯器、桌面寵物和工具都收在這裡，有些可以直接玩。"
+  },
+  "nav": {
+    "label": "主選單",
+    "skip": "跳到主要內容",
+    "home": "入口",
+    "works": "作品",
+    "early": "早期作品",
+    "data": "數據室",
+    "lab": "特效室",
+    "open": "開啟選單",
+    "close": "關閉選單",
+    "language": "English",
+    "lightsOn": "開燈，換成日間館",
+    "lightsOff": "關燈，換成夜間館",
+    "motionOn": "播放動態效果",
+    "motionOff": "停止動態效果"
+  },
+  "home": {
+    "title": "我做的東西，都收在這裡",
+    "lead": "遊戲、編輯器、桌面寵物，還有幾件自己每天在用的工具。每件都有說明、年份和規模；標著「可以玩」的，打開網頁就能用。",
+    "collection": "館藏",
+    "playable": "可以玩",
+    "globe": "會轉動的金色球體，七個編號的節點是七件館藏。可以拖曳轉動，節點的內容和旁邊的清單相同。",
+    "globeHint": "拖曳可以轉動，點編號進去看",
+    "fixes": "修正 {count} 次",
+    "planTitle": "館內平面圖",
+    "planLead": "四個展區，排成舊標誌上那四個六角形的樣子。",
+    "latest": "最近一次提交：{name}，{date}",
+    "sign": {
+      "welcome": "歡迎光臨行者基因博物館",
+      "hours": "全年無休，免門票",
+      "playable": "現在就能玩：{names}",
+      "busiest": "這週最忙的是 {name}，提交 {count} 次",
+      "effects": "特效室有 {count} 件特效，每一件都能調",
+      "separator": "。"
+    }
+  },
+  "halls": {
+    "works": "七件館藏，照原站的樣子掛在展架上。",
+    "early": "2018 年的團隊專題、第一個個人網站，還有它們留下了什麼。",
+    "data": "每個專案寫了幾行、改了幾次，從 Git 紀錄實際數出來。",
+    "lab": "館裡的動態效果，一件一件拆開，可以自己調。"
+  },
+  "works": {
+    "title": "作品",
+    "lead": "每一件都是從零寫起、自己在用的東西。",
+    "filter": "分類",
+    "all": "全部",
+    "kinds": {
+      "play": "好玩的",
+      "make": "創作用的",
+      "tool": "工具"
+    },
+    "count": "{count, plural, other {# 件}}"
+  },
+  "work": {
+    "back": "回作品廳",
+    "medium": "媒材",
+    "period": "期間",
+    "size": "規模",
+    "lines": "{count, number} 行程式",
+    "commits": "{count, number} 次提交",
+    "tests": "{count, number} 個自動測試",
+    "releases": "{count, number} 個版本，最新 {latest}",
+    "accession": "編號",
+    "details": "細看",
+    "try": "就在這裡試試",
+    "tryTitle": "{name}（內嵌畫面）",
+    "tryStart": "開始",
+    "tryWarning": "按下開始才會連到 {host}。",
+    "openTab": "在新分頁打開",
+    "source": "原始碼",
+    "previous": "上一件",
+    "next": "下一件"
+  },
+  "early": {
+    "title": "早期作品",
+    "lead": "這座博物館不是第一版。往前數，還有三代。"
+  },
+  "chaser": {
+    "title": "Chaser 特務裝備店",
+    "lead": "2018 年 12 月，七個人的團隊專題。這一頁照著當年的「關於我們」重做。",
+    "historyTitle": "組織沿革",
+    "history": "英國軍情六處，又稱 MI6。1930 到 1940 年代，它在歐洲、南美洲和部分亞洲地區從事諜報任務。其中負責研發特務工具的單位 Chaser，因為發明了不實用的工具「箱神」而遭到放逐。離開之後，他們漂流到東亞，為了謀生，繼續在地下研發特務工具，在黑市裡販售。",
+    "historyNote": "以上是當年寫的虛構背景。",
+    "serviceTitle": "服務項目",
+    "services": {
+      "customize": "裝備客製",
+      "market": "裝備商城",
+      "gallery": "特務藝廊"
+    },
+    "closed": "已歇業",
+    "agentsTitle": "成員檔案",
+    "agentsLead": "照特務的規矩，姓名和編號都塗掉了，只留下各自負責的部分。",
+    "agent": "特務 {code}",
+    "name": "姓名",
+    "redacted": "已塗銷",
+    "duty": "負責",
+    "inception": "到職",
+    "inceptionDate": "2018 年 7 月 31 日",
+    "seal": "極機密",
+    "back": "回早期作品"
+  },
+  "data": {
+    "title": "數據室",
+    "lead": "這些數字由一支 Python 程式直接從每個專案的 Git 紀錄數出來，統計到 {date}。",
+    "linesUnit": "目前的行數，不含空行。",
+    "growthTitle": "程式碼怎麼長出來的",
+    "growthLead": "每週淨增的行數（含空行），一路加總。拖曳圖表或下面的滑桿，可以看任何一週。",
+    "weeklyTitle": "每週提交",
+    "weeklyLead": "一格是一週，越亮代表提交越多。",
+    "kindsTitle": "都在做什麼",
+    "kindsLead": "依提交訊息的開頭分類。",
+    "languagesTitle": "用什麼寫",
+    "tableTitle": "逐件數字",
+    "project": "專案",
+    "commits": "提交",
+    "lines": "行數",
+    "tests": "測試",
+    "releases": "版本",
+    "testsNote": "測試只數得到單元測試；dotfiles 用 shell 腳本測試，所以顯示為「—」。",
+    "kinds": {
+      "feat": "新功能",
+      "fix": "修正",
+      "docs": "文件",
+      "test": "測試",
+      "other": "其他"
+    },
+    "weeklySummary": "{weeks} 週，共 {count, number} 次",
+    "weekCount": "{date} 那週：{count, number} 次",
+    "week": "{date}那週",
+    "weekSlider": "選擇週",
+    "total": "合計",
+    "few": "少",
+    "many": "多",
+    "times": " 次",
+    "linesTotal": "目前總共有幾行程式",
+    "linesTotalLabel": "{count, number} 行程式",
+    "sphere": "球上的每個點是一次提交，共 {count, number} 個。",
+    "studioTitle": "工作室",
+    "studioLead": "一個專案一間房。三台螢幕連起來是最近 12 週的提交，各自以最忙的一週為滿格；這週有動工的房間亮著燈，接線也通著電。",
+    "studioLatest": "這週的提交",
+    "studioRing": "每間房的接線都通到中央的刻度環，這週有動工的那幾條有光點流動。",
+    "roomUnit": "近 {weeks} 週",
+    "roomLive": "這週 {count} 次",
+    "roomQuiet": "上次 {date}"
+  },
+  "lab": {
+    "title": "特效室",
+    "lead": "館裡的動態效果都拆成獨立元件，這裡一次播放一件。每件都能調參數，換一個種子就是另一張圖。",
+    "seed": "種子",
+    "newSeed": "換一個種子",
+    "reset": "還原",
+    "failed": "這個瀏覽器畫不出這個特效。",
+    "usage": {
+      "show": "這組設定的程式碼",
+      "copy": "複製",
+      "copied": "已複製",
+      "selected": "已選取，請自行複製"
+    },
+    "effects": {
+      "orbitGlobe": {
+        "name": "軌道球",
+        "text": "金色核心、三圈環架，和一張會自己重新接線的網路。可以拖曳轉動。入口用的就是它。"
+      },
+      "metaballs": {
+        "name": "融球",
+        "text": "互相吸附的顆粒球，靠近時會融在一起。每個像素都由顯示卡即時計算。"
+      },
+      "flowLines": {
+        "name": "匯流線",
+        "text": "一束線從左邊的節點鼓起，再收進右邊的節點，光點沿著線跑。"
+      },
+      "neuralSphere": {
+        "name": "神經球",
+        "text": "一千多個節點鋪成的球，脈衝在節點之間傳遞，偶爾甩出一條訊號線。"
+      },
+      "dropHistogram": {
+        "name": "落點分布",
+        "text": "光點掉進自己的格子，撞到時那一格閃一下。兩條虛線是左右兩邊各自的平均。"
+      },
+      "randomWalker": {
+        "name": "隨機漫步者",
+        "text": "每一步往上還是往下都由擲骰子決定。左邊是走過的路，右邊是停在線上方的機會：剩下的步數越少，曲線越陡。"
+      },
+      "contourCloud": {
+        "name": "等高線雲",
+        "text": "幾百個點沿著對角線聚成一團，外圈的等高線緩慢起伏，幾個圓圈跟著呼吸。"
+      },
+      "heatField": {
+        "name": "熱區",
+        "text": "幾團熱源散在方格上，各自忽明忽暗，靠近的格子由藍轉黃。一條線從左上慢慢走到右下。"
+      },
+      "sparkFlight": {
+        "name": "飛行火花",
+        "text": "光點拖著尾巴飛到圓圈上。圓圈發亮，花幾秒冷卻，位置也跟著移一點。"
+      },
+      "followRibbon": {
+        "name": "追隨線",
+        "text": "粉色的線永遠慢綠色的線幾步。綠線在上面時，中間填成綠色；在下面時填成紅色。"
+      },
+      "tideGauge": {
+        "name": "潮差",
+        "text": "白線是走勢，黃線是慢半拍的平均。下面的潮水是兩者的差：白線在上是綠潮，在下是紅潮。"
+      },
+      "ghostPaths": {
+        "name": "平行路線",
+        "text": "背景的淡線是另外幾十種走法。四條亮線是正在走的這一次，走到盡頭就重新出發。"
+      },
+      "glowArea": {
+        "name": "發光走勢",
+        "text": "綠色是一路賺賠下來的總額，線頭一明一暗。黃線是最近的勝率，虛線是打平需要的勝率。數字是模擬的。"
+      },
+      "candles": {
+        "name": "K 線",
+        "text": "一根蠟燭是一段時間的起落，綠漲紅跌。紫色的帶子是平常的範圍，最右邊那根還在跳動。價格是模擬的。"
+      },
+      "depthWalls": {
+        "name": "買賣牆",
+        "text": "左邊是想買的，右邊是想賣的，離中間越遠疊得越高。方塊標出特別大的一筆，看起來像一道牆。"
+      },
+      "priceLadder": {
+        "name": "報價梯",
+        "text": "黃線是市場價格，白色箭頭是自己的估價。估價比較高的時候，中間那一段會亮起來。價格是模擬的。"
+      },
+      "runSteps": {
+        "name": "連勝階梯",
+        "text": "贏一次往上一階，輸一次往下一階。右邊數的是連贏或連輸幾次，各發生過幾回。"
+      },
+      "lagBars": {
+        "name": "對位長條",
+        "text": "把兩條線前後錯開來比，每一種錯法有一根長條，越高越像。黃色是最像的那一格，也就是第二條線慢了幾步。"
+      },
+      "linkMatrix": {
+        "name": "相關矩陣",
+        "text": "每一格是兩項東西有多像，越像越亮。白框輪流停在每一對上。"
+      },
+      "phaseFan": {
+        "name": "相位扇",
+        "text": "從左邊一點張開的扇形，中間的亮帶來回移動，四個點在裡面漂。"
+      },
+      "pinchRibbon": {
+        "name": "束口帶",
+        "text": "一條帶子上下起伏，束緊的地方慢慢往左移。"
+      },
+      "echoLines": {
+        "name": "回聲線",
+        "text": "線往前走，剛剛的樣子一層一層留在後面，越久越淡。"
+      },
+      "wireRing": {
+        "name": "接線盤",
+        "text": "四周的插座用曲線接到中央的刻度環，光點沿著線流進去；指針附近的刻度會拉長、發亮。"
+      },
+      "hexRadar": {
+        "name": "六角雷達",
+        "text": "三層六邊形各自起伏，一根指針在裡面轉。六個角可以接上六項資料。"
+      },
+      "signalGrid": {
+        "name": "訊號牆",
+        "text": "新的格子從右邊進來，把舊的一格一格往左推。大多是灰的，有些亮黃，極少數是粉紅。"
+      },
+      "chargeBar": {
+        "name": "充能條",
+        "text": "亮帶一直往前掃，掃到目前的進度為止。進度改變時，長條會慢慢追上去。"
+      },
+      "typewriter": {
+        "name": "打字機",
+        "text": "一個字一個字打出來。打完一段停一下，再換下一段。畫面滿了就往上捲。"
+      },
+      "rollingNumber": {
+        "name": "滾輪數字",
+        "text": "只有變了的那幾位會滾，沒變的留在原地。"
+      },
+      "pixelNumber": {
+        "name": "點陣數字",
+        "text": "先把數字縮到很小，只留全亮和全暗的點，再放大。數據室的總行數用的就是它。"
+      },
+      "ledSign": {
+        "name": "跑馬燈",
+        "text": "文字先變成點陣，再一顆燈一顆燈往左走。門口那塊看板用的就是它。"
+      }
+    },
+    "choose": "選擇特效",
+    "sliders": {
+      "nodes": "節點數",
+      "balls": "球數",
+      "hue": "色相",
+      "speed": "速度",
+      "lines": "線數",
+      "motes": "光點數",
+      "value": "數字",
+      "bins": "格數",
+      "points": "點數",
+      "rings": "圓圈數",
+      "lag": "落後幾秒",
+      "spread": "張開程度",
+      "echoes": "回聲層數",
+      "steps": "每秒步數",
+      "blobs": "熱源數",
+      "cells": "橫向格數",
+      "wires": "接線數",
+      "pointer": "指針角度",
+      "sway": "起伏幅度",
+      "gain": "放大倍率",
+      "ghosts": "淡線數",
+      "candles": "蠟燭數",
+      "rows": "列數",
+      "columns": "欄數",
+      "lamps": "直向燈數",
+      "chance": "勝率",
+      "level": "進度",
+      "shift": "落後幾步",
+      "noise": "雜訊",
+      "count": "次數",
+      "walls": "每邊幾道牆",
+      "size": "幾項",
+      "pinches": "束緊幾處",
+      "targets": "圓圈數",
+      "volley": "一次最多幾顆",
+      "cps": "每秒幾個字",
+      "pace": "每秒加多少"
+    }
+  },
+  "footer": {
+    "hours": "全年無休，免門票。",
+    "colophon": "這裡沒有追蹤程式。只有在你按下「開始」試玩時，才會連到那件作品自己的網站。",
+    "source": "GitHub"
+  },
+  "entry": {
+    "choose": "選擇語言"
+  },
+  "notFound": {
+    "title": "這裡沒有展品",
+    "text": "網址可能打錯了，或是展品已經換到別的展區。",
+    "home": "回到入口"
+  }
+}

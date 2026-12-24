@@ -1,0 +1,24 @@
+name: Audit
+
+# 新公布的漏洞不該擋住不相關的修改，所以和 CI 分開，每週檢查一次
+on:
+  schedule:
+    - cron: '20 1 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  npm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: client/package.json
+      - run: pnpm audit --prod --audit-level=high
+        working-directory: client

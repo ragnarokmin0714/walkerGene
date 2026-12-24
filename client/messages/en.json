@@ -1,0 +1,342 @@
+{
+  "site": {
+    "name": "WalkerGene Museum",
+    "wordmark": "WalkerGene",
+    "description": "One person’s digital museum. Home-made games, editors, desktop pets and tools, all kept here, some of them playable on the spot."
+  },
+  "nav": {
+    "label": "Main menu",
+    "skip": "Skip to the main content",
+    "home": "Entrance",
+    "works": "Works",
+    "early": "Early works",
+    "data": "Data room",
+    "lab": "Effects lab",
+    "open": "Open the menu",
+    "close": "Close the menu",
+    "language": "中文",
+    "lightsOn": "Lights on: day museum",
+    "lightsOff": "Lights off: night museum",
+    "motionOn": "Play the animations",
+    "motionOff": "Stop the animations"
+  },
+  "home": {
+    "title": "Everything I have made is kept here",
+    "lead": "Games, editors, desktop pets, and a few tools I use every day. Each comes with a description, its dates and its size. The ones marked “playable” run right in the browser.",
+    "collection": "The collection",
+    "playable": "playable",
+    "globe": "A turning golden globe. Its seven numbered nodes are the seven works in the collection. Drag to turn it; the nodes match the list beside it.",
+    "globeHint": "Drag to turn it, press a number to go in",
+    "fixes": "{count} fixes",
+    "planTitle": "Floor plan",
+    "planLead": "Four halls, laid out like the four hexagons of the old logo.",
+    "latest": "Latest commit: {name}, {date}",
+    "sign": {
+      "welcome": "Welcome to the WalkerGene Museum",
+      "hours": "Open every day, admission free",
+      "playable": "Play right now: {names}",
+      "busiest": "Busiest this week: {name}, {count} commits",
+      "effects": "{count} effects in the lab, every one adjustable",
+      "separator": ". "
+    }
+  },
+  "halls": {
+    "works": "Seven works, hung on shelves the way the first site did it.",
+    "early": "A team project from 2018, the first personal site, and what they left behind.",
+    "data": "How much was written and how often it changed, counted from each Git history.",
+    "lab": "The moving pieces of this museum, taken apart one by one, yours to adjust."
+  },
+  "works": {
+    "title": "Works",
+    "lead": "Each one was written from scratch and is in use.",
+    "filter": "Category",
+    "all": "All",
+    "kinds": {
+      "play": "For fun",
+      "make": "For making things",
+      "tool": "Tools"
+    },
+    "count": "{count, plural, one {# work} other {# works}}"
+  },
+  "work": {
+    "back": "Back to the works hall",
+    "medium": "Medium",
+    "period": "Period",
+    "size": "Size",
+    "lines": "{count, number} lines of code",
+    "commits": "{count, number} commits",
+    "tests": "{count, number} automated tests",
+    "releases": "{count, number} releases, latest {latest}",
+    "accession": "Accession no.",
+    "details": "Look closer",
+    "try": "Try it right here",
+    "tryTitle": "{name} (embedded)",
+    "tryStart": "Start",
+    "tryWarning": "It connects to {host} only after you press start.",
+    "openTab": "Open in a new tab",
+    "source": "Source code",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "early": {
+    "title": "Early works",
+    "lead": "This museum is not the first version. Three came before it."
+  },
+  "chaser": {
+    "title": "Chaser, purveyor of spy equipment",
+    "lead": "December 2018, a team project by seven people. This page is rebuilt from their “About us”.",
+    "historyTitle": "History",
+    "history": "Britain’s Military Intelligence, Section 6, or MI6. In the 1930s and 1940s it ran operations in Europe, South America and parts of Asia. Chaser, the unit in charge of developing its gadgets, was cast out for inventing something nobody could use: the “Box God”. They drifted to East Asia and, to make a living, went on developing spy tools underground and selling them on the black market.",
+    "historyNote": "Fiction, as written by the team at the time.",
+    "serviceTitle": "Services",
+    "services": {
+      "customize": "Custom gear",
+      "market": "Equipment shop",
+      "gallery": "Agent gallery"
+    },
+    "closed": "Closed down",
+    "agentsTitle": "Personnel files",
+    "agentsLead": "By the rules of the trade, names and numbers are blacked out. Only what each person was responsible for remains.",
+    "agent": "Agent {code}",
+    "name": "Name",
+    "redacted": "Redacted",
+    "duty": "Duty",
+    "inception": "Joined",
+    "inceptionDate": "31 July 2018",
+    "seal": "Top secret",
+    "back": "Back to early works"
+  },
+  "data": {
+    "title": "Data room",
+    "lead": "A Python script counts these straight from the Git history of each project, up to {date}.",
+    "linesUnit": "Lines as they stand, not counting blank ones.",
+    "growthTitle": "How the code grew",
+    "growthLead": "Net lines added each week, blank ones included, summed up. Drag on the chart or use the slider to see any week.",
+    "weeklyTitle": "Commits per week",
+    "weeklyLead": "One square is one week; the brighter, the more commits.",
+    "kindsTitle": "What the work was",
+    "kindsLead": "Sorted by how each commit message begins.",
+    "languagesTitle": "Written in",
+    "tableTitle": "Work by work",
+    "project": "Project",
+    "commits": "Commits",
+    "lines": "Lines",
+    "tests": "Tests",
+    "releases": "Releases",
+    "testsNote": "Only unit tests are counted. dotfiles is tested by shell scripts, so it shows “—”.",
+    "kinds": {
+      "feat": "Features",
+      "fix": "Fixes",
+      "docs": "Docs",
+      "test": "Tests",
+      "other": "Other"
+    },
+    "weeklySummary": "{count, number} in {weeks} weeks",
+    "weekCount": "Week of {date}: {count, number}",
+    "week": "week of {date}",
+    "weekSlider": "Choose a week",
+    "total": "Total",
+    "few": "few",
+    "many": "many",
+    "times": " commits",
+    "linesTotal": "Lines of code, all together",
+    "linesTotalLabel": "{count, number} lines of code",
+    "sphere": "Each point on the sphere is one commit, {count, number} in all.",
+    "studioTitle": "The studio",
+    "studioLead": "One room per project. Read across its three screens for the last 12 weeks of commits, scaled to that project’s busiest week. Rooms with work this week have the lights on and sparks in the wire.",
+    "studioLatest": "commits this week",
+    "studioRing": "Every room is wired to the dial in the middle. Sparks run along the wires of rooms with work this week.",
+    "roomUnit": "in {weeks} weeks",
+    "roomLive": "{count} this week",
+    "roomQuiet": "Last: {date}"
+  },
+  "lab": {
+    "title": "Effects lab",
+    "lead": "Every moving piece in the museum is a separate component, shown here one at a time. Each has settings, and a new seed gives a different picture.",
+    "seed": "Seed",
+    "newSeed": "New seed",
+    "reset": "Reset",
+    "failed": "This browser cannot draw this effect.",
+    "usage": {
+      "show": "Code for these settings",
+      "copy": "Copy",
+      "copied": "Copied",
+      "selected": "Selected, copy it yourself"
+    },
+    "effects": {
+      "orbitGlobe": {
+        "name": "Orbit globe",
+        "text": "A golden core, three gimbal rings and a network that keeps rewiring itself. Drag to turn it. This is the one at the entrance."
+      },
+      "metaballs": {
+        "name": "Metaballs",
+        "text": "Grainy balls that cling together and melt into one another. The graphics card works out every pixel as you watch."
+      },
+      "flowLines": {
+        "name": "Flow lines",
+        "text": "A bundle of lines swells out of the left node and gathers into the right one, with motes running along it."
+      },
+      "neuralSphere": {
+        "name": "Neural sphere",
+        "text": "A ball of over a thousand nodes passing pulses to one another, throwing out a signal line now and then."
+      },
+      "dropHistogram": {
+        "name": "Falling histogram",
+        "text": "Each spark drops into its own bin, which flashes when it lands. The two dashed lines are the averages of the left and right sides."
+      },
+      "randomWalker": {
+        "name": "Random walker",
+        "text": "A roll of the dice decides whether each step goes up or down. On the left, the path so far; on the right, the chance of ending above the line, a curve that steepens as the steps run out."
+      },
+      "contourCloud": {
+        "name": "Contour cloud",
+        "text": "Hundreds of points gather along a diagonal. The contour lines around them ripple slowly, and a few rings breathe in and out."
+      },
+      "heatField": {
+        "name": "Heat field",
+        "text": "A few sources of heat pulse on a grid, each at its own pace, turning nearby cells from blue to yellow while a line makes its way from top left to bottom right."
+      },
+      "sparkFlight": {
+        "name": "Spark flight",
+        "text": "Sparks fly to the circles, trailing light. A circle that is hit glows, cools over a few seconds and shifts a little."
+      },
+      "followRibbon": {
+        "name": "Follow ribbon",
+        "text": "The pink line always trails the green one by a few steps. The gap fills green while the green line is on top, red while it is below."
+      },
+      "tideGauge": {
+        "name": "Tide gauge",
+        "text": "The white line wanders, and the yellow one is its average, always half a beat late. The tide below is the gap between them: green while white is on top, red while it is below."
+      },
+      "ghostPaths": {
+        "name": "Parallel paths",
+        "text": "The faint lines are dozens of other ways it could have gone. The four bright ones are this attempt, which starts over whenever it reaches the end."
+      },
+      "glowArea": {
+        "name": "Glowing trend",
+        "text": "Green is the running total of wins and losses, with a head that pulses. Yellow is the recent win rate; the dashed line is the rate needed to break even. The numbers are simulated."
+      },
+      "candles": {
+        "name": "Candles",
+        "text": "Each candle is one stretch of time, green for a rise and red for a fall. The violet band is the usual range, and the last candle is still moving. The prices are simulated."
+      },
+      "depthWalls": {
+        "name": "Order walls",
+        "text": "Buyers on the left, sellers on the right, piling up with distance from the middle. A square marks an unusually large order, which stands up like a wall."
+      },
+      "priceLadder": {
+        "name": "Price ladder",
+        "text": "The yellow line is the market price and the white arrow is your own estimate. When the estimate is higher, the gap between them lights up. The prices are simulated."
+      },
+      "runSteps": {
+        "name": "Win staircase",
+        "text": "One step up for a win, one step down for a loss. The bars on the right count how often each length of streak came up."
+      },
+      "lagBars": {
+        "name": "Lag bars",
+        "text": "Two lines are compared at every offset, one bar for each: the taller the bar, the closer the match. The yellow bar is the best match, which is how many steps the second line is behind."
+      },
+      "linkMatrix": {
+        "name": "Link matrix",
+        "text": "Each cell shows how alike two things are: the brighter, the closer. The white frame stops at every pair in turn."
+      },
+      "phaseFan": {
+        "name": "Phase fan",
+        "text": "A fan opening from a single point on the left. A bright band sways through the middle while four dots drift inside."
+      },
+      "pinchRibbon": {
+        "name": "Pinch ribbon",
+        "text": "A ribbon ripples while its tight spots drift slowly to the left."
+      },
+      "echoLines": {
+        "name": "Echo lines",
+        "text": "The line moves on and leaves its recent shapes behind, each one fainter than the last."
+      },
+      "wireRing": {
+        "name": "Wire ring",
+        "text": "Sockets around the edge are wired to the dial in the middle, with sparks running in along the curves. The ticks near the pointer stretch and glow."
+      },
+      "hexRadar": {
+        "name": "Hex radar",
+        "text": "Three hexagons ripple at their own pace while a hand sweeps round inside. Each corner can carry one figure."
+      },
+      "signalGrid": {
+        "name": "Signal wall",
+        "text": "New cells come in on the right and push the old ones left. Most are grey, some light up yellow and a rare few turn pink."
+      },
+      "chargeBar": {
+        "name": "Charge bar",
+        "text": "A streak of light keeps sweeping up to the current level. When the level changes, the bar catches up gradually."
+      },
+      "typewriter": {
+        "name": "Typewriter",
+        "text": "Types one character at a time. Pauses after each passage, then starts the next. Scrolls up when the screen is full."
+      },
+      "rollingNumber": {
+        "name": "Rolling number",
+        "text": "Only the digits that changed roll; the rest stay put."
+      },
+      "pixelNumber": {
+        "name": "Pixel number",
+        "text": "The number is drawn tiny, every dot forced fully on or off, then enlarged. The data room shows its total this way."
+      },
+      "ledSign": {
+        "name": "LED sign",
+        "text": "Text is turned into dots, then steps to the left one lamp at a time. The board at the entrance is one of these."
+      }
+    },
+    "choose": "Choose an effect",
+    "sliders": {
+      "nodes": "Nodes",
+      "balls": "Balls",
+      "hue": "Hue",
+      "speed": "Speed",
+      "lines": "Lines",
+      "motes": "Motes",
+      "value": "Number",
+      "bins": "Bins",
+      "points": "Points",
+      "rings": "Rings",
+      "lag": "Seconds behind",
+      "spread": "Spread",
+      "echoes": "Echoes",
+      "steps": "Steps per second",
+      "blobs": "Heat sources",
+      "cells": "Cells across",
+      "wires": "Wires",
+      "pointer": "Pointer angle",
+      "sway": "Sway",
+      "gain": "Gain",
+      "ghosts": "Faint lines",
+      "candles": "Candles",
+      "rows": "Rows",
+      "columns": "Columns",
+      "lamps": "Lamps from top to bottom",
+      "chance": "Win rate",
+      "level": "Level",
+      "shift": "Steps behind",
+      "noise": "Noise",
+      "count": "Rounds",
+      "walls": "Walls per side",
+      "size": "Items",
+      "pinches": "Tight spots",
+      "targets": "Circles",
+      "volley": "Sparks at once, at most",
+      "cps": "Characters per second",
+      "pace": "Added per second"
+    }
+  },
+  "footer": {
+    "hours": "Open every day, admission free.",
+    "colophon": "No trackers here. Only when you press “Start” on a work does the page connect to that work’s own site.",
+    "source": "GitHub"
+  },
+  "entry": {
+    "choose": "Choose a language"
+  },
+  "notFound": {
+    "title": "Nothing on display here",
+    "text": "The address may be mistyped, or the work has moved to another hall.",
+    "home": "Back to the entrance"
+  }
+}

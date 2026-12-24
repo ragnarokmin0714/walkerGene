@@ -1,0 +1,9 @@
+[
+  { "slug": "borrowborne", "path": "~/borrowborne" },
+  { "slug": "graphicgene", "path": "~/graphicgene" },
+  { "slug": "chonkgene", "path": "~/chonkGene" },
+  { "slug": "gamegene", "path": "~/gamegene" },
+  { "slug": "reelgene", "path": "~/reelgene" },
+  { "slug": "glassblock", "path": "~/glassblock" },
+  { "slug": "dotfiles", "path": "~/dotfiles" }
+]

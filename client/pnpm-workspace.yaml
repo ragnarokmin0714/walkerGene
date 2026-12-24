@@ -1,0 +1,9 @@
+# 套件的安裝腳本預設全部擋下，要放行的才列在這裡
+allowBuilds:
+  esbuild: false
+  sharp: false
+  unrs-resolver: false
+  '@parcel/watcher': false
+  '@swc/core': false
+# 新版本發布滿 3 天才安裝，避開剛被植入惡意程式的版本
+minimumReleaseAge: 4320

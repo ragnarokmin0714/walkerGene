@@ -1,0 +1,327 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant still (&:is([data-motion="off"] *));
+
+/*
+ * 日間館：灰泥牆與墨色字。
+ * 展區顏色取自舊標誌：藍、綠、藍綠，加上特效本身的金色。
+ */
+:root {
+  --background: #e9e6de;
+  --foreground: #152023;
+  --card: #f5f3ed;
+  --card-foreground: #152023;
+  --popover: #f5f3ed;
+  --popover-foreground: #152023;
+  --primary: #152023;
+  --primary-foreground: #f5f3ed;
+  --secondary: #dbd7cc;
+  --secondary-foreground: #152023;
+  --muted: #dbd7cc;
+  --muted-foreground: #4f5d5f;
+  --accent: #dbd7cc;
+  --accent-foreground: #152023;
+  --destructive: #a8232f;
+  --border: #152023;
+  --input: #8b9493;
+  --ring: #0d6ea0;
+  --line: rgb(21 32 35 / 18%);
+  --works: #0b6796;
+  --early: #3b7013;
+  --data: #0a6f6b;
+  --lab: #875300;
+  --frame: #fbfaf6;
+  --ledge: #c9c4b6;
+  --frame-shadow: 0 1.1rem 1.6rem -0.9rem rgb(21 32 35 / 55%);
+  --radius: 0.25rem;
+}
+
+/* 夜間館：牆面壓暗，只剩展品發光 */
+.dark {
+  --background: #0b1114;
+  --foreground: #e6ecea;
+  --card: #131b1f;
+  --card-foreground: #e6ecea;
+  --popover: #131b1f;
+  --popover-foreground: #e6ecea;
+  --primary: #e6ecea;
+  --primary-foreground: #0b1114;
+  --secondary: #1d272b;
+  --secondary-foreground: #e6ecea;
+  --muted: #1d272b;
+  --muted-foreground: #94a4a5;
+  --accent: #1d272b;
+  --accent-foreground: #e6ecea;
+  --destructive: #ff7b86;
+  --border: #e6ecea;
+  --input: #5c6b6d;
+  --ring: #1af7cc;
+  --line: rgb(230 236 234 / 16%);
+  --works: #57bdf3;
+  --early: #86cf58;
+  --data: #5fd3ce;
+  --lab: #ffc02e;
+  --frame: #dbe2df;
+  --ledge: #26343a;
+  --frame-shadow: 0 1.1rem 1.6rem -0.7rem rgb(0 0 0 / 90%);
+}
+
+/* 展示櫃：日夜都是暗的，特效才看得清楚 */
+:root {
+  --vitrine: #05090b;
+  --vitrine-line: rgb(230 236 234 / 14%);
+  --hall: var(--foreground);
+}
+
+/* 展區色。暗色展櫃裡要用夜間館的值，所以在 .dark 上重新指定一次 */
+[data-hall="works"],
+[data-hall="works"] .dark {
+  --hall: var(--works);
+}
+
+[data-hall="early"],
+[data-hall="early"] .dark {
+  --hall: var(--early);
+}
+
+[data-hall="data"],
+[data-hall="data"] .dark {
+  --hall: var(--data);
+}
+
+[data-hall="lab"],
+[data-hall="lab"] .dark {
+  --hall: var(--lab);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-line: var(--line);
+  --color-hall: var(--hall);
+  --color-works: var(--works);
+  --color-early: var(--early);
+  --color-data: var(--data);
+  --color-lab: var(--lab);
+  --color-frame: var(--frame);
+  --color-ledge: var(--ledge);
+  --color-vitrine: var(--vitrine);
+  --color-vitrine-line: var(--vitrine-line);
+
+  /* 中文內文用系統字型；標題中文字用子集字型，英文用指標字 */
+  --font-sans: var(--font-inter), "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
+  --font-heading: var(--font-barlow), var(--font-headline-tc), "Noto Serif TC", "Songti TC", serif;
+  --font-mono: var(--font-jetbrains), "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", monospace;
+
+  --shadow-frame: var(--frame-shadow);
+  --ease-wheel: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-tick: tick 1.05s ease-in-out infinite alternate;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+    outline-color: var(--ring);
+  }
+
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    line-height: 1.75;
+    text-autospace: normal;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  :lang(en):is(h1, h2, h3) {
+    font-weight: 700;
+    letter-spacing: -0.005em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--hall);
+    color: var(--background);
+  }
+}
+
+/* 標誌上的六角形，尖端朝左右 */
+@utility hexagon {
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+
+/* 版心：左右留白隨螢幕寬度變化 */
+@utility wall {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+
+/* 只套用版心的左側留白：右半邊要貼齊螢幕邊緣的版面使用（100cqw 是 <main> 的寬度） */
+@utility wall-start {
+  padding-left: calc(max(0px, (100cqw - 88rem) / 2) + clamp(1.25rem, 4vw, 4rem));
+}
+
+/* 捲到時淡入；瀏覽器不支援或停用動態時直接顯示 */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media screen {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+/* 像素框：兩個像素寬的邊線，四個角各缺一階。顏色用 --lamp */
+@utility pixel-frame {
+  position: relative;
+
+  &::before {
+    --edge: linear-gradient(var(--lamp) 0 0);
+
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      var(--edge) 4px 0 / calc(100% - 8px) 2px,
+      var(--edge) 4px 100% / calc(100% - 8px) 2px,
+      var(--edge) 0 4px / 2px calc(100% - 8px),
+      var(--edge) 100% 4px / 2px calc(100% - 8px),
+      var(--edge) 2px 2px / 2px 2px,
+      var(--edge) calc(100% - 2px) 2px / 2px 2px,
+      var(--edge) 2px calc(100% - 2px) / 2px 2px,
+      var(--edge) calc(100% - 2px) calc(100% - 2px) / 2px 2px;
+    background-repeat: no-repeat;
+  }
+}
+
+@utility pixel-glow {
+  &::before {
+    filter: drop-shadow(0 0 5px var(--lamp));
+  }
+}
+
+/* 工作室：房間依 --order 一間一間擺好桌子，螢幕上的長條再一階一階升起 */
+@layer components {
+  .room-floor {
+    background: radial-gradient(circle, #20262b 2.4px, transparent 2.6px) 0 0 / 14px 14px, #15191c;
+    background-clip: content-box, padding-box;
+    transition: opacity 0.4s calc(var(--order) * 0.18s);
+  }
+
+  .room-desk {
+    transition:
+      opacity 0.3s calc(var(--order) * 0.18s),
+      translate 0.45s calc(var(--order) * 0.18s) cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  .room-bar {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    transition: scale 0.6s calc(var(--order) * 0.18s + 0.4s) steps(9);
+  }
+
+  .room-cursor {
+    animation: cursor 1.2s steps(1) infinite;
+  }
+
+  .studio[data-state="waiting"] .room-floor {
+    opacity: 0.35;
+  }
+
+  .studio[data-state="waiting"] .room-desk {
+    opacity: 0;
+    translate: 0 -14px;
+  }
+
+  .studio[data-state="waiting"] .room-bar {
+    scale: 1 0;
+  }
+}
+
+@keyframes cursor {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* 輪盤外圈的刻度輪流伸縮 */
+@keyframes tick {
+  to {
+    scale: 1 1.45;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+/* 篩選作品時只移動畫框，頁面其他部分不要跟著閃 */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[data-motion="off"] *,
+[data-motion="off"] *::before,
+[data-motion="off"] *::after {
+  animation: none !important;
+  transition-delay: 0s !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
