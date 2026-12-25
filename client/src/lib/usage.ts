@@ -6,7 +6,7 @@ const quote = (text: string): string => `'${text.replaceAll('\\', '\\\\').replac
 /** 把值寫成 TypeScript 的字面值；函式和沒給的項目寫不出來，回傳 null */
 function literal(value: unknown, indent: string): string | null {
   if (typeof value === 'string') return quote(value)
-  if (typeof value === 'number') return String(Number(value.toFixed(3)))
+  if (typeof value === 'number') return String(Number(value.toFixed(4)))
   if (typeof value === 'boolean') return String(value)
   if (typeof value !== 'object' || value === null) return null
 

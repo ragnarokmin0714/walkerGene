@@ -41,7 +41,7 @@ function TiltItem({ id, name, distance, panelId, onClick }: TiltItemProps) {
     <button
       aria-controls={panelId}
       aria-selected={isSelected}
-      className="absolute top-1/2 left-0 h-12 w-full cursor-pointer truncate rounded-xl border bg-card px-4 text-left font-medium text-muted-foreground transition-[translate,scale,opacity,background-color,color] duration-600 ease-wheel hover:text-foreground aria-selected:border-hall aria-selected:bg-[color-mix(in_oklab,var(--hall)_32%,var(--card))] aria-selected:text-foreground"
+      className="absolute top-1/2 left-0 h-12 w-full cursor-pointer truncate rounded-xl border bg-card px-3 text-left font-medium text-muted-foreground transition-[translate,scale,opacity,background-color,color] duration-600 ease-wheel hover:text-foreground aria-selected:border-hall aria-selected:bg-[color-mix(in_oklab,var(--hall)_32%,var(--card))] aria-selected:text-foreground"
       id={`tab-${id}`}
       role="tab"
       style={{

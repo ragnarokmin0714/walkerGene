@@ -6,6 +6,7 @@ import { NeuralSphere } from '@/effects/neural-sphere'
 import type { NeuralSphereParams } from '@/effects/neural-sphere/types'
 import { PixelNumber } from '@/effects/pixel-number'
 import type { PixelNumberParams } from '@/effects/pixel-number/types'
+import { whole } from '@/lib/number'
 
 interface TotalsProps {
   lines: number
@@ -22,7 +23,7 @@ export function Totals({ lines, commits, figures, text }: TotalsProps) {
   const locale = useLocale()
   const number = useMemo<PixelNumberParams>(() => ({
     value: lines,
-    format: (value) => Math.round(value).toLocaleString('en-US'),
+    format: whole,
     maxScale: 9,
   }), [lines])
   const sphere = useMemo<NeuralSphereParams>(() => ({ nodes: commits, fit: SPHERE_FIT }), [commits])

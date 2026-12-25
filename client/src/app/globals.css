@@ -94,6 +94,8 @@
 :root {
   --vitrine: #05090b;
   --vitrine-line: rgb(230 236 234 / 14%);
+  /* 展示櫃裡的紙：線條是深色的特效要襯淺色的底 */
+  --paper: #f0ecd1;
   /* 還原的舊站上方那一條的高度 */
   --museum-bar: 2.75rem;
   /* 諜報螢幕底部狀態列的高度；日夜館沒有這一條 */
@@ -151,6 +153,7 @@
   --color-ledge: var(--ledge);
   --color-vitrine: var(--vitrine);
   --color-vitrine-line: var(--vitrine-line);
+  --color-paper: var(--paper);
 
   /* 漢字內文用系統字型；標題的漢字用子集字型，英文用指標字 */
   --font-sans: var(--font-inter), var(--han-sans), sans-serif;

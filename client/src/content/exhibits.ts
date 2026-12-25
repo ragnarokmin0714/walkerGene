@@ -1,11 +1,30 @@
-/** 特效室的展品，順序就是輪盤上的順序；名稱與說明寫在 messages 的 lab.effects */
-export const EXHIBITS = [
-  'orbitGlobe', 'metaballs', 'flowLines', 'neuralSphere', 'dropHistogram', 'randomWalker',
-  'contourCloud', 'heatField', 'sparkFlight', 'followRibbon', 'tideGauge', 'ghostPaths', 'glowArea',
-  'candles', 'depthWalls', 'priceLadder', 'runSteps', 'lagBars', 'linkMatrix', 'phaseFan',
-  'pinchRibbon', 'echoLines', 'wireRing', 'hexRadar', 'signalGrid', 'chargeBar', 'typewriter',
-  'rollingNumber', 'pixelNumber', 'ledSign', 'palmScan', 'inkSmoke', 'signalScope', 'aerialScan',
-  'orbitTrack',
-] as const
+/** 特效室的展品，分成五組。順序就是輪盤上的順序；名稱、說明與圖上的字寫在 messages/exhibits */
+export const EXHIBIT_GROUPS = {
+  forms: [
+    'orbitGlobe', 'metaballs', 'neuralSphere', 'strandSwarm', 'satelliteShell', 'flowLines', 'twistStrands',
+    'lineFigures', 'compassStar', 'contourCloud', 'sparkFlight', 'inkSmoke', 'echoLines', 'pinchRibbon', 'phaseFan',
+  ],
+  models: [
+    'posteriorFan', 'particleFilter', 'jumpFinder', 'crowdLattice', 'fitSurface', 'noiseSpectrum', 'tailCloud',
+    'banditLanes', 'flowBuckets', 'capitalTree', 'randomWalker', 'dropHistogram', 'ghostPaths',
+  ],
+  charts: [
+    'glowArea', 'candles', 'treeMap', 'followRibbon', 'tideGauge', 'rankTable', 'depthWalls', 'priceLadder',
+    'mirrorFlow', 'shareBars', 'runSteps', 'yieldCurve', 'lagBars', 'linkMatrix', 'priceGrid', 'heatField',
+  ],
+  parts: [
+    'typewriter', 'rollingNumber', 'pixelNumber', 'ledSign', 'alertStack', 'chargeBar', 'signalGrid', 'tickDial',
+    'liveTiles', 'cardLinks', 'appWipe', 'querySteps', 'taskRouter', 'classDiagram', 'branchGraph', 'deployOrder',
+    'terminalFarm',
+  ],
+  gauges: [
+    'housePlan', 'houseModel', 'signalScope', 'twoClocks', 'hexRadar', 'wireRing', 'palmScan', 'aerialScan',
+    'orbitTrack', 'fileGraph',
+  ],
+} as const
 
-export type Exhibit = (typeof EXHIBITS)[number]
+export type ExhibitGroup = keyof typeof EXHIBIT_GROUPS
+export type Exhibit = (typeof EXHIBIT_GROUPS)[ExhibitGroup][number]
+
+export const GROUPS = Object.keys(EXHIBIT_GROUPS) as ExhibitGroup[]
+export const EXHIBITS: readonly Exhibit[] = GROUPS.flatMap((group): readonly Exhibit[] => EXHIBIT_GROUPS[group])

@@ -10,7 +10,7 @@ A museum for one person's work: the software I write, the websites I made when I
 | Works | A slanted wall of screenshots, filtered by category. Some works can be tried on the page |
 | Early works | Two sites from a front-end course in 2018, restored to look and move as they did then |
 | Data room | Lines, commits and tests counted from Git, and a studio with one room per project |
-| Effects lab | The animations made for the museum, one at a time. Change the seed, move the sliders, copy the code |
+| Effects lab | About seventy animations in five groups, shown one at a time. Change the seed, move the sliders, copy the code |
 
 The button at the top right switches between four looks. *Night museum* and *Day museum* are the building with its lights off and on. *Signal intercept* and *Satellite tracking* borrow the mood of computer screens in spy films, the first from the 1990s and the second from recent years.
 
@@ -28,11 +28,11 @@ pnpm dev        # http://localhost:3001
 
 ```
 client/               Next.js static site (TypeScript, Tailwind, shadcn/ui, next-intl)
-  messages/           Interface text, one file per language
+  messages/           Interface text, one file per language. exhibits/ holds the lab's exhibits
   media/              Original images; `pnpm media` converts them into public/media
   src/app/            Pages. (museum) is the site itself, (restored) holds the old sites
   src/app/looks/      One stylesheet per spy-screen look
-  src/content/        Works, early works, photos, effect list, statistics
+  src/content/        Works, early works, photos, the lab's groups and their order, statistics
   src/effects/        Effect components. They know nothing about the pages and can be reused elsewhere
   scripts/            Image and font conversion, CSP, effect comparison
   test/               Unit tests and browser tests
@@ -77,8 +77,9 @@ It reads the local repositories listed in `server/jobs/projects.json` and writes
 
 1. Create `client/src/effects/<name>/` with three files. `types.ts` holds the parameters. `engine.ts` prepares the scene and draws one frame, using `defineSketch` for 2D or `defineShader` for WebGL. `index.tsx` turns it into a component with `createEffect`.
 2. Take random numbers from `core/random.ts` only, so that a seed always draws the same picture.
-3. Register it in `src/content/exhibits.ts` (the order) and `src/components/lab/specimens/` (icon, sliders, parameters), then add its name and description in every language. TypeScript or a test reports whatever is missing.
-4. If it was taken from another page, add a case to `scripts/effects/cases.mjs`.
+3. Put it in one of the five groups in `src/content/exhibits.ts`, and add its icon, sliders and parameters to that group's file in `src/components/lab/specimens/`.
+4. Write its name, its description and the words drawn in the picture in `messages/exhibits/`, in every language. The name of a new slider goes in `messages/`. Then run `pnpm fonts`. TypeScript or a test reports whatever is missing.
+5. If it was taken from another page, add a case under `scripts/effects/cases/` and run `pnpm effects:compare <name>`.
 
 `core/stage.ts` takes care of size, pixel ratio, pausing and cleaning up, so an engine only draws one frame. When a value eases towards a target, check `view.still`: with animations off, time does not advance and the value has to jump to the target.
 
@@ -111,4 +112,4 @@ Put `client/out/` on any static host.
 
 - Chinese and Japanese headings use subsets of Noto Serif TC and Noto Serif JP, under the SIL Open Font License 1.1. The licence text is in `client/public/fonts/OFL.txt`.
 - Photos come from Wikimedia Commons, all CC0 or public domain. Authors and sources are listed in `client/src/content/photos.json` and on the restored site itself.
-- The coastlines in the orbit tracker come from [Natural Earth](https://www.naturalearthdata.com/), which is in the public domain.
+- The coastlines on the orbit tracker and the satellite globe come from [Natural Earth](https://www.naturalearthdata.com/), which is in the public domain.

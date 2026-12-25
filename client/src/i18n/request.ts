@@ -7,7 +7,10 @@ import { routing } from './routing'
 export default getRequestConfig(async () => {
   const requested = await rootParams.locale()
   const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale
-  const messages = (await import(`../../messages/${locale}.json`)).default
+  const [messages, exhibits] = await Promise.all([
+    import(`../../messages/${locale}.json`),
+    import(`../../messages/exhibits/${locale}.json`),
+  ])
 
-  return { locale, messages, timeZone: 'Asia/Taipei' }
+  return { locale, messages: { ...messages.default, exhibits: exhibits.default }, timeZone: 'Asia/Taipei' }
 })

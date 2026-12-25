@@ -1,13 +1,13 @@
 'use client'
 
 import { useState } from 'react'
+import { FilterBar, type FilterOption } from '@/components/site/FilterBar'
 import type { WorkKind } from '@/content/types'
 import { Link } from '@/i18n/navigation'
 import { useMotion } from '@/lib/preferences'
 import { withTransition } from '@/lib/transition'
 import { cn } from '@/lib/utils'
 import { Frame } from './Frame'
-import { KindFilter, type KindOption } from './KindFilter'
 
 export interface ShelfWork {
   slug: string
@@ -23,7 +23,7 @@ export interface ShelfWork {
 
 interface ShelvesProps {
   works: readonly ShelfWork[]
-  options: readonly KindOption[]
+  options: readonly FilterOption<WorkKind>[]
   text: { filter: string, playable: string, kinds: Record<WorkKind, string> }
 }
 
@@ -79,7 +79,7 @@ export function Shelves({ works, options, text }: ShelvesProps) {
 
   return (
     <section className="wall grid gap-4 overflow-x-clip">
-      <KindFilter
+      <FilterBar
         label={text.filter}
         options={options}
         selected={selected}

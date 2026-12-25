@@ -23,14 +23,18 @@ function pick(node, wanted, key = '') {
   return Object.entries(node).flatMap(([name, value]) => pick(value, wanted, name))
 }
 
+/** 展品的名稱是標題；說明和圖上的字用內文字型 */
+const exhibitNames = ({ exhibits }) => Object.values(exhibits).map(({ name }) => name)
+
 /** 每一組子集：CSS 裡的字型名稱、字重，以及哪些文字會用到它 */
 export const FONT_SETS = {
   headline: {
     family: 'Headline',
     weight: 900,
-    texts: (messages, locale) => [
+    texts: ({ exhibits, ...messages }, locale) => [
       UNITS[locale],
       ...pick(messages, HEADLINE_KEY),
+      ...exhibitNames({ exhibits }),
       ...WORKS.map((work) => work.name),
       ...EARLY_WORKS.map((work) => work.title[locale]),
     ],
@@ -49,8 +53,9 @@ export const FONT_SETS = {
 
 /** 某一組子集在某種語言要收的字，去重複並排序 */
 export async function fontCharacters(name, locale) {
-  const messages = JSON.parse(await readFile(path.join(ROOT, `messages/${locale}.json`), 'utf8'))
-  const text = FONT_SETS[name].texts(messages, locale).join('')
+  const [messages, exhibits] = await Promise.all([`${locale}.json`, `exhibits/${locale}.json`]
+    .map(async (file) => JSON.parse(await readFile(path.join(ROOT, 'messages', file), 'utf8'))))
+  const text = FONT_SETS[name].texts({ ...messages, exhibits }, locale).join('')
 
   return [...new Set(text.match(CJK) ?? [])].sort().join('')
 }

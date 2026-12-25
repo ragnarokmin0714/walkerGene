@@ -1,0 +1,174 @@
+import {
+  AudioWaveform, ChartNoAxesColumn, CloudLightning, Cylinder, Footprints, Funnel, Magnet, Mountain, Network, Route,
+  Signpost, Umbrella, Zap,
+} from 'lucide-react'
+import { BanditLanes } from '@/effects/bandit-lanes'
+import { CapitalTree } from '@/effects/capital-tree'
+import { CrowdLattice } from '@/effects/crowd-lattice'
+import { DropHistogram } from '@/effects/drop-histogram'
+import { FitSurface } from '@/effects/fit-surface'
+import { FlowBuckets } from '@/effects/flow-buckets'
+import { GhostPaths } from '@/effects/ghost-paths'
+import { JumpFinder } from '@/effects/jump-finder'
+import { NoiseSpectrum } from '@/effects/noise-spectrum'
+import { ParticleFilter } from '@/effects/particle-filter'
+import { PosteriorFan } from '@/effects/posterior-fan'
+import { RandomWalker } from '@/effects/random-walker'
+import { TailCloud } from '@/effects/tail-cloud'
+import { whole } from '@/lib/number'
+import { define, SPEED, type Displays } from './define'
+
+/** 尾巴厚度的滑桿往右是越厚；特效的參數相反，2 最厚 */
+const THINNEST = 16
+
+/** 統計模型 */
+export const MODELS = {
+  posteriorFan: define({
+    icon: Umbrella,
+    Effect: PosteriorFan,
+    seed: 11,
+    sliders: [
+      { key: 'smoothness', min: 4, max: 20, step: 1, initial: 8, rebuild: true },
+      { key: 'noise', min: 0.15, max: 0.5, step: 0.01, initial: 0.28, rebuild: true },
+      { key: 'ghosts', min: 0, max: 40, step: 1, initial: 14, rebuild: true },
+      SPEED,
+    ],
+    params: ({ seed, smoothness, noise, ghosts, speed }, { posteriorFan: { captions } }) => ({
+      seed, smoothness, noise, ghosts, speed, labels: captions,
+    }),
+  }),
+  particleFilter: define({
+    icon: Funnel,
+    Effect: ParticleFilter,
+    seed: 11,
+    sliders: [
+      { key: 'points', min: 60, max: 900, step: 20, initial: 420, rebuild: true },
+      { key: 'sway', min: 0.1, max: 0.6, step: 0.05, initial: 0.3, rebuild: true },
+      SPEED,
+    ],
+    params: ({ seed, points, sway, speed }, { particleFilter: { captions } }) => ({
+      seed, points, sway, speed, labels: captions,
+    }),
+  }),
+  jumpFinder: define({
+    icon: Zap,
+    Effect: JumpFinder,
+    seed: 11,
+    sliders: [{ key: 'jumps', min: 0.01, max: 0.2, step: 0.01, initial: 0.06, rebuild: true }, SPEED],
+    params: ({ seed, jumps, speed }, { jumpFinder: { captions } }) => ({
+      seed, chance: jumps, speed, labels: captions,
+    }),
+  }),
+  crowdLattice: define({
+    icon: Magnet,
+    Effect: CrowdLattice,
+    seed: 11,
+    sliders: [{ key: 'heat', min: 0.7, max: 1.4, step: 0.01, initial: 1.03, rebuild: true }, SPEED],
+    params: ({ seed, heat, speed }, { crowdLattice: { captions } }) => ({ seed, heat, speed, labels: captions }),
+  }),
+  fitSurface: define({
+    icon: Mountain,
+    Effect: FitSurface,
+    seed: 11,
+    sliders: [{ key: 'noise', min: 0, max: 0.01, step: 0.0002, initial: 0.0018, rebuild: true }, SPEED],
+    params: ({ seed, noise, speed }, { fitSurface: { captions } }) => ({
+      seed,
+      noise,
+      speed,
+      labels: {
+        surface: captions.surface,
+        error: [captions.before, captions.after] as const,
+        dials: [captions.short, captions.long, captions.swing, captions.skew] as const,
+      },
+    }),
+  }),
+  noiseSpectrum: define({
+    icon: AudioWaveform,
+    Effect: NoiseSpectrum,
+    seed: 11,
+    sliders: [{ key: 'groups', min: 1, max: 8, step: 1, initial: 4, rebuild: true }, SPEED],
+    params: ({ seed, groups, speed }, { noiseSpectrum: { captions } }) => ({ seed, groups, speed, labels: captions }),
+  }),
+  tailCloud: define({
+    icon: CloudLightning,
+    Effect: TailCloud,
+    seed: 11,
+    sliders: [
+      { key: 'link', min: -0.8, max: 0.9, step: 0.05, initial: 0.5, rebuild: true },
+      { key: 'tail', min: 1, max: 14, step: 1, initial: 13, rebuild: true },
+      SPEED,
+    ],
+    params: ({ seed, link, tail = 13, speed }, { tailCloud: { captions } }) => ({
+      seed,
+      link,
+      tail: THINNEST - tail,
+      speed,
+      labels: {
+        pair: 'A × B',
+        crash: captions.crash,
+        curve: captions.curve,
+        counts: captions.counts,
+        bars: [captions.seen, captions.fat, captions.bell] as const,
+      },
+    }),
+  }),
+  banditLanes: define({
+    icon: Signpost,
+    Effect: BanditLanes,
+    seed: 11,
+    sliders: [SPEED],
+    params: ({ seed, speed }, { banditLanes: { captions } }) => ({
+      seed,
+      speed,
+      labels: {
+        guesses: captions.guesses,
+        share: captions.share,
+        regret: captions.regret,
+        rules: [captions.random, captions.bound, captions.learning, captions.mostly] as const,
+      },
+    }),
+  }),
+  flowBuckets: define({
+    icon: Cylinder,
+    Effect: FlowBuckets,
+    seed: 11,
+    sliders: [{ key: 'lean', min: 0.6, max: 0.98, step: 0.02, initial: 0.86, rebuild: true }, SPEED],
+    params: ({ seed, lean, speed }, { flowBuckets: { captions } }) => ({ seed, lean, speed, labels: captions }),
+  }),
+  capitalTree: define({
+    icon: Network,
+    Effect: CapitalTree,
+    seed: 11,
+    sliders: [SPEED],
+    params: ({ seed, speed }, { capitalTree: { captions } }) => ({
+      seed, speed, labels: { ...captions, groups: ['A', 'B', 'C', 'D'] as const },
+    }),
+  }),
+  randomWalker: define({
+    icon: Footprints,
+    Effect: RandomWalker,
+    seed: 3,
+    sliders: [{ key: 'steps', min: 1, max: 60, step: 1, initial: 12 }],
+    params: ({ seed, steps }) => ({ seed, speed: steps }),
+  }),
+  dropHistogram: define({
+    icon: ChartNoAxesColumn,
+    Effect: DropHistogram,
+    seed: 9,
+    sliders: [
+      { key: 'bins', min: 10, max: 60, step: 5, initial: 40, rebuild: true },
+      { key: 'speed', min: 0.5, max: 12, step: 0.5, initial: 2 },
+    ],
+    params: ({ seed, bins, speed }) => ({ seed, bins, speed, format: whole }),
+  }),
+  ghostPaths: define({
+    icon: Route,
+    Effect: GhostPaths,
+    seed: 9,
+    sliders: [
+      { key: 'ghosts', min: 0, max: 80, step: 1, initial: 26, rebuild: true },
+      { key: 'speed', min: 0, max: 8, step: 0.1, initial: 1 },
+    ],
+    params: ({ seed, ghosts, speed }) => ({ seed, ghosts, speed }),
+  }),
+} satisfies Displays

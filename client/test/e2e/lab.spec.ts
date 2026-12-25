@@ -1,5 +1,5 @@
 import sharp from 'sharp'
-import { EXHIBITS, type Exhibit } from '../../src/content/exhibits'
+import { EXHIBIT_GROUPS, EXHIBITS, type Exhibit } from '../../src/content/exhibits'
 import { countFrames, expect, framesIn, test } from './fixtures'
 import type { Locator, Page } from '@playwright/test'
 
@@ -10,29 +10,72 @@ async function contrast(target: Locator): Promise<number> {
   return Math.max(...channels.map(({ stdev }) => stdev))
 }
 
-/** 一定要有 WebGL 的展品；瀏覽器沒有時會改放說明，由最後一個測試檢查 */
-const WEBGL: readonly Exhibit[] = ['metaballs', 'inkSmoke', 'aerialScan']
+/** 一定要有 WebGL 的展品，以及需要哪一版；瀏覽器沒有時會改放說明，由最後一個測試檢查 */
+const WEBGL: Partial<Record<Exhibit, 'webgl' | 'webgl2'>> = {
+  metaballs: 'webgl', inkSmoke: 'webgl', aerialScan: 'webgl', houseModel: 'webgl2',
+}
 
-const hasWebgl = (page: Page): Promise<boolean> =>
-  page.evaluate(() => Boolean(document.createElement('canvas').getContext('webgl')))
+const canDraw = (page: Page, id: Exhibit): Promise<boolean> =>
+  page.evaluate((kind) => !kind || Boolean(document.createElement('canvas').getContext(kind)), WEBGL[id])
 
 for (const id of EXHIBITS) {
-  test(`${id} 直接用網址打開，畫得出東西`, async ({ page }) => {
+  test(`${id} 直接用網址打開，畫得出東西，滑桿拉到兩端也不出錯`, async ({ page }) => {
+    // 沒有顯示卡時 WebGL 由 CPU 計算，忙的時候要多等一下
+    test.slow()
     await page.goto(`/zh-TW/lab/#${id}`)
 
-    if (WEBGL.includes(id) && !await hasWebgl(page)) {
-      await expect(page.getByRole('tabpanel')).toContainText('這個瀏覽器畫不出這個特效。')
+    const panel = page.getByRole('tabpanel')
+    const canvas = panel.locator('canvas')
+
+    if (!await canDraw(page, id)) {
+      await expect(panel).toContainText('這個瀏覽器畫不出這個特效。')
       test.skip(true, '這個瀏覽器沒有 WebGL')
     }
 
-    const panel = page.getByRole('tabpanel')
-
     await expect(page.locator(`#tab-${id}`)).toHaveAttribute('aria-selected', 'true')
     await expect(panel).toHaveAttribute('aria-labelledby', `tab-${id}`)
-    await expect(panel.locator('canvas')).toHaveAttribute('data-state', 'ready')
-    await expect.poll(() => contrast(panel.locator('canvas'))).toBeGreaterThan(4)
+    await expect(canvas).toHaveAttribute('data-state', 'ready')
+    await expect.poll(() => contrast(canvas), { timeout: 15_000 }).toBeGreaterThan(4)
+
+    for (const slider of await panel.getByRole('slider').all()) {
+      await slider.focus()
+
+      for (const [key, end] of [['Home', 'min'], ['End', 'max']] as const) {
+        await page.keyboard.press(key)
+        await expect(slider).toHaveValue(await slider.getAttribute(end) ?? '')
+        await expect(canvas).toHaveAttribute('data-state', 'ready')
+      }
+    }
   })
 }
+
+test('分類篩選：正在看的還在就留著，不在就從第一件開始', async ({ page }) => {
+  await page.goto('/zh-TW/lab/#candles')
+
+  const filter = page.getByRole('group', { name: '分類' })
+  const tabs = page.getByRole('tab')
+  const pick = (name: RegExp) => filter.getByRole('button', { name }).click()
+
+  await expect(page.locator('#tab-candles')).toHaveAttribute('aria-selected', 'true')
+  await pick(/走勢圖表/)
+  await expect(tabs).toHaveCount(EXHIBIT_GROUPS.charts.length)
+  await expect(page.locator('#tab-candles')).toHaveAttribute('aria-selected', 'true')
+  await expect(page).toHaveURL(/#candles$/)
+
+  await pick(/儀器圖紙/)
+  await expect(tabs).toHaveCount(EXHIBIT_GROUPS.gauges.length)
+  await expect(tabs.first()).toHaveAttribute('aria-selected', 'true')
+  await expect(page).toHaveURL(new RegExp(`#${EXHIBIT_GROUPS.gauges[0]}$`))
+
+  // 方向鍵只在這一組裡繞
+  await tabs.first().focus()
+  await page.keyboard.press('ArrowUp')
+  await expect(page).toHaveURL(new RegExp(`#${EXHIBIT_GROUPS.gauges.at(-1)}$`))
+
+  await pick(/全部/)
+  await expect(tabs).toHaveCount(EXHIBITS.length)
+  await expect(page.locator(`#tab-${EXHIBIT_GROUPS.gauges.at(-1)}`)).toHaveAttribute('aria-selected', 'true')
+})
 
 test('方向鍵在清單上移動，頭尾相接，網址跟著換', async ({ page }) => {
   await page.goto('/zh-TW/lab/')
@@ -82,6 +125,7 @@ test('程式碼跟著設定變，可以複製；換展品時維持展開', async
   const panel = page.getByRole('tabpanel')
   const code = panel.locator('pre')
 
+  await expect(panel).toHaveAttribute('aria-labelledby', 'tab-flowLines')
   await expect(code).toBeHidden()
   await panel.getByText('這組設定的程式碼').click()
   await expect(code).toContainText('<FlowLines')
@@ -94,8 +138,8 @@ test('程式碼跟著設定變，可以複製；換展品時維持展開', async
 
   await page.getByRole('button', { name: '還原' }).click()
   await expect(panel.getByRole('button', { name: '複製', exact: true })).toBeVisible()
-  await page.locator('#tab-neuralSphere').click()
-  await expect(code).toContainText('<NeuralSphere')
+  await page.locator('#tab-twistStrands').click()
+  await expect(code).toContainText('<TwistStrands')
 })
 
 test('不能用剪貼簿時改成幫忙選取', async ({ page }) => {
@@ -106,6 +150,8 @@ test('不能用剪貼簿時改成幫忙選取', async ({ page }) => {
 
   const panel = page.getByRole('tabpanel')
 
+  // 網址指定的展品要等程式啟動後才會換上來
+  await expect(panel).toHaveAttribute('aria-labelledby', 'tab-phaseFan')
   await panel.getByText('這組設定的程式碼').click()
   await panel.getByRole('button', { name: '複製' }).click()
   await expect(panel.getByRole('button', { name: '已選取，請自行複製' })).toBeVisible()
@@ -148,6 +194,25 @@ test('停用動態時拉滑桿，畫面仍然直接換成新的值', async ({ pa
     await page.keyboard.press('Home')
     await expect.poll(() => canvas.evaluate((element: HTMLCanvasElement) => element.toDataURL()), id).not.toBe(before)
   }
+})
+
+test('停用動態時，房子仍然可以拖曳轉動', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/zh-TW/lab/#houseModel')
+  test.skip(!await canDraw(page, 'houseModel'), '這個瀏覽器沒有 WebGL 2')
+
+  const canvas = page.getByRole('tabpanel').locator('canvas')
+
+  await expect(canvas).toHaveAttribute('data-state', 'ready')
+  await expect.poll(() => contrast(canvas), { timeout: 15_000 }).toBeGreaterThan(4)
+
+  const before = await canvas.screenshot()
+
+  await canvas.hover()
+  await page.mouse.down()
+  await page.mouse.move(500, 400)
+  await page.mouse.up()
+  expect((await canvas.screenshot()).equals(before)).toBe(false)
 })
 
 test('離開特效室後，動畫迴圈全部停掉', async ({ page }) => {

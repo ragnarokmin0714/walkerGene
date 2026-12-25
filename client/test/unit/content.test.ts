@@ -13,12 +13,16 @@ import { WORKS } from '@/content/works'
 import { SERIES_COLORS } from '@/lib/series'
 import { PROJECTS, WEEKS } from '@/lib/stats'
 import en from '../../messages/en.json'
+import exhibitsEn from '../../messages/exhibits/en.json'
+import exhibitsJa from '../../messages/exhibits/ja.json'
+import exhibitsZh from '../../messages/exhibits/zh-TW.json'
 import ja from '../../messages/ja.json'
 import zh from '../../messages/zh-TW.json'
 import { FONT_LOCALES, FONT_SETS, fontCharacters } from '../../scripts/font-characters.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '../..')
 const LANGUAGES = { zh, en, ja }
+const EXHIBIT_TEXTS = { zh: exhibitsZh, en: exhibitsEn, ja: exhibitsJa }
 
 const isUnique = (items: readonly string[]) => new Set(items).size === items.length
 
@@ -69,7 +73,7 @@ describe('館藏', () => {
   })
 
   it('內容裡沒有電話或電子郵件', () => {
-    const text = JSON.stringify([WORKS, EARLY_WORKS, CHASER, PERSONAL_SITE, PHOTOS, LANGUAGES])
+    const text = JSON.stringify([WORKS, EARLY_WORKS, CHASER, PERSONAL_SITE, PHOTOS, LANGUAGES, EXHIBIT_TEXTS])
 
     expect(text).not.toMatch(/[\w.+-]+@[\w-]+\.\w+/)
     expect(text).not.toMatch(/\(?0\d{1,2}\)?[-\s]\d{3,4}[-\s]?\d{3,4}/)
@@ -107,8 +111,10 @@ describe('特效室', () => {
   it('輪盤、清單和每種語言的說明對得起來', () => {
     expect(SPECIMENS.map(({ id }) => id)).toEqual([...EXHIBITS])
 
-    for (const [language, { lab }] of Object.entries(LANGUAGES)) {
-      expect(Object.keys(lab.effects), language).toEqual([...EXHIBITS])
+    expect(isUnique(EXHIBITS)).toBe(true)
+
+    for (const [language, texts] of Object.entries(EXHIBIT_TEXTS)) {
+      expect(Object.keys(texts), language).toEqual([...EXHIBITS])
     }
   })
 

@@ -30,9 +30,9 @@ export default async function WorksPage() {
     tool: t('works.kinds.tool'),
   }
   const options = [
-    { kind: null, label: t('works.all'), count: WORKS.length },
+    { value: null, label: t('works.all'), count: WORKS.length },
     ...WORK_KINDS.map((kind) => ({
-      kind,
+      value: kind,
       label: kinds[kind],
       count: WORKS.filter((work) => work.kind === kind).length,
     })),

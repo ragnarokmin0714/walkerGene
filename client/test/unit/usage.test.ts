@@ -3,14 +3,14 @@ import ts from 'typescript'
 import { describe, expect, it } from 'vitest'
 import { SPECIMENS } from '@/components/lab/specimens'
 import { usageOf } from '@/lib/usage'
-import zh from '../../messages/zh-TW.json'
+import texts from '../../messages/exhibits/zh-TW.json'
 
 const ROOT = path.resolve(import.meta.dirname, '../..')
 
 /** 每件展品在預設設定下的程式碼，寫成一個虛擬的元件檔 */
 const SAMPLES = new Map(SPECIMENS.map(({ id, seed, sliders, usage }) => {
   const values = Object.fromEntries(sliders.map(({ key, initial }) => [key, initial]))
-  const [importLine, element] = usage({ seed, values }, zh.lab.effects[id].text).split('\n\n')
+  const [importLine, element] = usage({ seed, values }, texts[id].text, texts).split('\n\n')
 
   return [path.join(ROOT, `src/usage-${id}.tsx`), `${importLine}\nexport const sample = (\n${element}\n)\n`]
 }))

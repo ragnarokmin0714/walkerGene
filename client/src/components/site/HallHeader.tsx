@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from 'next-intl/server'
 import { EARLY_WORKS } from '@/content/early'
-import { EXHIBITS } from '@/content/exhibits'
+import { EXHIBITS, type Exhibit } from '@/content/exhibits'
 import { WORKS } from '@/content/works'
 import type { Locale } from '@/i18n/routing'
 import { languageTotals } from '@/lib/data-room'
@@ -15,7 +15,7 @@ interface HallHeaderProps {
 }
 
 /** 每一廳裡有什麼；軌道圖拿來當衛星的名字 */
-const contents: Record<Hall, (locale: Locale, exhibit: (id: (typeof EXHIBITS)[number]) => string) => string[]> = {
+const contents: Record<Hall, (locale: Locale, exhibit: (id: Exhibit) => string) => string[]> = {
   works: () => WORKS.map(({ name }) => name),
   early: (locale) => EARLY_WORKS.map(({ title }) => title[locale]),
   data: () => languageTotals().map(({ label }) => label),
@@ -25,7 +25,7 @@ const contents: Record<Hall, (locale: Locale, exhibit: (id: (typeof EXHIBITS)[nu
 /** 展區入口的標題牆 */
 export async function HallHeader({ hall, title, lead }: HallHeaderProps) {
   const t = await getTranslations()
-  const names = contents[hall](await getLocale(), (id) => t(`lab.effects.${id}.name`))
+  const names = contents[hall](await getLocale(), (id) => t(`exhibits.${id}.name`))
 
   return (
     <header className="wall pt-12 pb-10 lg:pt-16">

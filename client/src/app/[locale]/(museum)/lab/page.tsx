@@ -13,12 +13,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function LabPage() {
   const t = await getTranslations('lab')
-  const { nav, lab } = await getMessages()
+  const { nav, lab, exhibits } = await getMessages()
 
   return (
     <div data-hall="lab">
       <HallHeader hall="lab" lead={t('lead')} title={t('title')} />
-      <NextIntlClientProvider messages={{ nav, lab }}>
+      <NextIntlClientProvider messages={{ nav, lab, exhibits }}>
         <LabConsole />
       </NextIntlClientProvider>
     </div>

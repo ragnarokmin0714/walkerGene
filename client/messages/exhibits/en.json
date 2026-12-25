@@ -1,0 +1,467 @@
+{
+  "orbitGlobe": {
+    "name": "Orbit globe",
+    "text": "A golden core, three gimbal rings and a network that keeps rewiring itself. Drag to turn it. This is the one at the entrance."
+  },
+  "metaballs": {
+    "name": "Metaballs",
+    "text": "Grainy balls that cling together and melt into one another. The graphics card works out every pixel as you watch."
+  },
+  "neuralSphere": {
+    "name": "Neural sphere",
+    "text": "A ball of over a thousand nodes passing pulses to one another, throwing out a signal line now and then."
+  },
+  "strandSwarm": {
+    "name": "Strand swarm",
+    "text": "More than a hundred strands whirl around a glowing core, with over twenty thousand motes of dust drifting along them. The nodes around the edge take turns lighting up and feeding the centre."
+  },
+  "satelliteShell": {
+    "name": "Satellite shells",
+    "text": "More than two thousand satellites on published orbits. The yellow and green ones are for navigation and link to every city that can see them. They are really much farther out, drawn closer here to fit.",
+    "captions": {
+      "taipei": "Taipei",
+      "tokyo": "Tokyo",
+      "sydney": "Sydney",
+      "dubai": "Dubai",
+      "cairo": "Cairo",
+      "london": "London",
+      "newYork": "New York",
+      "saoPaulo": "São Paulo",
+      "station": "ISS"
+    }
+  },
+  "flowLines": {
+    "name": "Flow lines",
+    "text": "A bundle of lines swells out of the left node and gathers into the right one, with motes running along it."
+  },
+  "twistStrands": {
+    "name": "Twisted strands",
+    "text": "A dozen strands twisted into one. The crossings drift to the left, and the loose parts in between swell and shrink."
+  },
+  "lineFigures": {
+    "name": "Ten line figures",
+    "text": "Ten small pictures made of nothing but lines and dots: a colour ring, silk, terrain, a galaxy, a nerve, a double helix, a box in a box, infinity, an iris and an hourglass."
+  },
+  "compassStar": {
+    "name": "Compass star",
+    "text": "Two layers of points, silver in front and gold behind. The drawing is flat; the light circling around it is what gives it depth."
+  },
+  "contourCloud": {
+    "name": "Contour cloud",
+    "text": "Hundreds of points gather along a diagonal. The contour lines around them ripple slowly, and a few rings breathe in and out."
+  },
+  "sparkFlight": {
+    "name": "Spark flight",
+    "text": "Sparks fly to the circles, trailing light. A circle that is hit glows, cools over a few seconds and shifts a little."
+  },
+  "inkSmoke": {
+    "name": "Ink smoke",
+    "text": "A few thin veils curl along a winding path, darkest where they fold. It drifts behind the login page of the first site."
+  },
+  "echoLines": {
+    "name": "Echo lines",
+    "text": "The line moves on and leaves its recent shapes behind, each one fainter than the last."
+  },
+  "pinchRibbon": {
+    "name": "Pinch ribbon",
+    "text": "A ribbon ripples while its tight spots drift slowly to the left."
+  },
+  "phaseFan": {
+    "name": "Phase fan",
+    "text": "A fan opening from a single point on the left. A bright band sways through the middle while four dots drift inside."
+  },
+  "posteriorFan": {
+    "name": "Forecast fan",
+    "text": "White dots are measurements, and the blue line is the likeliest path through them. Past “now” there is nothing to go on, so the possible range opens like a fan. The data is simulated.",
+    "captions": {
+      "history": "Measured",
+      "now": "Now",
+      "forecast": "95% land in here",
+      "gap": "No data",
+      "likelihood": "Likeliest settings"
+    }
+  },
+  "particleFilter": {
+    "name": "Particle filter",
+    "text": "The dashed white line is the answer nobody can see; the only clue is the row of ups and downs below. Hundreds of particles each take a guess. Wild guesses are dropped and good ones multiply. The data is simulated.",
+    "captions": {
+      "hidden": "The hidden answer",
+      "seen": "What can be seen",
+      "useful": "Useful"
+    }
+  },
+  "jumpFinder": {
+    "name": "Jump finder",
+    "text": "The line mostly wanders, then suddenly leaps. The bars below show how unusual each step is, and anything over the red line is marked as a jump. The data is simulated.",
+    "captions": {
+      "price": "Path",
+      "test": "How unusual",
+      "threshold": "Threshold",
+      "spread": "Spread of steps",
+      "bell": "Dashed: bell curve"
+    }
+  },
+  "crowdLattice": {
+    "name": "Crowd magnet",
+    "text": "Each cell is a person who looks at four neighbours before buying or selling. The less they dare to differ, the more they move as one. A yellow ring is a piece of news.",
+    "captions": {
+      "herding": "Herding",
+      "mixed": "Mixed",
+      "buying": "buying",
+      "newsBuy": "Good news",
+      "newsSell": "Bad news",
+      "order": "Agreement",
+      "row": "One row of people",
+      "neighbours": "By neighbours"
+    }
+  },
+  "fitSurface": {
+    "name": "Fitted surface",
+    "text": "Sixty-three points come first. Four dials are then turned until the surface lies as close to them as it can. A few seconds later a new set of points appears. The numbers are simulated.",
+    "captions": {
+      "surface": "Surface fitted to the dots",
+      "before": "Off by",
+      "after": "points on average",
+      "short": "Short term",
+      "long": "Long term",
+      "swing": "Swing",
+      "skew": "Skew"
+    }
+  },
+  "noiseSpectrum": {
+    "name": "Noise spectrum",
+    "text": "The ups and downs of thirty-two items, split into thirty-two components. The blue heap is pure noise; only the yellow spikes outside it have a real cause. Without the noise, the grids below come clean. The data is simulated.",
+    "captions": {
+      "spectrum": "32 components",
+      "band": "Pure noise",
+      "market": "All together",
+      "sample": "Measured",
+      "cleaning": "Cleaning",
+      "cleaned": "Cleaned",
+      "truth": "True",
+      "factors": "real causes",
+      "noise": "noise"
+    }
+  },
+  "tailCloud": {
+    "name": "Tail cloud",
+    "text": "Each dot is one day in the life of two things, and the red box holds the days when both crashed. The usual bell curve makes such days look rarer than they are; the red area on the right shows by how much. The data is simulated.",
+    "captions": {
+      "crash": "Crash",
+      "curve": "Chance that both fall",
+      "counts": "Joint crashes in the last 900",
+      "seen": "Seen",
+      "fat": "Fat tail",
+      "bell": "Bell curve"
+    }
+  },
+  "banditLanes": {
+    "name": "Trial and error",
+    "text": "Five lanes, and no way of knowing at first which is best. Every try sharpens the guess, so the good lane gets picked more and more. Below, four ways of choosing are compared by how much each one wastes.",
+    "captions": {
+      "guesses": "Guessed success rate",
+      "share": "Share of tries",
+      "regret": "Cost of detours, try",
+      "random": "Random",
+      "bound": "Upper bound",
+      "learning": "Learning",
+      "mostly": "Mostly best"
+    }
+  },
+  "flowBuckets": {
+    "name": "Volume buckets",
+    "text": "Each time the trades fill a bucket, the gap between buying and selling is measured. As the gap widens, the needle swings to red: someone may have known something first. The numbers are simulated.",
+    "captions": {
+      "gap": "Buy–sell gap",
+      "average": "Average of last 50",
+      "buckets": "Buys and sells per bucket",
+      "buy": "Buy",
+      "sell": "Sell",
+      "calm": "Calm",
+      "toxic": "Suspicious"
+    }
+  },
+  "capitalTree": {
+    "name": "Money tree",
+    "text": "Things that rise and fall together are paired up, and the pairs are joined into a tree. Money flows down from the top, and at every fork the steadier side gets a little more. The data is simulated.",
+    "captions": {
+      "title": "Money split by risk",
+      "spread": "Spread"
+    }
+  },
+  "randomWalker": {
+    "name": "Random walker",
+    "text": "A roll of the dice decides whether each step goes up or down. On the left, the path so far; on the right, the chance of ending above the line, a curve that steepens as the steps run out."
+  },
+  "dropHistogram": {
+    "name": "Falling histogram",
+    "text": "Each spark drops into its own bin, which flashes when it lands. The two dashed lines are the averages of the left and right sides."
+  },
+  "ghostPaths": {
+    "name": "Parallel paths",
+    "text": "The faint lines are dozens of other ways it could have gone. The four bright ones are this attempt, which starts over whenever it reaches the end."
+  },
+  "glowArea": {
+    "name": "Glowing trend",
+    "text": "Green is the running total of wins and losses, with a head that pulses. Yellow is the recent win rate; the dashed line is the rate needed to break even. The numbers are simulated."
+  },
+  "candles": {
+    "name": "Candles",
+    "text": "Each candle is one stretch of time, green for a rise and red for a fall. The violet band is the usual range, and the last candle is still moving. The prices are simulated."
+  },
+  "treeMap": {
+    "name": "Market map",
+    "text": "Each tile is a company, and the more it is worth, the bigger the tile. Green is up, red is down, and brighter means a bigger move. The companies and numbers are made up.",
+    "captions": {
+      "tech": "TECH",
+      "consumer": "CONSUMER",
+      "finance": "FINANCE",
+      "health": "HEALTH",
+      "industry": "ENERGY, INDUSTRY"
+    }
+  },
+  "followRibbon": {
+    "name": "Follow ribbon",
+    "text": "The pink line always trails the green one by a few steps. The gap fills green while the green line is on top, red while it is below."
+  },
+  "tideGauge": {
+    "name": "Tide gauge",
+    "text": "The white line wanders, and the yellow one is its average, always half a beat late. The tide below is the gap between them: green while white is on top, red while it is below."
+  },
+  "rankTable": {
+    "name": "Live ranking",
+    "text": "Ranked by how much each has gained today. When the order changes, whole rows slide to their new places, and a price flashes green or red when it has just gone up or down. The names and prices are made up.",
+    "captions": {
+      "price": "PRICE",
+      "change": "TODAY",
+      "recent": "LAST 5 DAYS"
+    }
+  },
+  "depthWalls": {
+    "name": "Order walls",
+    "text": "Buyers on the left, sellers on the right, piling up with distance from the middle. A square marks an unusually large order, which stands up like a wall."
+  },
+  "priceLadder": {
+    "name": "Price ladder",
+    "text": "The yellow line is the market price and the white arrow is your own estimate. When the estimate is higher, the gap between them lights up. The prices are simulated."
+  },
+  "mirrorFlow": {
+    "name": "Mirror bars",
+    "text": "Buying grows upwards and selling downwards, like a reflection. The line at the bottom shows each side’s share. The numbers are simulated.",
+    "captions": {
+      "up": "Buy",
+      "down": "Sell"
+    }
+  },
+  "shareBars": {
+    "name": "Share bars",
+    "text": "The whole bar is a total and the bright part is its largest share, with a light sweeping upwards. Shown here are the commits of the museum’s seven projects, four weeks to a bar. The bright part is whichever project was busiest.",
+    "captions": {
+      "title": "COMMITS, FOUR WEEKS TO A BAR",
+      "note": "busiest: {project}, {percent}%"
+    }
+  },
+  "runSteps": {
+    "name": "Win staircase",
+    "text": "One step up for a win, one step down for a loss. The bars on the right count how often each length of streak came up."
+  },
+  "yieldCurve": {
+    "name": "Yield curve",
+    "text": "Borrowing for longer usually costs more, so the line climbs to the right. When short loans cost more instead, it tips over and turns red. The faint lines are where it has just been. The numbers are simulated.",
+    "captions": {
+      "title": "YEARLY INTEREST BY LENGTH OF LOAN, %",
+      "months": "3 mo",
+      "five": "5 yr",
+      "ten": "10 yr",
+      "thirty": "30 yr",
+      "gap": "10 yr minus 3 mo",
+      "calm": "Calm",
+      "rising": "Rising",
+      "inverted": "Inverted",
+      "falling": "Falling",
+      "recovered": "Recovered"
+    }
+  },
+  "lagBars": {
+    "name": "Lag bars",
+    "text": "Two lines are compared at every offset, one bar for each: the taller the bar, the closer the match. The yellow bar is the best match, which is how many steps the second line is behind."
+  },
+  "linkMatrix": {
+    "name": "Link matrix",
+    "text": "Each cell shows how alike two things are: the brighter, the closer. The white frame stops at every pair in turn."
+  },
+  "priceGrid": {
+    "name": "Option prices",
+    "text": "A call option is the right to buy a stock at an agreed price on a set date. The agreed price rises down the table, and the date is further off to the right. Every time the stock moves, all forty-two cells are worked out again with the Black–Scholes formula. The stock is simulated.",
+    "captions": {
+      "strike": "AGREED PRICE",
+      "days": "{days}D",
+      "picked": "{strike} call, {days} days",
+      "delta": "stock +1, option +{delta}",
+      "volatility": "SWINGS OVER 22 DAYS",
+      "note": "worked out again at every step"
+    }
+  },
+  "heatField": {
+    "name": "Heat field",
+    "text": "A few sources of heat pulse on a grid, each at its own pace, turning nearby cells from blue to yellow while a line makes its way from top left to bottom right."
+  },
+  "typewriter": {
+    "name": "Typewriter",
+    "text": "Types one character at a time. Pauses after each passage, then starts the next. Scrolls up when the screen is full."
+  },
+  "rollingNumber": {
+    "name": "Rolling number",
+    "text": "Only the digits that changed roll; the rest stay put."
+  },
+  "pixelNumber": {
+    "name": "Pixel number",
+    "text": "The number is drawn tiny, every dot forced fully on or off, then enlarged. The data room shows its total this way."
+  },
+  "ledSign": {
+    "name": "LED sign",
+    "text": "Text is turned into dots, then steps to the left one lamp at a time. The board at the entrance is one of these."
+  },
+  "alertStack": {
+    "name": "Alert stack",
+    "text": "A new alert pushes in from the top; the older ones move down a place, fade a little and finally vanish. Going round here are the latest versions of the museum’s seven projects, each with the date of its last change.",
+    "captions": {
+      "tests": "{count} tests",
+      "commits": "{count} commits"
+    }
+  },
+  "chargeBar": {
+    "name": "Charge bar",
+    "text": "A streak of light keeps sweeping up to the current level. When the level changes, the bar catches up gradually."
+  },
+  "signalGrid": {
+    "name": "Signal wall",
+    "text": "New cells come in on the right and push the old ones left. Most are grey, some light up yellow and a rare few turn pink."
+  },
+  "tickDial": {
+    "name": "Tick dial",
+    "text": "A hand works its way round a ring of ticks, and the number in the middle follows the section it is in. Shown here is how many commits each of the museum’s seven projects has.",
+    "captions": {
+      "unit": "commits",
+      "total": "commits in total"
+    }
+  },
+  "liveTiles": {
+    "name": "Live tiles",
+    "text": "Six tiles, each playing its own little scene: some chat, some check things one by one, and one works through three steps.",
+    "captions": {
+      "ask": "Ask",
+      "review": "Review",
+      "chat": "Chat",
+      "scan": "Scan",
+      "reply": "Reply",
+      "flow": "Workflow"
+    }
+  },
+  "cardLinks": {
+    "name": "Linked cards",
+    "text": "A pointer carries the cards around one by one, and the lines tied to them bend to follow. The cards are the museum’s seven projects, with the latest version on the left and the number of tests on the right."
+  },
+  "appWipe": {
+    "name": "Screen wipe",
+    "text": "A vertical line sweeps across and leaves a different program behind it. All five are mock-ups; none of them does anything."
+  },
+  "querySteps": {
+    "name": "Said two ways",
+    "text": "One question written twice, as code and as SQL, with the lines that mean the same thing lit up together. The numbers at the end really are worked out in these five steps: how many printed pages each language in the museum’s projects would fill.",
+    "captions": {
+      "start": "start from lines of code",
+      "keep": "leave out Rust, the giant",
+      "add": "fifty lines make a page",
+      "group": "add up each language",
+      "sort": "most pages first",
+      "meaning": "WHAT THESE LINES DO",
+      "name": "LANGUAGE",
+      "total": "PAGES",
+      "note": "two ways to ask, one answer"
+    }
+  },
+  "taskRouter": {
+    "name": "Task router",
+    "text": "Jobs on the left go to the machines on the right, and each line lights up when its turn comes. Listed here are the checks this museum runs after every change."
+  },
+  "classDiagram": {
+    "name": "Type diagram",
+    "text": "Each box is one kind of data with its fields listed inside, and a line shows which kind uses which. Drawn here are four kinds that this museum’s work pages really use.",
+    "captions": {
+      "title": "four types behind the work pages",
+      "detail": "stats and works are matched by slug"
+    }
+  },
+  "branchGraph": {
+    "name": "Branch graph",
+    "text": "A project’s history, newest at the top. Coloured lines branch off to do something else and merge back when it is done. The list follows the order in which this museum was built."
+  },
+  "deployOrder": {
+    "name": "Build order",
+    "text": "Some things have to wait for others. Nobody arranged this order by hand: it is worked out from what each step needs. Shown here are the eight steps before this museum goes live, with files in gold and checks and assembly in teal.",
+    "captions": {
+      "title": "eight steps before this museum goes live",
+      "count": "{done} of {total}",
+      "note": "worked out from what each step needs"
+    }
+  },
+  "terminalFarm": {
+    "name": "Terminal wall",
+    "text": "Twenty terminals typing at once. The colour says whether each one is writing, testing or done. What they type is the code behind these effects.",
+    "captions": {
+      "write": "code",
+      "test": "test",
+      "done": "done"
+    }
+  },
+  "housePlan": {
+    "name": "Automatic drafting",
+    "text": "The cursor draws a two-storey house on its own: walls, doors and windows first, then the dimensions, then six finished sheets."
+  },
+  "houseModel": {
+    "name": "House model",
+    "text": "What follows the drafting: the sheets lie down, walls grow out of the lines, the four elevations settle onto them, then the roof goes on and the lamps light up. Drag to turn it."
+  },
+  "signalScope": {
+    "name": "Signal scope",
+    "text": "The sweep, the waveform and the dial all follow one signal: two bearings close in, and the source is where they cross."
+  },
+  "twoClocks": {
+    "name": "Two dates",
+    "text": "How many boxes were in the store depends on which day you ask about, and on which day’s books you go by. A delivery in October was only written down in late November. The old answer was not overwritten, so both can still be looked up.",
+    "captions": {
+      "known": "books of",
+      "since": "day in question",
+      "question": "boxes on {since}, by the books of {known}",
+      "note": "a late entry never erases the old answer"
+    }
+  },
+  "hexRadar": {
+    "name": "Hex radar",
+    "text": "Three hexagons ripple at their own pace while a hand sweeps round inside. Each corner can carry one figure."
+  },
+  "wireRing": {
+    "name": "Wire ring",
+    "text": "Sockets around the edge are wired to the dial in the middle, with sparks running in along the curves. The ticks near the pointer stretch and glow."
+  },
+  "palmScan": {
+    "name": "Palm scan",
+    "text": "It measures five fingertips, sweeps the palm and compares the lines. Redrawn while restoring the opening of an early work."
+  },
+  "aerialScan": {
+    "name": "Night aerial",
+    "text": "Canals, blocks, roofs and shadows are all worked out live on the graphics card, without a single image. The brackets hold on to boats."
+  },
+  "orbitTrack": {
+    "name": "Orbit chart",
+    "text": "One satellite per orbit. The nearest one holds the target, and when the target turns out of sight the next one is picked."
+  },
+  "fileGraph": {
+    "name": "File constellation",
+    "text": "Over a thousand dots stand for files, gathered by folder, with lines between the related ones. Every few seconds the camera moves in on one folder. The folders are this museum’s own; the dots and lines are random.",
+    "captions": {
+      "zoom": "ZOOM"
+    }
+  }
+}
