@@ -30,6 +30,7 @@ export function NavLinks({ className, itemClassName, onNavigate }: NavLinksProps
                 'group flex items-center gap-2.5 py-2 text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground',
                 itemClassName,
               )}
+              data-slot="nav-link"
               href={href}
               onClick={onNavigate}
             >

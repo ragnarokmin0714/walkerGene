@@ -1,0 +1,155 @@
+/*
+ * 兩種諜報螢幕共用的零件：背景、展區標題旁的儀器、底部狀態列。
+ * 日夜館用不到，所以平常是藏起來的；顏色與邊框寫在各自的檔案。
+ */
+.backdrop,
+.instrument,
+.acquired,
+.status-bar {
+  display: none;
+}
+
+:root:is([data-theme="intercept"], [data-theme="satellite"]) {
+  --status: 2.25rem;
+
+  /* 用鍵盤移動時，焦點不能被上下兩條蓋住 */
+  scroll-padding-block: 5rem calc(var(--status) + 1.5rem);
+
+  & .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: block;
+  }
+
+  & [data-slot="site-footer"] {
+    margin-bottom: var(--status);
+  }
+
+  /* 標題列與儀器排成一塊面板；儀器貼齊面板的右緣 */
+  & [data-slot="hall-panel"] {
+    padding: 1.5rem;
+
+    @media (width >= 64rem) {
+      flex-wrap: nowrap;
+      padding: 0 0 0 2rem;
+    }
+  }
+
+  & .instrument {
+    display: block;
+    flex: none;
+    width: 100%;
+    height: 10rem;
+
+    @media (width >= 64rem) {
+      width: min(36%, 31rem);
+      height: 14.5rem;
+    }
+  }
+
+  /* 標題像打字一樣一格一格出現，後面跟著游標 */
+  & [data-slot="hall-panel"] h1 {
+    position: relative;
+    justify-self: start;
+    animation: type-in 0.7s steps(8) both;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block: 0.12em;
+      left: calc(100% + 0.18em);
+      width: 0.42em;
+      background: var(--hall);
+      animation: type-cursor 0.9s steps(1) 6 forwards;
+    }
+  }
+
+  & .status-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: var(--status);
+    padding-inline: clamp(0.75rem, 2vw, 1.5rem);
+    font-family: var(--font-barlow), var(--han-sans), monospace;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  & .status-figures {
+    display: flex;
+    overflow: hidden;
+
+    & dd { font-variant-numeric: tabular-nums; }
+
+    /* 手機放不下全部的數字 */
+    @media (width < 48rem) {
+      & > div:nth-child(n + 3) { display: none; }
+    }
+  }
+
+  /* 捲到哪裡；瀏覽器不支援時整條藏起來 */
+  & .status-scroll {
+    display: none;
+    flex: none;
+    width: clamp(6rem, 18vw, 16rem);
+
+    @supports (animation-timeline: scroll()) {
+      display: block;
+    }
+
+    & > span {
+      display: block;
+      height: 100%;
+      transform-origin: left;
+      animation: status-scroll linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  /* 展架上的照片不再側著身：這裡是螢幕，不是牆面 */
+  & [data-slot="frame"] {
+    transform: none;
+  }
+}
+
+@keyframes type-in {
+  from {
+    clip-path: inset(-0.2em 100% -0.2em 0);
+  }
+
+  to {
+    clip-path: inset(-0.2em -1em -0.2em 0);
+  }
+}
+
+@keyframes type-cursor {
+  50% {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes status-scroll {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* 停用動態時，捲動進度仍然要準：它跟著捲軸走，不是自己在動 */
+[data-motion="off"] .status-scroll > span {
+  animation: status-scroll linear both !important;
+  animation-timeline: scroll(root) !important;
+}

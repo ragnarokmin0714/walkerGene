@@ -1,0 +1,438 @@
+{
+  "beach-huts": {
+    "width": 1600,
+    "height": 936,
+    "widths": [
+      800,
+      1600
+    ],
+    "crop": "banner@0.5,0.5",
+    "author": "W.carter",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Beach_huts_at_St%C3%A5ngehuvud_6.jpg",
+    "sha1": "0e5182b55b04dc537f2cd8359f76a87bcd5cb660"
+  },
+  "bay-sunset": {
+    "width": 1600,
+    "height": 936,
+    "widths": [
+      800,
+      1600
+    ],
+    "crop": "banner@0.5,0.5",
+    "author": "Wilfredor",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Juan_Griego_Sunset.jpg",
+    "sha1": "31e75119e15518b56ee9658bb629a4e4d0c3e174"
+  },
+  "cyan-car": {
+    "width": 1600,
+    "height": 936,
+    "widths": [
+      800,
+      1600
+    ],
+    "crop": "banner@0.5,0.5-0.449,0.669,0.041,0.038",
+    "author": "Wilfredor",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cyan_1952_Chevrolet_beside_a_cobra-head_street_light_in_San_Juan_Bautista,_Margarita_Island,_Venezuela.jpg",
+    "sha1": "99057025fdfafe85c93b8a301633eb4c9e3dbb04"
+  },
+  "lavender": {
+    "width": 1600,
+    "height": 936,
+    "widths": [
+      800,
+      1600
+    ],
+    "crop": "banner@0.5,0.5",
+    "author": "Wilfredor",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lavender_field_at_La_Seigneurie_de_l%27%C3%8Ele_d%27Orl%C3%A9ans_1.jpg",
+    "sha1": "65e4c986656fbe2a3501e5c0805a267d9998e2df"
+  },
+  "bulldog": {
+    "width": 960,
+    "height": 582,
+    "widths": [
+      480,
+      960
+    ],
+    "crop": "card@0.5,0.5",
+    "author": "W.carter",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:French_bulldog_in_life_jacket.jpg",
+    "sha1": "e0803f128145d56a42ac447036c451b0488d24e7"
+  },
+  "toy-truck": {
+    "width": 960,
+    "height": 582,
+    "widths": [
+      480,
+      960
+    ],
+    "crop": "card@0.5,0.5",
+    "author": "W.carter",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Plastic_toy_truck_and_pail_in_sand.jpg",
+    "sha1": "a761c1bf02f113efe3ce60beb17a07bd02861ddf"
+  },
+  "pelican": {
+    "width": 960,
+    "height": 582,
+    "widths": [
+      480,
+      960
+    ],
+    "crop": "card@0.5,0.5",
+    "author": "Wilfredor",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pelican_in_Margarita_island.jpg",
+    "sha1": "886bb0a79cebb47b9381843abc1e04b7555e28f5"
+  },
+  "peppers": {
+    "width": 960,
+    "height": 582,
+    "widths": [
+      480,
+      960
+    ],
+    "crop": "card@0.5,0.5",
+    "author": "Wilfredor",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Aj%C3%AD_dulce_peppers_at_a_market_in_Maracaibo.jpg",
+    "sha1": "8521a29b2c7b625b5852bd4daccf8989f23a326d"
+  },
+  "sheep": {
+    "width": 960,
+    "height": 582,
+    "widths": [
+      480,
+      960
+    ],
+    "crop": "card@0.5,0.5",
+    "author": "W.carter",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sheep_lounging_in_the_shade_of_a_tree_at_R%C3%B6e_Castle.jpg",
+    "sha1": "b68ae37691c83e58bfc75db7e37b3546c9cfc400"
+  },
+  "snow-bike": {
+    "width": 960,
+    "height": 582,
+    "widths": [
+      480,
+      960
+    ],
+    "crop": "card@0.5,0.5",
+    "author": "Wilfredor",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bike_on_a_snowy_street_in_Quebec_City_at_night.jpg",
+    "sha1": "c10b8c7f290db323b0258a84ffedb11a121aa693"
+  },
+  "barrels": {
+    "width": 960,
+    "height": 582,
+    "widths": [
+      480,
+      960
+    ],
+    "crop": "card@0.5,0.5",
+    "author": "W.carter",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Four_barrels_by_the_sea.jpg",
+    "sha1": "2fde811b8278b59b112adb47cb26cd8d1b1d1b89"
+  },
+  "blue-window": {
+    "width": 960,
+    "height": 582,
+    "widths": [
+      480,
+      960
+    ],
+    "crop": "card@0.5,0.5",
+    "author": "Wilfredor",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Colonial_Windows_in_San_Juan_Bautista.jpg",
+    "sha1": "82775460babe77daae7c5985939fc0b71b9d435d"
+  },
+  "beached-boat": {
+    "width": 960,
+    "height": 582,
+    "widths": [
+      480,
+      960
+    ],
+    "crop": "card@0.5,0.5",
+    "author": "Wilfredor",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Beached_wooden_fishing_boat_leaning_beside_the_lagoon_at_Chacachacare,_Margarita_Island,_Venezuela.jpg",
+    "sha1": "15585f44a8dcd272cb44550f0b0fd7ad98aff05d"
+  },
+  "night-lane": {
+    "width": 720,
+    "height": 911,
+    "widths": [
+      360,
+      720
+    ],
+    "crop": "tall@0.42,0.5",
+    "author": "Wilfredor",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Petit_Champlain_at_night,_Quebec_city.jpg",
+    "sha1": "79aa79e98e20de5e5c86e8babd9de20ac42cce84"
+  },
+  "snow-walker": {
+    "width": 720,
+    "height": 912,
+    "widths": [
+      360,
+      720
+    ],
+    "crop": "tall@0.74,0.5",
+    "author": "Wilfredor",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Person_walking_in_a_snowstorm_in_Quebec_City.jpg",
+    "sha1": "773a9c44ce1dd2e3f35e6671185267154e996047"
+  },
+  "misty-cliffs": {
+    "width": 720,
+    "height": 911,
+    "widths": [
+      360,
+      720
+    ],
+    "crop": "tall@0.5,0.5",
+    "author": "W.carter",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cliffs_by_a_misty_road_in_Holma.jpg",
+    "sha1": "b54e1d8ee5c8eca841ef2c41ab5763e6b6a65a18"
+  },
+  "strand": {
+    "width": 1280,
+    "height": 744,
+    "widths": [
+      640,
+      1280
+    ],
+    "crop": "wide@0.5,0.5",
+    "author": "W.carter",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Small_panorama_of_N%C3%B8rre_Vorup%C3%B8r_Strand.jpg",
+    "sha1": "1131f343197ffee40058d7a9a37e522cc3e3f972"
+  },
+  "jetty": {
+    "width": 720,
+    "height": 911,
+    "widths": [
+      360,
+      720
+    ],
+    "crop": "tall@0.5,0.5",
+    "author": "W.carter",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Jetty_at_Gullmarsvik_on_a_rainy_day.jpg",
+    "sha1": "c5add5584a9599cc093b1c86d06bec04bdcb1267"
+  },
+  "sunset-birches": {
+    "width": 720,
+    "height": 911,
+    "widths": [
+      360,
+      720
+    ],
+    "crop": "tall@0.5,0.5",
+    "author": "W.carter",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Sunset_with_tree.jpg",
+    "sha1": "ba0270a17ff36a64417a841d0aaa083d08dc09dd"
+  },
+  "autumn-maples": {
+    "width": 720,
+    "height": 911,
+    "widths": [
+      360,
+      720
+    ],
+    "crop": "tall@0.5,0.5",
+    "author": "Wilfredor",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Autumn_trees_and_path_in_Quebec_City.jpg",
+    "sha1": "0abd825f8d2684ba428396926b5feaac2d4ff43e"
+  },
+  "thunder-cloud": {
+    "width": 720,
+    "height": 911,
+    "widths": [
+      360,
+      720
+    ],
+    "crop": "tall@0.5,0.5",
+    "author": "W.carter",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Thunder_cloud_over_G%C3%A5seberg.jpg",
+    "sha1": "a0b7a829756595ae452462c986b80a44fbf11327"
+  },
+  "river-valley": {
+    "width": 1280,
+    "height": 744,
+    "widths": [
+      640,
+      1280
+    ],
+    "crop": "wide@0.5,0.5",
+    "author": "Wilfredor",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jacques-Cartier_River_and_Montagne_de_la_Sautauriski_on_a_cloudy_morning.jpg",
+    "sha1": "d0993cf78e07e27d46e8f17017f88cd8177895ad"
+  },
+  "old-town-night": {
+    "width": 1280,
+    "height": 744,
+    "widths": [
+      640,
+      1280
+    ],
+    "crop": "wide@0.5,0.5",
+    "author": "Wilfredor",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chateau_Frontenac_illuminated_at_night_in_Quebec_City.jpg",
+    "sha1": "33eeec7b58edbddcf174335d0d214a5b66f9bc02"
+  },
+  "ice-drop": {
+    "width": 720,
+    "height": 911,
+    "widths": [
+      360,
+      720
+    ],
+    "crop": "tall@0.5,0.62",
+    "author": "Wilfredor",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ice_on_a_branch_in_Quebec_City.jpg",
+    "sha1": "6925377d0bbe90f240affd6c6e7e297700f6277e"
+  },
+  "birches": {
+    "width": 720,
+    "height": 911,
+    "widths": [
+      360,
+      720
+    ],
+    "crop": "tall@0.5,0.5",
+    "author": "W.carter",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Birch_forest_Gullmarsskogen_1.jpg",
+    "sha1": "c1110e969fb5fbfbc0868d9896e59456f525295b"
+  },
+  "rails": {
+    "width": 720,
+    "height": 911,
+    "widths": [
+      360,
+      720
+    ],
+    "crop": "tall@0.5,0.5",
+    "author": "W.carter",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Common_railroad_crossing.jpg",
+    "sha1": "ee5b9bea409d888e6cf920e30df4700245a31783"
+  },
+  "sun-lantern": {
+    "width": 720,
+    "height": 912,
+    "widths": [
+      360,
+      720
+    ],
+    "crop": "tall@0.5,0.5",
+    "author": "W.carter",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Sun_lantern_in_misty_willows.jpg",
+    "sha1": "97f8529242d640497c8ecb05eeae50e85d891dc3"
+  },
+  "autumn-alley": {
+    "width": 1280,
+    "height": 744,
+    "widths": [
+      640,
+      1280
+    ],
+    "crop": "wide@0.5,0.5",
+    "author": "Wilfredor",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tree-lined_alley_in_autumn_in_the_Parc_du_Bois-de-Coulonge.jpg",
+    "sha1": "6ee067aee60c864804a5e3e5e914555c3f27f151"
+  },
+  "river-dusk": {
+    "width": 1920,
+    "height": 1038,
+    "widths": [
+      960,
+      1920
+    ],
+    "crop": "hero@0.5,0.5",
+    "author": "Wilfredor",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jacques-Cartier_River_at_dusk_between_forested_slopes.jpg",
+    "sha1": "226e98bff90529fe77070e318d4bffb872ec10cb"
+  },
+  "thorn-tree": {
+    "width": 960,
+    "height": 644,
+    "widths": [
+      480,
+      960
+    ],
+    "crop": "story@0.5,0.5",
+    "author": "Wilfredor",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Umbrella-shaped_thorn_tree_in_dry_grassland_on_Margarita_Island,_Venezuela.jpg",
+    "sha1": "2a41a445542e1d90b711357a291799974408a9bc"
+  },
+  "hill-castle": {
+    "width": 960,
+    "height": 644,
+    "widths": [
+      480,
+      960
+    ],
+    "crop": "story@0.5,0.5",
+    "author": "Wilfredor",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Neuschwanstein_Castle_2024.jpg",
+    "sha1": "4e1033bb1df2b3ff41f892e62e5617f2604c55d7"
+  },
+  "white-city": {
+    "width": 960,
+    "height": 644,
+    "widths": [
+      480,
+      960
+    ],
+    "crop": "story@0.5,0.5",
+    "author": "Wilfredor",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Snow-covered_Quebec_City_skyline_in_fog.jpg",
+    "sha1": "93779c5653cb4271d6e85e3f09c6a3e6716b0e89"
+  },
+  "red-house": {
+    "width": 960,
+    "height": 645,
+    "widths": [
+      480,
+      960
+    ],
+    "crop": "story@0.5,0.5",
+    "author": "Wilfredor",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Red_house_in_snow_near_Quebec_City.jpg",
+    "sha1": "c13c62d930e72812357179740b5e20113333e29a"
+  },
+  "all": {
+    "width": 560,
+    "height": 700,
+    "widths": [
+      560
+    ]
+  }
+}

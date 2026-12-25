@@ -8,6 +8,39 @@
       1600
     ]
   },
+  "chaser-alert": {
+    "width": 1400,
+    "height": 593,
+    "widths": [
+      480,
+      960,
+      1400
+    ]
+  },
+  "chaser-area-ring": {
+    "width": 960,
+    "height": 959,
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "chaser-finger-ring": {
+    "width": 640,
+    "height": 657,
+    "widths": [
+      480,
+      640
+    ]
+  },
+  "chaser-palm": {
+    "width": 697,
+    "height": 970,
+    "widths": [
+      480,
+      697
+    ]
+  },
   "chonkgene-family": {
     "width": 1608,
     "height": 508,

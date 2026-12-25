@@ -5,6 +5,8 @@ import { hueToRgb } from '@/lib/color'
 import { HALL_LIGHTS } from '@/lib/halls'
 import { joinList } from '@/lib/list'
 import { cumulate, niceTicks, stackAreas } from '@/lib/stack'
+import { THEMES } from '@/lib/themes'
+import zh from '../../messages/zh-TW.json'
 
 describe('niceTicks', () => {
   it.each([
@@ -65,11 +67,28 @@ describe('joinList', () => {
   it('依語言換分隔符號', () => {
     expect(joinList('zh-TW', ['Rust', 'egui'])).toBe('Rust、egui')
     expect(joinList('en', ['Rust', 'egui'])).toBe('Rust, egui')
+    expect(joinList('ja', ['Rust', 'egui'])).toBe('Rust、egui')
   })
 })
 
-it('畫布用的展區色和 globals.css 的夜間館一致', () => {
-  const [, night] = readFileSync('src/app/globals.css', 'utf8').match(/^\.dark {([^}]+)}/m) ?? []
+describe('外觀', () => {
+  /** 一段 CSS 規則裡設定了哪些變數 */
+  const variables = (rules: string) => new Map([...rules.matchAll(/^ {2}(--[\w-]+): (.+);$/gm)].map(([, name, value]) => [name, value]))
+  const night = variables(readFileSync('src/app/globals.css', 'utf8').match(/^\.dark {([^}]+)}/m)?.[1] ?? '')
 
-  for (const [hall, color] of Object.entries(HALL_LIGHTS)) expect(night).toContain(`--${hall}: ${color};`)
+  it('畫布用的展區色和 globals.css 的夜間館一致', () => {
+    for (const [hall, color] of Object.entries(HALL_LIGHTS)) expect(night.get(`--${hall}`)).toBe(color)
+  })
+
+  it('選單裡每一種都有名稱和說明', () => {
+    expect(Object.keys(zh.nav.looks)).toEqual([...THEMES])
+  })
+
+  it.each(THEMES.slice(2))('%s 重新指定了夜間館的每一個顏色，展示櫃裡也一樣', (look) => {
+    const css = readFileSync(`src/app/looks/${look}.css`, 'utf8')
+    const [, rules] = css.match(new RegExp(`^:root\\[data-theme="${look}"\\],\\n\\[data-theme="${look}"\\] \\.dark {([^}]+)}`, 'm')) ?? []
+
+    expect(night.size).toBeGreaterThan(20)
+    expect([...night.keys()].filter((name) => !variables(rules ?? '').has(name))).toEqual([])
+  })
 })

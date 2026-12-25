@@ -19,6 +19,13 @@ export interface PenDefaults {
 
 export type Paint = string | CanvasGradient
 
+/** #rrggbb 加上透明度 */
+export const translucent = (hex: string, alpha: number): string => {
+  const channel = (at: number) => parseInt(hex.slice(at, at + 2), 16)
+
+  return `rgba(${channel(1)},${channel(3)},${channel(5)},${alpha})`
+}
+
 const GLOW_SIZE = 64
 const sprites = new Map<string, HTMLCanvasElement>()
 

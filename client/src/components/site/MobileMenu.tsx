@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
-import { LanguageLink } from './LanguageLink'
+import { LanguageLinks } from './LanguageLinks'
 import { NavLinks } from './NavLinks'
 
 /** 手機版選單 */
@@ -31,9 +31,11 @@ export function MobileMenu() {
             onNavigate={() => setOpen(false)}
           />
         </nav>
-        <LanguageLink
-          className="mx-6 py-4 text-lg text-muted-foreground hover:text-foreground sm:hidden"
-          onClick={() => setOpen(false)}
+        <LanguageLinks
+          className="mx-6 gap-6 sm:hidden"
+          itemClassName="py-4 text-lg"
+          full
+          onNavigate={() => setOpen(false)}
         />
       </SheetContent>
     </Sheet>

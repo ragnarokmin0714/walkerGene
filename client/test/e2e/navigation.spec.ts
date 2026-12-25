@@ -1,9 +1,9 @@
-import { expect, overflow, test } from './fixtures'
+import { expect, LOCALES, overflow, test } from './fixtures'
 
 test('站內每個連結和檔案都存在', async ({ request }, { project }) => {
   test.skip(project.name === 'phone', '和畫面寬度無關')
 
-  const queue = ['/zh-TW/', '/en/']
+  const queue = LOCALES.map((locale) => `/${locale}/`)
   const seen = new Set(queue)
   const broken: string[] = []
 
@@ -22,15 +22,22 @@ test('站內每個連結和檔案都存在', async ({ request }, { project }) =>
   }
 
   expect(broken).toEqual([])
-  expect(queue.filter((path) => path.endsWith('/')).length).toBeGreaterThan(25)
+  expect(queue.filter((path) => path.endsWith('/')).length).toBeGreaterThan(45)
 })
 
-test('切換語言時留在同一頁', async ({ page, isMobile }) => {
+test('切換語言時留在同一頁，外觀和動態設定也不變', async ({ page, isMobile }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('wg-theme', 'satellite')
+    localStorage.setItem('wg-motion', 'off')
+  })
   await page.goto('/zh-TW/works/gamegene/')
   if (isMobile) await page.getByRole('button', { name: '開啟選單' }).click()
   await page.getByRole('link', { name: 'English' }).click()
   await expect(page).toHaveURL('/en/works/gamegene/')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'satellite')
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'off')
+  await expect(page.getByRole('button', { name: 'Look: Satellite' })).toBeVisible()
 })
 
 test('從選單走到數據室', async ({ page, isMobile }) => {
@@ -42,7 +49,7 @@ test('從選單走到數據室', async ({ page, isMobile }) => {
   expect(await overflow(page)).toBe(0)
 })
 
-for (const [language, target] of [['zh-TW', '/zh-TW/'], ['en-US', '/en/'], ['ja-JP', '/zh-TW/']]) {
+for (const [language, target] of [['zh-TW', '/zh-TW/'], ['en-US', '/en/'], ['ja-JP', '/ja/'], ['fr-FR', '/zh-TW/']]) {
   test.describe(`瀏覽器語言是 ${language}`, () => {
     test.use({ locale: language })
 
@@ -53,12 +60,14 @@ for (const [language, target] of [['zh-TW', '/zh-TW/'], ['en-US', '/en/'], ['ja-
   })
 }
 
-test('找不到的網址回 404，兩種語言都能回入口', async ({ page, watched }) => {
+test('找不到的網址回 404，每種語言都能回入口', async ({ page, watched }) => {
   const response = await page.goto('/zh-TW/nothing-here/')
 
   expect(response?.status()).toBe(404)
-  await expect(page.getByRole('link', { name: '回到入口' })).toHaveAttribute('href', '/zh-TW/')
-  await expect(page.locator('section[lang="en"] a')).toHaveAttribute('href', '/en/')
+  for (const locale of LOCALES) {
+    await expect(page.locator(`section[lang="${locale}"]`).getByRole('link')).toHaveAttribute('href', `/${locale}/`)
+  }
+
   // 瀏覽器會把這一頁自己的 404 狀態記成錯誤，其他錯誤照樣不行
   watched.problems = watched.problems.filter((problem) => !problem.includes('404 (Not Found)'))
 })

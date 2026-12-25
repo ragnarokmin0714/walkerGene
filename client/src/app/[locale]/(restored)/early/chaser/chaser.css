@@ -1,0 +1,281 @@
+/*
+ * Chaser「關於我們」的裝飾與動畫，數值照 2018 年的 about.css 與 navbar.css。
+ * 只在這一頁載入；版面用 Tailwind，這裡只放寫成工具類別會很難讀的部分。
+ */
+.chaser {
+  /* 科技框的青色、訊號的綠色、選單的深灰與金色 */
+  --cyan: rgb(0 250 252 / 90%);
+  --cyan-text: #00fafc;
+  --signal: #058348;
+  --slate: #3e3a39;
+  --gold: #fdd084;
+  --panel: linear-gradient(-175deg, rgb(0 250 252 / 30%) 1%, rgb(0 250 252 / 10%));
+  --panel-flat: linear-gradient(rgb(0 200 202 / 30%) 0 0);
+  --tech: var(--font-michroma), var(--font-sans);
+  --serif: var(--font-playfair), "Chaser zh-TW", var(--han-serif), serif;
+  --nav: 50px;
+  --fz-1: 2.25rem;
+  --fz-2: 1.875rem;
+  --fz-3: 1.5rem;
+  --fz-4: 1.25rem;
+
+  /* 外框的下邊界留在頁面裡，不要把頁尾推開 */
+  display: flow-root;
+  background: #fff;
+  color: rgb(255 255 255 / 70%);
+  color-scheme: dark;
+  font-family: var(--serif);
+
+  &:lang(ja) {
+    --serif: var(--font-playfair), "Chaser ja", var(--han-serif), serif;
+  }
+}
+
+@media (width >= 769px) {
+  .chaser {
+    --nav: 90px;
+  }
+}
+
+/* 原版在 1200 到 1600 之間用小一級的字 */
+@media (1200px <= width <= 1600px) {
+  .chaser {
+    --fz-1: 1.875rem;
+    --fz-2: 1.5rem;
+    --fz-3: 1.25rem;
+    --fz-4: 1rem;
+  }
+}
+
+/* 原版的 BankGothic 間距收得很緊；Michroma 縮成七成、加粗一點就很接近。行高照原版 */
+.chaser-tech {
+  font-family: var(--tech);
+  font-size: calc(var(--fz) * 0.7);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: calc(var(--fz) * var(--leading));
+  word-spacing: 0.25em;
+
+  --fz: var(--fz-4);
+  --leading: 1.5;
+
+  &[data-size="1"] { --fz: var(--fz-1); --leading: 1.3; letter-spacing: -0.02em; word-spacing: 0; }
+  &[data-size="2"] { --fz: var(--fz-2); --leading: 1.4; }
+  &[data-size="3"] { --fz: var(--fz-3); }
+}
+
+/* 服務圖示下面的小字；圖示縮小時跟著縮 */
+.chaser-caption {
+  letter-spacing: -0.12em;
+
+  @media (1200px <= width <= 1400px) {
+    --fz: 0.875rem;
+  }
+}
+
+.chaser-tech-bold {
+  -webkit-text-stroke: 0.035em currentcolor;
+}
+
+/* 螢幕外框：圓角、黑色厚邊、往外暈開的影子 */
+.chaser-frame {
+  border: 10px solid;
+  border-color: #020202 #080808 #121212;
+  border-radius: 2rem;
+  box-shadow:
+    inset 0 0 18rem black,
+    inset 0 0 3rem black,
+    0 0 10rem black;
+}
+
+/* 螢幕上的橫紋，蓋在所有內容上面 */
+.chaser-lines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(transparent, transparent 3px, var(--scan, rgb(0 0 0 / 30%))) 0 0 / 4px 4px;
+}
+
+/* 第二個畫面的底：50px 的方格，交點上有金色小點 */
+.chaser-grid {
+  background:
+    linear-gradient(rgb(255 255 255 / 10%) 1px, transparent 1px) calc(50% - 25px) 0 / 50px 50px,
+    linear-gradient(to right, rgb(255 255 255 / 10%) 1px, transparent 1px) calc(50% - 25px) 0 / 50px 50px,
+    radial-gradient(circle, rgb(253 208 132 / 30%) 2px, transparent 2px) calc(50% - 25px) -25px / 50px 50px,
+    radial-gradient(#3e3a39, #313131);
+}
+
+/* 四邊細線加上四個角的粗折角 */
+.chaser-corners {
+  --edge: linear-gradient(var(--cyan) 0 0);
+
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      var(--edge) 0 0 / 100% 2px,
+      var(--edge) 0 100% / 100% 2px,
+      var(--edge) 0 0 / 2px 100%,
+      var(--edge) 100% 0 / 2px 100%,
+      var(--edge) 0 0 / 20px var(--corner, 6px),
+      var(--edge) 100% 0 / 20px var(--corner, 6px),
+      var(--edge) 0 100% / 20px var(--corner, 6px),
+      var(--edge) 100% 100% / 20px var(--corner, 6px),
+      var(--edge) 0 0 / var(--corner, 6px) 20px,
+      var(--edge) 100% 0 / var(--corner, 6px) 20px,
+      var(--edge) 0 100% / var(--corner, 6px) 20px,
+      var(--edge) 100% 100% / var(--corner, 6px) 20px;
+    background-repeat: no-repeat;
+  }
+}
+
+@media (width <= 1400px) {
+  .chaser-corners {
+    --corner: 4px;
+  }
+}
+
+/* 兩端有圓點的線；top / bottom 是橫線，left / right 是直線 */
+.chaser-rule {
+  --dot: radial-gradient(circle, var(--cyan) 4.6px, transparent 5px);
+
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+
+  &[data-side="top"],
+  &[data-side="bottom"] {
+    inset-inline: 0;
+    height: 10px;
+    background-image: var(--dot), var(--dot), linear-gradient(var(--cyan) 0 0);
+    background-position: 0 0, 100% 0, 50% 50%;
+    background-size: 10px 10px, 10px 10px, calc(100% - 10px) 2px;
+  }
+
+  &[data-side="left"],
+  &[data-side="right"] {
+    inset-block: 0;
+    width: 10px;
+    background-image: var(--dot), var(--dot), linear-gradient(var(--cyan) 0 0);
+    background-position: 0 0, 0 100%, 50% 50%;
+    background-size: 10px 10px, 10px 10px, 2px calc(100% - 10px);
+  }
+
+  &[data-side="top"] { top: -4px; }
+  &[data-side="bottom"] { bottom: -4px; }
+  &[data-side="left"] { left: -4px; }
+  &[data-side="right"] { right: -4px; }
+}
+
+.chaser-panel { background-image: var(--panel); }
+.chaser-panel-flat { background-image: var(--panel-flat); }
+
+/* 沿革最後一個字後面閃爍的底線 */
+.chaser-prompt::after {
+  content: " _";
+  animation: chaser-blink 1s infinite;
+}
+
+/* 選單：指到時歪一下，並且多一個彈孔 */
+.chaser-item {
+  position: relative;
+  transform-origin: 0 100%;
+  transition: transform 0.1s;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--bullet) right / contain no-repeat;
+    filter: drop-shadow(0 0 3px rgb(0 0 0 / 50%));
+    opacity: 0;
+    transition: opacity 0.1s;
+  }
+
+  &[data-active="true"]::after {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (width >= 769px) {
+  .chaser-item:hover {
+    transform: skewX(-5deg) rotateZ(3deg);
+
+    &::after {
+      opacity: 1;
+    }
+  }
+}
+
+/* 綠球：32 個圓圈各轉一個角度，整顆 16 秒轉一圈 */
+.chaser-sphere {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  margin: auto;
+  transform-style: preserve-3d;
+  animation: chaser-turn 16s linear infinite reverse;
+
+  & > span {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgb(5 131 72 / 70%), inset 0 0 10px rgb(5 131 72 / 50%);
+    transform: var(--turn);
+    animation: chaser-unfold 1s ease-in-out;
+  }
+}
+
+/* 開場還在播的時候先等著，播完或跳過才張開；換一個動畫名稱才會從頭播 */
+.chaser-frame:has(> .chaser-scan) .chaser-sphere > span {
+  animation: chaser-unfold-late 1s ease-in-out 8.5s backwards;
+}
+
+@media (width <= 1400px) {
+  .chaser-sphere {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+/* 0 和 1 每秒往上 50px，字距收到 0 連成鎖鏈；內容重複兩次，接起來沒有縫 */
+.chaser-stream {
+  letter-spacing: -0.17em;
+  animation: chaser-rise calc(var(--rows) * 24s / 50) linear infinite;
+}
+
+@keyframes chaser-blink {
+  50% { opacity: 0; }
+}
+
+@keyframes chaser-turn {
+  to { transform: rotateY(360deg) rotateZ(360deg); }
+}
+
+@keyframes chaser-unfold {
+  0% { opacity: 0.1; width: 0; height: 20%; }
+  25% { opacity: 1; width: 100%; height: 20%; }
+  100% { height: 100%; }
+}
+
+@keyframes chaser-unfold-late {
+  0% { opacity: 0.1; width: 0; height: 20%; }
+  25% { opacity: 1; width: 100%; height: 20%; }
+  100% { height: 100%; }
+}
+
+@keyframes chaser-rise {
+  to { translate: 0 -50%; }
+}

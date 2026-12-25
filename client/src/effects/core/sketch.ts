@@ -1,4 +1,5 @@
-import { beginFrame, createStage, get2d, type StageOptions } from './stage'
+import { get2d } from './context'
+import { beginFrame, createStage, type StageOptions } from './stage'
 import type { EffectEnv, EffectFactory } from './types'
 
 interface Scene<P> {

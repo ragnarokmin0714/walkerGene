@@ -1,13 +1,65 @@
+import zh from '../../messages/zh-TW.json' with { type: 'json' }
+import { isDark, THEMES } from '../../src/lib/themes'
 import { expect, LOCALES, test } from './fixtures'
 
-test('換成日間館後，重新整理仍然是日間館', async ({ page }) => {
-  await page.goto('/zh-TW/')
-  await expect(page.locator('html')).toHaveClass(/dark/)
-  await page.getByRole('button', { name: '開燈，換成日間館' }).click()
-  await expect(page.locator('html')).not.toHaveClass(/dark/)
-  await page.reload()
-  await expect(page.locator('html')).not.toHaveClass(/dark/)
-  await expect(page.getByRole('button', { name: '關燈，換成夜間館' })).toBeVisible()
+test('從選單換成每一種外觀，重新整理後還記得', async ({ page }) => {
+  await page.goto('/zh-TW/works/')
+
+  const html = page.locator('html')
+  const menu = page.getByRole('radiogroup', { name: '外觀' })
+
+  await expect(html).toHaveAttribute('data-theme', THEMES[0])
+
+  // 從第二種開始，最後回到預設的那一種
+  for (const theme of [...THEMES.slice(1), THEMES[0]]) {
+    const { name } = zh.nav.looks[theme]
+
+    await page.getByRole('button', { name: /^外觀：/ }).click()
+    await menu.getByText(name, { exact: true }).click()
+    await expect(html).toHaveAttribute('data-theme', theme)
+    expect(await html.evaluate((element) => element.classList.contains('dark'))).toBe(isDark(theme))
+    // 轉場結束才會把整頁的記號拿掉
+    await expect(html).not.toHaveAttribute('data-transition')
+    await page.keyboard.press('Escape')
+    await expect(menu).toBeHidden()
+
+    await page.reload()
+    await expect(html).toHaveAttribute('data-theme', theme)
+    await expect(page.getByRole('button', { name: `外觀：${name}` })).toBeVisible()
+  }
+})
+
+test('外觀選單用鍵盤就能操作', async ({ page }) => {
+  await page.goto('/zh-TW/works/')
+  await page.getByRole('button', { name: '外觀：夜間館' }).focus()
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('radio', { name: '夜間館' })).toBeFocused()
+  await page.keyboard.press('ArrowDown')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'day')
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('button', { name: '外觀：日間館' })).toBeFocused()
+})
+
+for (const [theme, effect] of [['intercept', 'signal-scope'], ['satellite', 'orbit-track']] as const) {
+  test(`${zh.nav.looks[theme].name}：儀器畫得出來，狀態列不蓋住頁尾`, async ({ page }) => {
+    await page.addInitScript((value) => localStorage.setItem('wg-theme', value), theme)
+    await page.goto('/zh-TW/works/')
+    await expect(page.locator(`.instrument canvas[data-effect="${effect}"]`)).toHaveAttribute('data-state', 'ready')
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+
+    const footer = await page.getByRole('contentinfo').boundingBox()
+    const bar = await page.locator('.status-bar').boundingBox()
+
+    expect(footer && bar && footer.y + footer.height <= bar.y + 1).toBe(true)
+  })
+}
+
+test('夜間館沒有多出來的儀器和背景要畫', async ({ page }) => {
+  await page.goto('/zh-TW/works/')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page.locator('.instrument canvas, .backdrop canvas')).toHaveCount(0)
+  await expect(page.locator('.status-bar')).toBeHidden()
 })
 
 test('日間館的展櫃仍然用夜間館的展區色', async ({ page }) => {
@@ -34,15 +86,20 @@ test('拖動成長圖的滑桿，合計跟著變', async ({ page }) => {
   await expect(total).toHaveText(latest ?? '')
 })
 
-test('中文標題用的是館內的字型', async ({ page }) => {
-  await page.goto('/zh-TW/')
-  await page.evaluate(() => document.fonts.ready)
+for (const [locale, other] of [['zh-TW', 'ja'], ['ja', 'zh-TW']]) {
+  test(`${locale} 的標題用館內的字型，不下載另一種語言的`, async ({ page }) => {
+    const fonts: string[] = []
 
-  const loaded = await page.evaluate(() =>
-    [...document.fonts].filter(({ status }) => status === 'loaded').map(({ family }) => family))
-
-  expect(loaded.length).toBeGreaterThanOrEqual(3)
-})
+    page.on('request', (request) => {
+      if (request.resourceType() === 'font') fonts.push(request.url())
+    })
+    await page.goto(`/${locale}/`)
+    await page.evaluate(() => document.fonts.ready)
+    expect(await page.evaluate((family) => document.fonts.check(`900 1rem "${family}"`), `Headline ${locale}`)).toBe(true)
+    expect(fonts.some((url) => url.includes(`headline-${locale}.`))).toBe(true)
+    expect(fonts.filter((url) => url.includes(`-${other}.`))).toEqual([])
+  })
+}
 
 for (const locale of LOCALES) {
   test(`工作室的字都放得進房間裡（${locale}）`, async ({ page }) => {

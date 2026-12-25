@@ -1,3 +1,5 @@
+import { SubsetFont } from '@/components/site/SubsetFont'
+import { routing } from '@/i18n/routing'
 import { BOOT_SCRIPT } from '@/lib/boot-script'
 import { SITE_URL } from '@/lib/site-url'
 import messages from '../../../messages/zh-TW.json'
@@ -16,6 +18,7 @@ export default function EntryLayout({ children }: { children: React.ReactNode })
   return (
     <html className={fontVariables} lang="zh-TW" suppressHydrationWarning>
       <head>
+        <SubsetFont locales={routing.locales} name="headline" />
         <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
       </head>
       <body>{children}</body>

@@ -1,8 +1,8 @@
 import { clamp, mix, TAU } from '../core/math'
+import { translucent, type Pen } from '../core/pen'
 import { normalize, rotate, type Mat3, type Vec3 } from './geometry'
 import { ARC_STEPS, type Arc, type GlobeNode, type Network } from './network'
 import type { OrbitPalette } from './types'
-import type { Pen } from '../core/pen'
 import type { StageView } from '../core/stage'
 import type { EffectFonts, Point } from '../core/types'
 
@@ -126,14 +126,11 @@ export function drawLattice(scene: Scene, front: boolean) {
   ctx.stroke()
 }
 
-const arcColor = (arc: Arc, alarmed: boolean, alpha: number) => {
-  if (alarmed) return `rgba(245,47,87,${alpha})`
-
-  return arc.width > 1 ? `rgba(255,226,130,${alpha})` : `rgba(236,172,20,${alpha * 0.8})`
-}
+const arcColor = (arc: Arc, alpha: number) =>
+  arc.width > 1 ? `rgba(255,226,130,${alpha})` : `rgba(236,172,20,${alpha * 0.8})`
 
 export function drawArcs(scene: Scene, front: boolean, dt: number) {
-  const { pen, network: { arcs, nodes } } = scene
+  const { pen, palette, network: { arcs, nodes } } = scene
   const { ctx } = pen
 
   arcs.forEach((arc, i) => {
@@ -146,7 +143,7 @@ export function drawArcs(scene: Scene, front: boolean, dt: number) {
 
     ctx.beginPath()
     for (const q of path) ctx.lineTo(...project(scene, q))
-    ctx.strokeStyle = arcColor(arc, alarmed, alpha)
+    ctx.strokeStyle = alarmed ? translucent(palette.alarm, alpha) : arcColor(arc, alpha)
     ctx.lineWidth = arc.width * (front ? 1.25 : 0.8)
     ctx.stroke()
 
@@ -305,7 +302,7 @@ export function drawNodes(scene: Scene, dt: number) {
     const warm = 196 + 30 * Math.sin(time * 3 + node.phase)
 
     pen.glow(x, y, size * (alarmed ? 4 : 3), color, 0.75 * fade)
-    pen.disc(x, y, size * 0.8, alarmed ? `rgba(245,47,87,${fade})` : `rgba(255,${warm},60,${fade})`)
+    pen.disc(x, y, size * 0.8, alarmed ? translucent(palette.alarm, fade) : `rgba(255,${warm},60,${fade})`)
     if (node.ringed && q[2] > -0.2) {
       pen.ring(x, y, size * 1.7, `rgba(240,184,60,${0.8 * fade})`, 1.2)
     }

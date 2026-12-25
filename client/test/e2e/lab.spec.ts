@@ -1,5 +1,5 @@
 import sharp from 'sharp'
-import { EXHIBITS } from '../../src/content/exhibits'
+import { EXHIBITS, type Exhibit } from '../../src/content/exhibits'
 import { countFrames, expect, framesIn, test } from './fixtures'
 import type { Locator, Page } from '@playwright/test'
 
@@ -10,17 +10,18 @@ async function contrast(target: Locator): Promise<number> {
   return Math.max(...channels.map(({ stdev }) => stdev))
 }
 
+/** 一定要有 WebGL 的展品；瀏覽器沒有時會改放說明，由最後一個測試檢查 */
+const WEBGL: readonly Exhibit[] = ['metaballs', 'inkSmoke', 'aerialScan']
+
 const hasWebgl = (page: Page): Promise<boolean> =>
   page.evaluate(() => Boolean(document.createElement('canvas').getContext('webgl')))
 
 for (const id of EXHIBITS) {
-  test(`${id} 直接用網址打開，畫得出東西`, async ({ page, watched }) => {
+  test(`${id} 直接用網址打開，畫得出東西`, async ({ page }) => {
     await page.goto(`/zh-TW/lab/#${id}`)
 
-    // 融球一定要有 WebGL；沒有時會改放說明，由最後一個測試檢查
-    if (id === 'metaballs' && !await hasWebgl(page)) {
+    if (WEBGL.includes(id) && !await hasWebgl(page)) {
       await expect(page.getByRole('tabpanel')).toContainText('這個瀏覽器畫不出這個特效。')
-      watched.problems.length = 0
       test.skip(true, '這個瀏覽器沒有 WebGL')
     }
 
@@ -159,14 +160,11 @@ test('離開特效室後，動畫迴圈全部停掉', async ({ page }) => {
   await expect.poll(() => framesIn(page)).toBe(0)
 })
 
-test('瀏覽器畫不出來時說明原因，不留一塊空白', async ({ page, watched }) => {
+test('瀏覽器畫不出來時說明原因，不留一塊空白，也不當成程式錯誤', async ({ page }) => {
   await page.addInitScript(() => {
     HTMLCanvasElement.prototype.getContext = () => null
   })
   await page.goto('/zh-TW/lab/#metaballs')
   await expect(page.getByRole('tabpanel')).toContainText('這個瀏覽器畫不出這個特效。')
   await expect(page.getByRole('tab')).toHaveCount(EXHIBITS.length)
-
-  expect(watched.problems.every((problem) => /^[a-z-]+: Error/.test(problem))).toBe(true)
-  watched.problems.length = 0
 })

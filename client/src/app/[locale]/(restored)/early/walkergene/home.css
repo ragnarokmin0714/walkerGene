@@ -1,0 +1,301 @@
+/* 首頁：1200px 的白紙，兩邊有影子；區塊的高度固定，底圖的六角形才對得上 */
+.wg-sheet {
+  position: relative;
+  max-width: 1200px;
+  margin: auto;
+  overflow: clip;
+
+  /* 其他頁的標題是七成黑，首頁的是全黑 */
+  & .wg-title { opacity: 1; }
+
+  @media (width >= 1200px) {
+    background: url("./paper.svg") 0 calc(-1 * var(--nav)) / 1200px 3250px no-repeat;
+    box-shadow: 0 0 5px #000;
+  }
+}
+
+/* 標題列：平板以下是標題加一句話，寬螢幕多一張版畫，標題下面有一條線 */
+.wg-heading {
+  padding: 0 10px;
+
+  & .wg-note { padding-bottom: 6px; }
+  & img { display: none; }
+
+  @media (768px <= width < 1200px) {
+    padding: 16px 10px 20px;
+
+    & .wg-note { padding: 0; }
+  }
+
+  @media (width >= 1200px) {
+    display: grid;
+    height: 90px;
+    padding: 0;
+
+    & > * { grid-row: 1; }
+    & img { display: block; }
+
+    & .wg-title {
+      align-self: start;
+      border-bottom: 1px solid #000;
+    }
+  }
+}
+
+.wg-heading-new {
+  @media (width >= 1200px) {
+    grid-template-columns: 100px 300px 200px 600px;
+
+    & img { grid-column: 1; justify-self: end; margin-right: 10px; }
+    & .wg-note { grid-column: 2; padding: 20px 10px 0; }
+    & .wg-title { grid-column: 4; padding-top: 16px; }
+  }
+}
+
+.wg-heading-daily {
+  @media (width >= 1200px) {
+    grid-template-columns: 600px 200px 200px 200px;
+    height: 120px;
+
+    & .wg-title { grid-column: 1; padding-top: 44px; text-align: right; }
+    & .wg-note { grid-column: 3; padding: 48px 10px 0; }
+    & img { grid-column: 4; justify-self: end; margin-right: 10px; }
+  }
+}
+
+/* 輪播 */
+.wg-slides {
+  position: relative;
+  max-height: 700px;
+  margin-bottom: 50px;
+  overflow: hidden;
+
+  @media (width >= 768px) {
+    margin-bottom: 0;
+  }
+
+  & > div {
+    position: absolute;
+    inset: 0 0 auto;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.8s, visibility 0.8s;
+
+    &:first-child { position: static; }
+
+    &[data-shown] {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+}
+
+.wg-arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 40px;
+  background: rgb(0 0 0 / 12%);
+  cursor: pointer;
+  translate: 0 -50%;
+  transition: background-color 0.4s;
+
+  &:hover { background: rgb(0 0 0 / 24%); }
+
+  &::after {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-top: 2px solid #fff;
+    border-right: 2px solid #fff;
+    rotate: 45deg;
+  }
+
+  &[data-side="left"] { left: 0; }
+  &[data-side="left"]::after { margin-left: 4px; rotate: -135deg; }
+  &[data-side="right"] { right: 0; }
+  &[data-side="right"]::after { margin-right: 4px; }
+}
+
+/* 九宮格 */
+.wg-daily {
+  display: grid;
+  gap: 20px;
+  padding: 0 10px;
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 20px;
+    padding-bottom: 20px;
+  }
+}
+
+/* 折了一個角的 more */
+.wg-more-row {
+  margin: 20px 0 30px;
+
+  @media (width >= 768px) {
+    margin: 0 0 52px;
+    padding: 30px 0 0 66.67%;
+  }
+}
+
+.wg-more {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 30px;
+  margin: auto;
+  border: 2px solid var(--link);
+  border-radius: 10px;
+  color: var(--link);
+  font-size: 18px;
+  transition: background-color 0.5s, color 0.5s;
+
+  @media (width >= 768px) {
+    margin-left: 100px;
+
+    &:hover {
+      background: var(--link);
+      color: #fff;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      right: 100%;
+      width: 81px;
+      height: 17px;
+      background:
+        linear-gradient(var(--link), var(--link)) right bottom / 72px 2px no-repeat,
+        linear-gradient(60deg, transparent calc(50% - 1px), var(--link) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) left top / 10px 17px no-repeat;
+      translate: 0 -7px;
+    }
+  }
+}
+
+/* 左邊六角形裡的攝影師，右緣沿著六角形的邊裁掉 */
+.wg-tripod {
+  position: absolute;
+  top: 1716px;
+  left: 0;
+  width: 446px;
+  height: auto;
+  clip-path: polygon(0 0, 384px 0, 445px 120px, 367px 256px, 0 256px);
+
+  @media (width < 1200px) {
+    display: none;
+  }
+}
+
+/* 關於我們 */
+.wg-about {
+  position: relative;
+  padding: 0 10px 30px;
+  text-align: center;
+}
+
+.wg-about-text {
+  color: rgb(0 0 0 / 60%);
+  font-size: 12px;
+  line-height: 1.5;
+
+  & > p + p { margin-top: 1.5em; }
+}
+
+.wg-office-side { display: none; }
+
+.wg-office-below {
+  padding-top: 10px;
+  border-top: 1px solid #000;
+  color: rgb(0 0 0 / 90%);
+}
+
+.wg-social {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+
+  & svg { width: 60px; }
+}
+
+.wg-social-hex { fill: #5abee8; transition: fill 0.5s; }
+.wg-social-mark { fill: #231815; transition: fill 0.5s; }
+
+.wg-social svg:hover {
+  & .wg-social-hex { fill: #231815; }
+  & .wg-social-mark { fill: #5abee8; }
+}
+
+.wg-about .wg-copyright {
+  margin-top: 4px;
+  color: var(--link);
+  font-size: 12px;
+}
+
+.wg-horizon { display: none; }
+
+@media (width >= 768px) {
+  .wg-about { text-align: left; }
+  .wg-about-text { font-size: 18px; }
+  .wg-office { font-size: 16px; }
+  .wg-social { justify-content: flex-start; }
+}
+
+@media (768px <= width < 1200px) {
+  .wg-about { padding: 16px 8.33% 30px; }
+
+  .wg-about-title {
+    width: 60%;
+    margin: 0 0 16px;
+    border-bottom: 1px solid #000;
+  }
+
+  .wg-horizon {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: block;
+    width: 40%;
+    height: auto;
+  }
+}
+
+@media (width >= 1200px) {
+  .wg-about {
+    display: grid;
+    grid-template-columns: 300px 300px 500px;
+    align-content: start;
+    align-items: start;
+    height: 720px;
+    padding: 0;
+  }
+
+  .wg-about-title {
+    grid-column: 3;
+    width: 600px;
+    padding: 16px 4px 0;
+    border-bottom: 1px solid #000;
+  }
+
+  .wg-office-side {
+    display: block;
+    grid-column: 1;
+    padding: 120px 10px 0;
+    line-height: 1.5;
+  }
+
+  .wg-office-below { display: none; }
+
+  .wg-about-text {
+    grid-row: 2;
+    grid-column: 3;
+    padding: 28px 10px 0;
+  }
+
+  .wg-office-side { grid-row: 2; }
+}

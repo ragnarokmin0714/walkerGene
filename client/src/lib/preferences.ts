@@ -2,9 +2,7 @@
 
 import { useSyncExternalStore } from 'react'
 import { MOTION_KEY, THEME_KEY } from './boot-script'
-
-/** 燈光：night = 夜間館（預設），day = 日間館 */
-export type Theme = 'night' | 'day'
+import { isDark, THEMES, type Theme } from './themes'
 
 const listeners = new Set<() => void>()
 
@@ -27,13 +25,14 @@ const remember = (key: string, value: string) => {
   }
 }
 
-const readTheme = (): Theme =>
-  document.documentElement.classList.contains('dark') ? 'night' : 'day'
+/** 開機腳本已經把合法的值寫在 html 上 */
+const readTheme = () => document.documentElement.dataset.theme as Theme
 
 const readMotion = (): boolean => document.documentElement.dataset.motion !== 'off'
 
 export function setTheme(theme: Theme) {
-  document.documentElement.classList.toggle('dark', theme === 'night')
+  document.documentElement.dataset.theme = theme
+  document.documentElement.classList.toggle('dark', isDark(theme))
   remember(THEME_KEY, theme)
   notify()
 }
@@ -44,7 +43,7 @@ export function setMotion(enabled: boolean) {
   notify()
 }
 
-export const useTheme = (): Theme => useSyncExternalStore(subscribe, readTheme, () => 'night')
+export const useTheme = (): Theme => useSyncExternalStore(subscribe, readTheme, () => THEMES[0])
 
 /** 是否播放動態效果；訪客沒選過時跟隨系統的「減少動態效果」 */
 export const useMotion = (): boolean => useSyncExternalStore(subscribe, readMotion, () => true)

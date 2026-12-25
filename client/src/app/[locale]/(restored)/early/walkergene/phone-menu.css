@@ -1,0 +1,149 @@
+/* 手機版的選單：三條線變成叉叉，選單從右邊滑進來佔半個畫面 */
+@media (width <= 767px) {
+  .wg-nav {
+    border-bottom: 1px solid rgb(50 50 50);
+    box-shadow: none;
+  }
+
+  .wg-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 50%;
+    /* 收起來時停在畫面外，不能把頁面撐寬 */
+    overflow-x: clip;
+    visibility: hidden;
+    transition: visibility 0.5s;
+
+    &[data-open] {
+      visibility: visible;
+
+      & > * {
+        translate: 0;
+      }
+    }
+  }
+
+  .wg-nav-item {
+    justify-content: flex-start;
+    margin: 0;
+    padding: 20px 6px;
+    background: rgb(255 255 255 / 90%);
+    box-shadow: 2px 0 1px #000;
+    translate: 100% 0;
+    transition: translate 0.5s;
+
+    & svg,
+    & .wg-hex {
+      display: none;
+    }
+  }
+
+  .wg-search {
+    display: none;
+  }
+
+  .wg-nav-label {
+    padding: 0 6px;
+    font-size: 26px;
+    opacity: 0.7;
+  }
+
+  .wg-phone-search {
+    position: absolute;
+    top: 0;
+    right: 68px;
+    height: 100%;
+
+    & button {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    & .wg-magnifier {
+      right: 0;
+    }
+
+    & input {
+      position: absolute;
+      top: 100%;
+      right: -68px;
+      width: 0;
+      height: 48px;
+      border: 0 solid #555;
+      background: #fff;
+      font-size: 24px;
+      transition: width 0.5s, padding 0.5s;
+    }
+
+    &[data-open] input {
+      width: 50vw;
+      padding: 4px 8px;
+      border-width: 1px;
+    }
+  }
+
+  .wg-burger {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    background: #1af7cc;
+    cursor: pointer;
+
+    & span {
+      position: absolute;
+      width: 40px;
+      height: 3px;
+      background: #000;
+
+      &:nth-child(1) { top: 12px; animation: wg-bar1-close 0.3s ease-out; }
+      &:nth-child(3) { bottom: 12px; animation: wg-bar3-close 0.3s ease-out; }
+      &:nth-child(2) { animation: wg-bar2-close 0.3s ease-out; }
+    }
+
+    &[aria-expanded="true"] span {
+      &:nth-child(1) { animation: wg-bar1-open 0.5s ease-out forwards; }
+      &:nth-child(2) { animation: wg-bar2-open 0.5s linear forwards; }
+      &:nth-child(3) { animation: wg-bar3-open 0.5s linear forwards; }
+    }
+  }
+}
+
+/* 最上面那條先縮成一顆球，跳起來再落下，另外兩條交叉成叉叉 */
+@keyframes wg-bar1-open {
+  40% { width: 6px; border-radius: 999px; }
+  75%, 80% { width: 4px; border-radius: 999px; translate: 0 -10px; animation-timing-function: cubic-bezier(0, 1, 1, 1); }
+  100% { width: 0; translate: 0 20px; }
+}
+
+@keyframes wg-bar2-open {
+  80% { rotate: 0deg; }
+  100% { rotate: 45deg; }
+}
+
+@keyframes wg-bar3-open {
+  80% { translate: 0; rotate: 0deg; }
+  100% { translate: 0 -11.5px; rotate: -45deg; }
+}
+
+@keyframes wg-bar1-close {
+  0% { width: 0; border-radius: 999px; translate: 0 20px; }
+  40% { width: 4px; translate: 0 -10px; animation-timing-function: cubic-bezier(0, 1, 1, 1); }
+  75%, 80% { width: 6px; border-radius: 999px; translate: 0; }
+}
+
+@keyframes wg-bar2-close {
+  0% { rotate: 45deg; }
+}
+
+@keyframes wg-bar3-close {
+  0% { translate: 0 -11.5px; rotate: -45deg; }
+}

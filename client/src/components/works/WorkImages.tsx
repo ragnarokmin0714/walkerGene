@@ -13,7 +13,7 @@ export async function WorkImages({ images, eager }: { images: readonly WorkImage
 
     return (
       <figure key={id} className="grid gap-3">
-        <div className="justify-self-start border-[0.6rem] border-frame bg-vitrine shadow-frame">
+        <div className="justify-self-start border-[0.6rem] border-frame bg-vitrine shadow-frame" data-slot="picture">
           {video
             ? <LoopVideo alt={alt[locale]} className="h-auto w-full" id={id} />
             : (

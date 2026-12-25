@@ -4,7 +4,12 @@ import { useMemo, useState } from 'react'
 import { OrbitGlobe } from '@/effects/orbit-globe'
 import type { OrbitGlobeParams } from '@/effects/orbit-globe/types'
 import { useRouter } from '@/i18n/navigation'
+import { useTheme } from '@/lib/preferences'
+import type { Theme } from '@/lib/themes'
 import { Collection } from './Collection'
+
+/** 兩種諜報螢幕用 CSS 濾鏡把整顆球轉成青色；警示色要先反推回去，轉完才會是紅的 */
+const ALARMS: Partial<Record<Theme, string>> = { intercept: '#9687ff', satellite: '#3c6eff' }
 
 export interface EntranceWork {
   slug: string
@@ -28,6 +33,7 @@ export interface EntranceProps {
  */
 export function Entrance({ works, text, children }: EntranceProps) {
   const router = useRouter()
+  const alarm = ALARMS[useTheme()]
   const [focus, setFocus] = useState<string | null>(null)
   const [hovered, setHovered] = useState<string | null>(null)
   const params = useMemo<OrbitGlobeParams>(() => ({
@@ -35,20 +41,21 @@ export function Entrance({ works, text, children }: EntranceProps) {
     notes: works.flatMap((work) => work.notes),
     describeAlert: (hub) => works[hub].alert,
     filledMark: '▶',
+    palette: alarm ? { alarm } : undefined,
     focus,
     onSelect: (slug) => router.push(`/works/${slug}`),
     onHover: setHovered,
-  }), [works, focus, router])
+  }), [works, alarm, focus, router])
 
   return (
-    <div className="grid lg:min-h-[calc(100svh-9rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+    <div className="grid lg:min-h-[calc(100svh-9rem-var(--status))] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
       <div className="max-lg:contents lg:wall-start lg:flex lg:flex-col lg:justify-center lg:gap-10 lg:py-10 lg:pr-[clamp(1.5rem,3vw,3.5rem)]">
         <div className="grid gap-5 max-lg:wall max-lg:py-10">{children}</div>
         <section aria-label={text.collection} className="max-lg:wall max-lg:order-last max-lg:py-10">
           <Collection hovered={hovered} playable={text.playable} works={works} onFocusChange={setFocus} />
         </section>
       </div>
-      <figure className="relative bg-vitrine">
+      <figure className="relative bg-vitrine" data-slot="globe">
         <OrbitGlobe
           className="touch-pan-y max-lg:aspect-square max-lg:h-auto lg:absolute lg:inset-0"
           label={text.globe}

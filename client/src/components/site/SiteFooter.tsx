@@ -7,7 +7,7 @@ export async function SiteFooter() {
   const t = await getTranslations()
 
   return (
-    <footer className="mt-24 border-t">
+    <footer className="mt-24 border-t" data-slot="site-footer">
       <div className="wall flex flex-wrap items-center gap-x-10 gap-y-4 py-10 text-sm text-muted-foreground">
         <HexMark className="h-10" />
         <p className="text-base text-foreground">{t('footer.hours')}</p>

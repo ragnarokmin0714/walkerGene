@@ -23,6 +23,8 @@ export interface StageOptions {
   frame: (view: StageView, dt: number) => void
   /** 停用動態時，先在背景推進幾秒再停住，避免停在空畫面 */
   settle?: number
+  /** 每秒最多畫幾格；變化很慢的背景不必跟著螢幕更新率跑 */
+  fps?: number
 }
 
 export interface Stage {
@@ -41,7 +43,7 @@ const capped = (ratio: number) => Math.min(ratio, MAX_PIXEL_RATIO)
  * 以及離開畫面或停用動態時暫停。特效本身只需要實作 frame。
  */
 export function createStage(options: StageOptions): Stage {
-  const { canvas, env, frame, designWidth, pixelRatio = capped, settle = 2 } = options
+  const { canvas, env, frame, designWidth, pixelRatio = capped, settle = 2, fps = Infinity } = options
   const view: StageView = { width: 0, height: 0, scale: 1, ratio: 1, still: !env.motion }
   let motion = env.motion
   let onScreen = true
@@ -70,6 +72,8 @@ export function createStage(options: StageOptions): Stage {
 
   const tick = (now: number) => {
     request = requestAnimationFrame(tick)
+    // 少等 2 毫秒：螢幕每格的間隔不會剛好整除，等滿的話會多跳過一格
+    if (now - previous < 1000 / fps - 2) return
 
     const dt = Math.min(MAX_DT, Math.max(0, now - previous) / 1000)
 
@@ -139,13 +143,4 @@ export function createStage(options: StageOptions): Stage {
 export function beginFrame(ctx: CanvasRenderingContext2D, { width, height, ratio }: StageView) {
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
   ctx.clearRect(0, 0, width, height)
-}
-
-/** 取得 2D 繪圖環境；拿不到時直接報錯，由元件顯示替代內容 */
-export function get2d(canvas: HTMLCanvasElement): CanvasRenderingContext2D {
-  const ctx = canvas.getContext('2d')
-
-  if (!ctx) throw new Error('Canvas 2D is not available')
-
-  return ctx
 }

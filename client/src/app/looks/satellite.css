@@ -1,0 +1,224 @@
+/*
+ * 衛星追蹤：近年諜報片裡的追蹤畫面。幾乎全黑的底、骨白色的視窗標題、淡黃色的鎖定框。
+ * 展示櫃裡的 .dark 會換回夜間館的值，所以要一起指定。
+ */
+:root[data-theme="satellite"],
+[data-theme="satellite"] .dark {
+  --background: #090c0b;
+  --foreground: #e4e1cf;
+  --card: #101614;
+  --card-foreground: #e4e1cf;
+  --popover: #101614;
+  --popover-foreground: #e4e1cf;
+  --primary: #d8d2b8;
+  --primary-foreground: #12150f;
+  --secondary: #17211e;
+  --secondary-foreground: #e4e1cf;
+  --muted: #17211e;
+  --muted-foreground: #a9b09e;
+  --accent: #14323b;
+  --accent-foreground: #e4e1cf;
+  --destructive: #ff6a5e;
+  --border: #d8d2b8;
+  --input: #66756c;
+  --ring: #e3e27c;
+  --line: rgb(216 210 184 / 24%);
+  --works: #4cc3e8;
+  --early: #d8d2b8;
+  --data: #3fe08a;
+  --lab: #e3e27c;
+  --frame: #d8d2b8;
+  --ledge: #1d4a4a;
+  --frame-shadow: 0 0 0 1px rgb(0 0 0 / 60%);
+  --vitrine: #060908;
+  --vitrine-line: rgb(216 210 184 / 24%);
+  --radius: 0rem;
+}
+
+:root[data-theme="satellite"] {
+  --font-barlow: var(--font-share-tech);
+  --headline: var(--han-sans);
+  --window: rgb(6 9 8 / 88%);
+  --bone: #d8d2b8;
+  --signal: #e3e27c;
+  --desk: linear-gradient(#11607c, #0a3c50);
+  /* 視窗四個角的刻度 */
+  --corners:
+    linear-gradient(var(--signal) 0 0) 0 0 / 0.75rem 1px,
+    linear-gradient(var(--signal) 0 0) 0 0 / 1px 0.75rem,
+    linear-gradient(var(--signal) 0 0) 100% 0 / 0.75rem 1px,
+    linear-gradient(var(--signal) 0 0) 100% 0 / 1px 0.75rem,
+    linear-gradient(var(--signal) 0 0) 0 100% / 0.75rem 1px,
+    linear-gradient(var(--signal) 0 0) 0 100% / 1px 0.75rem,
+    linear-gradient(var(--signal) 0 0) 100% 100% / 0.75rem 1px,
+    linear-gradient(var(--signal) 0 0) 100% 100% / 1px 0.75rem;
+
+  /* 夜視空拍壓暗，再從上下兩端收進黑色 */
+  & .backdrop {
+    background: #050807;
+
+    & canvas { opacity: 0.42; }
+    & canvas[data-state="waiting"] { opacity: 0; }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgb(5 8 7 / 45%), rgb(5 8 7 / 62%) 40%, rgb(5 8 7 / 88%));
+    }
+  }
+
+  & :is([data-slot="hall-panel"], [data-slot="vitrine"]) {
+    border: 1px solid rgb(216 210 184 / 40%);
+    background: var(--corners), var(--window);
+    background-origin: border-box;
+    background-repeat: no-repeat;
+  }
+
+  & [data-slot="site-header"] {
+    border-bottom-color: #2ba3c4;
+    background: var(--desk);
+    --muted-foreground: #b9dbe6;
+    --background: #0d4a60;
+  }
+
+  /* 視窗標題：骨白色長條，右邊一個小方塊 */
+  & [data-slot="vitrine-header"] {
+    margin: calc(-1 * clamp(1.25rem, 3vw, 2.5rem)) calc(-1 * clamp(1.25rem, 3vw, 2.5rem)) 0;
+
+    & h2 {
+      padding: 0.3rem 0.75rem;
+      background:
+        linear-gradient(#12150f 0 0) calc(100% - 0.75rem) 50% / 0.6rem 0.6rem no-repeat,
+        linear-gradient(#12150f 0 0) calc(100% - 1.75rem) 50% / 0.6rem 2px no-repeat,
+        var(--bone);
+      color: #12150f;
+      font-size: 1.0625rem;
+      line-height: 1.4;
+    }
+
+    & p { padding: 0.75rem clamp(1.25rem, 3vw, 2.5rem) 0; }
+  }
+
+  /* 還原的舊站照原樣，不跟著改 */
+  & :is(h1, h2, h3):not([data-slot="restored"] *) {
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+
+    &:lang(zh),
+    &:lang(ja) { font-weight: 600; }
+  }
+
+  & [data-slot="entrance-title"]:lang(en) { font-size: clamp(2.25rem, 1.35rem + 2.6vw, 4rem); }
+
+  & [data-slot="nav-link"]:is([aria-current="page"], :hover),
+  & [data-slot="filter"]:is([aria-pressed="true"], :hover) {
+    color: var(--foreground);
+  }
+
+  & [data-slot="filter"][aria-pressed="true"] {
+    border-color: var(--signal);
+  }
+
+  /* 已鎖定：黃色小標籤，前面一個閃動的方點 */
+  & .acquired {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-self: start;
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--signal);
+    color: var(--signal);
+    font-size: 0.8125rem;
+
+    &::before {
+      content: "";
+      width: 0.45rem;
+      height: 0.45rem;
+      background: currentcolor;
+      animation: type-cursor 1.2s steps(1) infinite;
+    }
+  }
+
+  & .status-bar {
+    border-top: 1px solid #2ba3c4;
+    background: var(--desk);
+  }
+
+  & .status-figures {
+    gap: 0;
+
+    & > div {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      padding-inline: 1rem;
+      border-left: 1px solid rgb(255 255 255 / 22%);
+
+      &:first-child { padding-left: 0; border: 0; }
+    }
+
+    & dt { color: #a9d3e0; }
+    & dd { color: #fff; }
+  }
+
+  & .status-scroll {
+    height: 0.5rem;
+    border: 1px solid rgb(255 255 255 / 35%);
+
+    & > span { background: var(--signal); }
+  }
+
+  /* 金色的球換成軌道圖的青色 */
+  & [data-slot="globe"] canvas {
+    filter: hue-rotate(128deg) saturate(0.8) brightness(1.05);
+  }
+
+  & ::selection {
+    background: var(--signal);
+    color: #12150f;
+  }
+
+  /* 鎖定框 */
+  & .target-lock {
+    position: fixed;
+    top: -5px;
+    left: -7px;
+    z-index: 45;
+    box-sizing: content-box;
+    padding: 5px 7px;
+    background: var(--corners);
+    background-repeat: no-repeat;
+    opacity: 0;
+    pointer-events: none;
+    transition: translate 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.28s, height 0.28s, opacity 0.2s;
+
+    &[data-locked] { opacity: 1; }
+
+    /* 從方框拉到畫面左邊與上面的細線 */
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      background: var(--signal);
+      opacity: 0.35;
+    }
+
+    &::before {
+      top: 50%;
+      right: calc(100% + 4px);
+      width: 100vw;
+      height: 1px;
+    }
+
+    &::after {
+      bottom: calc(100% + 4px);
+      left: 50%;
+      width: 1px;
+      height: 100vh;
+    }
+
+    @media (hover: none) { display: none; }
+  }
+}

@@ -2,7 +2,10 @@ import { test as base, expect, type Page } from '@playwright/test'
 
 export { expect }
 
-export const LOCALES = ['zh-TW', 'en'] as const
+export const LOCALES = ['zh-TW', 'en', 'ja'] as const
+
+/** 換頁時中斷的字型下載，Firefox 也會記成錯誤；這是 NS_BINDING_ABORTED 的代碼 */
+const ABORTED = 'status=2152398850'
 
 interface Watched {
   /** 主控台錯誤、例外與 CSP 違規；測試結束時必須是空的 */
@@ -16,7 +19,7 @@ export const test = base.extend<{ watched: Watched }>({
     const watched: Watched = { problems: [], outside: [] }
 
     page.on('console', (message) => {
-      if (message.type() === 'error') watched.problems.push(message.text())
+      if (message.type() === 'error' && !message.text().includes(ABORTED)) watched.problems.push(message.text())
     })
     page.on('pageerror', (error) => watched.problems.push(error.message))
     page.on('request', (request) => {

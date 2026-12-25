@@ -1,6 +1,7 @@
+import { get2d } from '../core/context'
 import { createPen } from '../core/pen'
 import { createRandom } from '../core/random'
-import { beginFrame, createStage, get2d, type StageView } from '../core/stage'
+import { beginFrame, createStage, type StageView } from '../core/stage'
 import { createCamera } from './camera'
 import { FIT_DESIGN } from './constants'
 import { rotate, rotation } from './geometry'

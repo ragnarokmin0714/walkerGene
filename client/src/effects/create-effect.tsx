@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useMotion } from '@/lib/preferences'
 import { cn } from '@/lib/utils'
+import { UnsupportedError } from './core/context'
 import type { EffectFactory, EffectFonts, EffectInstance } from './core/types'
 
 export interface EffectProps<P> {
@@ -16,13 +17,14 @@ export interface EffectProps<P> {
 
 type Loader<P> = () => Promise<{ default: EffectFactory<P> }>
 
-/** 畫布不會套用 CSS 的字型遞補，所以把中文字型一起寫進清單 */
-const CJK = '"PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC"'
-
+/** 畫布不會套用 CSS 的字型遞補，所以把頁面語言的漢字字型一起寫進清單 */
 async function loadFonts(): Promise<EffectFonts> {
   const style = getComputedStyle(document.documentElement)
   const family = (name: string, fallback: string) =>
-    [style.getPropertyValue(name).trim(), CJK, fallback].filter(Boolean).join(', ')
+    [style.getPropertyValue(name), style.getPropertyValue('--han-sans'), fallback]
+      .map((font) => font.trim())
+      .filter(Boolean)
+      .join(', ')
   const fonts = {
     mono: family('--font-jetbrains', 'monospace'),
     sans: family('--font-inter', 'sans-serif'),
@@ -92,7 +94,9 @@ export function createEffect<P extends object>(load: Loader<P>, displayName: str
             setState('ready')
           })
           .catch((error: unknown) => {
-            console.error(`${displayName}:`, error)
+            const report = error instanceof UnsupportedError ? console.warn : console.error
+
+            report(`${displayName}:`, error)
             if (!cancelled) setState('failed')
           })
       })

@@ -32,7 +32,10 @@ function Relic({ relic }: { relic: EarlyWork['relic'] }) {
 export async function Ancestor({ work }: { work: EarlyWork }) {
   const locale = await getLocale()
   const format = await getFormatter()
-  const date = format.dateTime(new Date(work.date), { year: 'numeric', month: 'long' })
+  const date = format.dateTime(new Date(work.date), {
+    year: 'numeric',
+    ...(work.date.includes('-') && { month: 'long' }),
+  })
 
   return (
     <li className="reveal relative grid gap-x-14 gap-y-6 border-l-2 border-hall/40 pb-20 pl-8 last:border-transparent lg:grid-cols-[minmax(0,1fr)_22rem] lg:pl-14">

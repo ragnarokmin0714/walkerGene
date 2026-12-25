@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import { cn } from '@/lib/utils'
 
 interface TiltListProps {
@@ -62,23 +62,18 @@ function TiltItem({ id, name, distance, panelId, onClick }: TiltItemProps) {
 /** 斜掛的清單：選到的在中間，其他依距離縮小變淡。以分頁標籤的方式操作，上下鍵切換 */
 export function TiltList({ items, selected, label, panelId, onSelect, className }: TiltListProps) {
   const listRef = useRef<HTMLDivElement>(null)
-  const byKeyboard = useRef(false)
-
-  useEffect(() => {
-    if (!byKeyboard.current) return
-
-    byKeyboard.current = false
-    listRef.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.focus()
-  }, [selected])
 
   const onKeyDown = (event: React.KeyboardEvent) => {
     const step = keyStep(event.key)
 
     if (!step) return
 
+    const next = (selected + step + items.length) % items.length
+
     event.preventDefault()
-    byKeyboard.current = true
-    onSelect((selected + step + items.length) % items.length)
+    onSelect(next)
+    // 清單還在轉，這時的位置不準，不要讓瀏覽器跟著捲動整頁
+    listRef.current?.querySelectorAll<HTMLElement>('[role="tab"]')[next].focus({ preventScroll: true })
   }
 
   return (

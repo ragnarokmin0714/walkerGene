@@ -25,6 +25,7 @@ export function KindFilter({ label, options, selected, onSelect }: KindFilterPro
           key={option.label}
           aria-pressed={option.kind === selected}
           className="cursor-pointer border-b-2 border-transparent py-2 text-muted-foreground transition-colors hover:text-foreground aria-pressed:border-hall aria-pressed:text-foreground"
+          data-slot="filter"
           type="button"
           onClick={() => onSelect(option.kind)}
         >

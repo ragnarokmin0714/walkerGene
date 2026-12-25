@@ -30,6 +30,7 @@ export function Frame({ image, turn, sizes, eager }: FrameProps) {
           turn === 'left' ? 'origin-left rotate-y-[24deg]' : 'origin-right -rotate-y-[24deg]',
           panel && 'bg-[color-mix(in_oklab,var(--hall)_35%,var(--vitrine))] p-3',
         )}
+        data-slot="frame"
       >
         <Picture
           alt={image.alt}

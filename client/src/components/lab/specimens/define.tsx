@@ -7,7 +7,8 @@ export type SliderKey =
   | 'nodes' | 'balls' | 'hue' | 'speed' | 'lines' | 'motes' | 'value' | 'bins' | 'points' | 'rings'
   | 'lag' | 'spread' | 'echoes' | 'steps' | 'blobs' | 'cells' | 'wires' | 'pointer' | 'sway' | 'gain'
   | 'ghosts' | 'candles' | 'rows' | 'columns' | 'lamps' | 'chance' | 'level' | 'shift' | 'noise' | 'count'
-  | 'walls' | 'size' | 'pinches' | 'targets' | 'volley' | 'cps' | 'pace'
+  | 'walls' | 'size' | 'pinches' | 'targets' | 'volley' | 'cps' | 'pace' | 'density' | 'zoom' | 'boats'
+  | 'orbits'
 export type Values = Partial<Record<SliderKey, number>>
 
 export interface SliderSpec {

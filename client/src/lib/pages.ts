@@ -6,5 +6,9 @@ export const PAGE_PATHS: readonly string[] = [
   '/',
   ...HALLS.map((hall) => `/${hall}/`),
   ...WORKS.map(({ slug }) => `/works/${slug}/`),
+  '/early/walkergene/',
+  '/early/walkergene/gallery/',
+  '/early/walkergene/travel/',
+  '/early/walkergene/login/',
   '/early/chaser/',
 ]

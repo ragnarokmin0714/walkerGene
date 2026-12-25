@@ -92,7 +92,10 @@ export function LabConsole() {
   const names = SPECIMENS.map(({ id }) => ({ id, name: t(`effects.${id}.name`) }))
 
   return (
-    <div className="dark grid gap-8 overflow-x-clip border-y border-line bg-vitrine py-8 text-foreground lg:grid-cols-[25rem_minmax(0,1fr)] lg:gap-10">
+    <div
+      className="dark grid gap-8 overflow-x-clip border-y border-line bg-vitrine py-8 text-foreground lg:grid-cols-[25rem_minmax(0,1fr)] lg:gap-10"
+      data-slot="lab-console"
+    >
       <div className="relative h-[19rem] overflow-y-clip lg:h-[34rem]">
         <SectorWheel
           className="absolute top-1/2 left-0 h-[21rem] -translate-x-1/2 -translate-y-1/2 lg:h-[27rem]"

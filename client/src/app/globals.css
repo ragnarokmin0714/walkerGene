@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "./looks/menu.css";
+@import "./looks/console.css";
+@import "./looks/intercept.css";
+@import "./looks/satellite.css";
 
 @custom-variant dark (&:is(.dark *));
 @custom-variant still (&:is([data-motion="off"] *));
@@ -69,10 +73,31 @@
   --frame-shadow: 0 1.1rem 1.6rem -0.7rem rgb(0 0 0 / 90%);
 }
 
+/*
+ * 漢字的字型依語言切換，同一個字在兩種語言的寫法不同。
+ * 夾在別種語言裡的一段（例如 404 頁）要另外加上 font-sans，才會重新套用。
+ * --headline 是 SubsetFont 載入的子集字型。
+ */
+:root {
+  --headline: "Headline zh-TW";
+  --han-sans: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC";
+  --han-serif: "Noto Serif TC", "Songti TC", "Noto Serif CJK TC";
+}
+
+:lang(ja) {
+  --headline: "Headline ja";
+  --han-sans: "Hiragino Sans", "Yu Gothic Medium", "Yu Gothic", "Noto Sans JP", "Noto Sans CJK JP";
+  --han-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP";
+}
+
 /* 展示櫃：日夜都是暗的，特效才看得清楚 */
 :root {
   --vitrine: #05090b;
   --vitrine-line: rgb(230 236 234 / 14%);
+  /* 還原的舊站上方那一條的高度 */
+  --museum-bar: 2.75rem;
+  /* 諜報螢幕底部狀態列的高度；日夜館沒有這一條 */
+  --status: 0rem;
   --hall: var(--foreground);
 }
 
@@ -127,10 +152,10 @@
   --color-vitrine: var(--vitrine);
   --color-vitrine-line: var(--vitrine-line);
 
-  /* 中文內文用系統字型；標題中文字用子集字型，英文用指標字 */
-  --font-sans: var(--font-inter), "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
-  --font-heading: var(--font-barlow), var(--font-headline-tc), "Noto Serif TC", "Songti TC", serif;
-  --font-mono: var(--font-jetbrains), "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", monospace;
+  /* 漢字內文用系統字型；標題的漢字用子集字型，英文用指標字 */
+  --font-sans: var(--font-inter), var(--han-sans), sans-serif;
+  --font-heading: var(--font-barlow), var(--headline), var(--han-serif), serif;
+  --font-mono: var(--font-jetbrains), var(--han-sans), monospace;
 
   --shadow-frame: var(--frame-shadow);
   --ease-wheel: cubic-bezier(0.16, 1, 0.3, 1);
@@ -174,6 +199,11 @@
     letter-spacing: -0.005em;
   }
 
+  /* 日文標題在文節之間換行；瀏覽器不支援時照一般規則 */
+  :lang(ja):is(h1, h2, h3) {
+    word-break: auto-phrase;
+  }
+
   p {
     text-wrap: pretty;
   }
@@ -186,6 +216,11 @@
   ::selection {
     background-color: var(--hall);
     color: var(--background);
+  }
+
+  /* 瀏覽器沒有把它藏起來，放在格線裡會多佔一格 */
+  source {
+    display: none;
   }
 }
 

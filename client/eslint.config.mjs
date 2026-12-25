@@ -35,6 +35,8 @@ export default [
       'out/**',
       'dist/**',
       'build/**',
+      'test-results/**',
+      'playwright-report/**',
       '**/.env*',
       '**/*.d.ts',
       'public/**',
@@ -511,8 +513,8 @@ export default [
     files: ['scripts/**', '*.mjs'],
     languageOptions: {
       globals: Object.fromEntries([
-        'Buffer', 'URL', 'URLSearchParams', 'clearTimeout', 'console', 'document', 'fetch',
-        'performance', 'process', 'requestAnimationFrame', 'setTimeout', 'window',
+        'AbortSignal', 'Buffer', 'URL', 'URLSearchParams', 'clearTimeout', 'console', 'document',
+        'fetch', 'performance', 'process', 'requestAnimationFrame', 'setTimeout', 'window',
       ].map((name) => [name, 'readonly'])),
     },
     rules: { 'max-lines-per-function': ['warn', { max: 70, skipBlankLines: true, skipComments: true }] },

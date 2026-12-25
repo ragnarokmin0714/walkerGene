@@ -4,7 +4,8 @@ export const EXHIBITS = [
   'contourCloud', 'heatField', 'sparkFlight', 'followRibbon', 'tideGauge', 'ghostPaths', 'glowArea',
   'candles', 'depthWalls', 'priceLadder', 'runSteps', 'lagBars', 'linkMatrix', 'phaseFan',
   'pinchRibbon', 'echoLines', 'wireRing', 'hexRadar', 'signalGrid', 'chargeBar', 'typewriter',
-  'rollingNumber', 'pixelNumber', 'ledSign',
+  'rollingNumber', 'pixelNumber', 'ledSign', 'palmScan', 'inkSmoke', 'signalScope', 'aerialScan',
+  'orbitTrack',
 ] as const
 
 export type Exhibit = (typeof EXHIBITS)[number]

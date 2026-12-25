@@ -1,0 +1,212 @@
+/*
+ * 訊號攔截：九〇年代諜報片裡的筆記型電腦。深藍面板、發亮的天藍邊框、青綠色線條。
+ * 展示櫃裡的 .dark 會換回夜間館的值，所以要一起指定。
+ */
+:root[data-theme="intercept"],
+[data-theme="intercept"] .dark {
+  --background: #040a2a;
+  --foreground: #e6eeff;
+  --card: #07124a;
+  --card-foreground: #e6eeff;
+  --popover: #07124a;
+  --popover-foreground: #e6eeff;
+  --primary: #58a9ff;
+  --primary-foreground: #03082a;
+  --secondary: #0b1d66;
+  --secondary-foreground: #e6eeff;
+  --muted: #0b1d66;
+  --muted-foreground: #a3b8f2;
+  --accent: #123090;
+  --accent-foreground: #fff;
+  --destructive: #ff9d8f;
+  --border: #58a9ff;
+  --input: #5a7fe0;
+  --ring: #9af7c6;
+  --line: rgb(88 169 255 / 38%);
+  --works: #6db5ff;
+  --early: #7fe3b4;
+  --data: #4fdcd2;
+  --lab: #f2e28a;
+  --frame: #3f8dff;
+  --ledge: #2f6fe0;
+  --frame-shadow: 0 0 1.25rem rgb(40 110 255 / 45%);
+  --vitrine: #030823;
+  --vitrine-line: rgb(88 169 255 / 38%);
+  --radius: 0rem;
+}
+
+:root[data-theme="intercept"] {
+  /* 標題與指標換成等寬的粗體字，漢字用黑體 */
+  --font-barlow: var(--font-azeret);
+  --headline: var(--han-sans);
+  /* 邊框由外到內：光暈、藍、最亮的中線、藍，再加內側的微光 */
+  --bezel:
+    0 0 0 1px #061047,
+    0 0 1.1rem rgb(47 123 255 / 55%),
+    inset 0 0 0 1px #061047,
+    inset 0 0 2.2rem rgb(24 74 220 / 32%);
+
+  & .backdrop {
+    background:
+      radial-gradient(120% 90% at 50% 0%, transparent 40%, rgb(1 3 16 / 75%)),
+      repeating-linear-gradient(0deg, rgb(88 169 255 / 9%) 0 1px, transparent 1px 2.5rem),
+      repeating-linear-gradient(90deg, rgb(88 169 255 / 9%) 0 1px, transparent 1px 2.5rem),
+      #040a2a;
+  }
+
+  /* 面板 */
+  & :is([data-slot="hall-panel"], [data-slot="vitrine"], [data-slot="picture"], [data-slot="frame"]) {
+    border: 4px solid #3f8dff;
+    outline: 1px solid #c3e2ff;
+    outline-offset: -3px;
+    background: linear-gradient(#071350, #030823);
+    box-shadow: var(--bezel);
+  }
+
+  & :is([data-slot="site-header"], .status-bar) {
+    background: linear-gradient(#0a1a63, #050d38);
+    box-shadow: 0 0 1rem rgb(47 123 255 / 50%), inset 0 0 1.2rem rgb(24 74 220 / 40%);
+  }
+
+  & [data-slot="site-header"] {
+    border-bottom: 3px solid #3f8dff;
+  }
+
+  & :is([data-slot="lab-console"], [data-slot="door-sign"]) {
+    border-block: 4px solid #3f8dff;
+    box-shadow: 0 0 1.1rem rgb(47 123 255 / 45%);
+  }
+
+  /* 字：等寬、拉開、大寫。漢字沒有大寫，拉開就好。還原的舊站照原樣，不跟著改 */
+  & :is(h1, h2, h3):not([data-slot="restored"] *) {
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  /* 英文標題全部大寫又是寬體字，照原來的字級會佔四行，把館藏清單擠出畫面 */
+  & [data-slot="entrance-title"]:lang(en) { font-size: clamp(2.25rem, 1.35rem + 2.2vw, 3.5rem); }
+
+  & [data-slot="vitrine-header"] h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+
+    &::before {
+      content: "▸ ";
+      content: "▸ " / "";
+      color: var(--hall);
+    }
+  }
+
+  /* 目前所在的位置反白 */
+  & [data-slot="nav-link"],
+  & [data-slot="filter"] {
+    padding-inline: 0.6rem;
+    border: 1px solid transparent;
+
+    &:hover {
+      border-color: var(--line);
+    }
+
+    &:is([aria-current="page"], [aria-pressed="true"]) {
+      background: linear-gradient(#8ccbff, #3f8dff);
+      color: #03082a;
+
+      & * { color: inherit; }
+    }
+  }
+
+  & [data-slot="nav-link"][aria-current="page"] .hexagon {
+    background: #03082a;
+  }
+
+  /* 這套字比較寬，輪盤中央的數字要縮小才放得下 */
+  & [data-slot="lab-console"] svg text { font-size: 1.95rem; }
+  & [data-slot="lab-console"] svg tspan { font-size: 1.1rem; }
+
+  /* 進度條：斜角的框裡一格一格的青綠色 */
+  & .acquired,
+  & .status-scroll {
+    height: 1.35rem;
+    border: 2px solid;
+    border-color: #1c4fd0 #8ccbff #8ccbff #1c4fd0;
+    background: #03102e;
+  }
+
+  & .acquired {
+    display: grid;
+    position: relative;
+    max-width: 26rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.1rem;
+    text-align: center;
+    color: #03122b;
+
+    &::before {
+      content: "";
+      grid-area: 1 / 1;
+      background: repeating-linear-gradient(90deg, #7fe3b4 0 5px, #57bd8e 5px 6px);
+      animation: status-fill 1.6s steps(24) 0.5s both;
+    }
+
+    & > span {
+      position: relative;
+      grid-area: 1 / 1;
+      animation: status-word 1.6s steps(1) 0.5s both;
+    }
+  }
+
+  & .status-bar {
+    border-top: 3px solid #3f8dff;
+    font-weight: 600;
+  }
+
+  & .status-scroll {
+    height: 1.1rem;
+
+    & > span { background: repeating-linear-gradient(90deg, #7fe3b4 0 5px, #03102e 5px 7px); }
+  }
+
+  & .status-figures {
+    gap: 1.75rem;
+
+    & > div {
+      display: flex;
+      gap: 0.5rem;
+
+      &::before { content: "▸"; color: #7fe3b4; }
+    }
+
+    & dt { color: var(--muted-foreground); }
+  }
+
+  /* 金色的球換成青綠色 */
+  & [data-slot="globe"] canvas {
+    filter: hue-rotate(118deg) saturate(0.85);
+  }
+
+  & ::selection {
+    background: #7fe3b4;
+    color: #03082a;
+  }
+}
+
+@keyframes status-fill {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes status-word {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

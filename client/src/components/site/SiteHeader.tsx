@@ -9,7 +9,7 @@ export async function SiteHeader() {
   const t = await getTranslations()
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background">
+    <header className="sticky top-0 z-40 border-b bg-background" data-slot="site-header">
       <div className="wall flex h-16 items-center gap-4 sm:gap-8">
         <Link
           aria-label={`${t('site.wordmark')} — ${t('nav.home')}`}

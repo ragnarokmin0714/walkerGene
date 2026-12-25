@@ -1,6 +1,6 @@
+import { get2d } from '../core/context'
 import { TAU } from '../core/math'
 import { defineSketch } from '../core/sketch'
-import { get2d } from '../core/stage'
 import type { LedSignParams } from './types'
 
 const DEFAULTS = { rows: 24, speed: 28 }

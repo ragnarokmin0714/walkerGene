@@ -1,6 +1,9 @@
 import AxeBuilder from '@axe-core/playwright'
+import zh from '../../messages/zh-TW.json' with { type: 'json' }
 import { PAGE_PATHS } from '../../src/lib/pages'
+import { THEMES } from '../../src/lib/themes'
 import { expect, LOCALES, overflow, test } from './fixtures'
+import type { Page } from '@playwright/test'
 
 /** 最窄的手機、平板直放、選單剛換排法、很寬的螢幕 */
 const OTHER_WIDTHS = [320, 768, 1024, 1920]
@@ -28,22 +31,39 @@ for (const locale of LOCALES) {
   }
 }
 
-for (const theme of ['night', 'day']) {
-  for (const path of ['/', '/works/', '/works/chonkgene/', '/early/', '/early/chaser/', '/data/', '/lab/']) {
-    test(`${path} 在${theme === 'night' ? '夜間館' : '日間館'}沒有無障礙問題`, async ({ page }) => {
-      // 停用動態，顏色與透明度才不會停在轉場中間
-      await page.emulateMedia({ reducedMotion: 'reduce' })
-      await page.addInitScript((value) => localStorage.setItem('wg-theme', value), theme)
-      await page.goto(`/zh-TW${path}`)
-      await page.evaluate(() => document.fonts.ready)
+/** 找出無障礙問題，整理成看得懂的清單 */
+async function problems(axe: AxeBuilder) {
+  const { violations } = await axe.analyze()
 
+  return violations.map(({ id, nodes }) => ({
+    id,
+    where: nodes.slice(0, 4).map((node) => `${node.target.join(' ')} ${node.any[0]?.message ?? ''}`),
+  }))
+}
+
+/** 停用動態後打開，顏色與透明度才不會停在轉場中間 */
+async function open(page: Page, path: string, theme: string) {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.addInitScript((value) => localStorage.setItem('wg-theme', value), theme)
+  await page.goto(`/zh-TW${path}`)
+  await page.evaluate(() => document.fonts.ready)
+}
+
+for (const theme of THEMES) {
+  for (const path of ['/', '/works/', '/works/chonkgene/', '/early/', '/data/', '/lab/']) {
+    test(`${path} 在${zh.nav.looks[theme].name}沒有無障礙問題`, async ({ page }) => {
+      await open(page, path, theme)
       // 點陣字的 0 是底紋，讀得到的是外層的說明文字
-      const { violations } = await new AxeBuilder({ page }).exclude('[data-decorative]').analyze()
-
-      expect(violations.map(({ id, nodes }) => ({
-        id,
-        where: nodes.slice(0, 4).map((node) => `${node.target.join(' ')} ${node.any[0]?.message ?? ''}`),
-      }))).toEqual([])
+      expect(await problems(new AxeBuilder({ page }).exclude('[data-decorative]'))).toEqual([])
     })
   }
+}
+
+for (const path of PAGE_PATHS.filter((page) => /^\/early\/./.test(page))) {
+  test(`${path} 沒有無障礙問題`, async ({ page }) => {
+    await open(page, path, THEMES[0])
+    // 舊站的顏色照原樣留著，對比不夠也不改；博物館自己加的上下兩條照樣要檢查
+    expect(await problems(new AxeBuilder({ page }).disableRules(['color-contrast', 'link-in-text-block']))).toEqual([])
+    expect(await problems(new AxeBuilder({ page }).include('body > header').include('body > footer'))).toEqual([])
+  })
 }

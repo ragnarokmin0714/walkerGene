@@ -41,12 +41,3 @@ export function createScreenShader(gl: WebGLRenderingContext, fragmentSource: st
 
   return (name: string) => gl.getUniformLocation(program, name)
 }
-
-/** 取得 WebGL 環境；拿不到時直接報錯，由元件顯示替代內容 */
-export function getWebgl(canvas: HTMLCanvasElement): WebGLRenderingContext {
-  const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false })
-
-  if (!gl) throw new Error('WebGL is not available')
-
-  return gl
-}

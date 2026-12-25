@@ -14,11 +14,29 @@
     "lab": "Effects lab",
     "open": "Open the menu",
     "close": "Close the menu",
-    "language": "中文",
-    "lightsOn": "Lights on: day museum",
-    "lightsOff": "Lights off: night museum",
     "motionOn": "Play the animations",
-    "motionOff": "Stop the animations"
+    "motionOff": "Stop the animations",
+    "languages": "Languages",
+    "look": "Look",
+    "looks": {
+      "night": {
+        "name": "Night museum",
+        "text": "Lights off, only the exhibits glow"
+      },
+      "day": {
+        "name": "Day museum",
+        "text": "Plaster walls and ink"
+      },
+      "intercept": {
+        "name": "Signal intercept",
+        "text": "The laptop in a nineties spy film: blue panels, green waveforms"
+      },
+      "satellite": {
+        "name": "Satellite tracking",
+        "text": "The tracking screen in a recent spy film: night-vision aerials, yellow target boxes"
+      }
+    },
+    "lookNow": "Look: {name}"
   },
   "home": {
     "title": "Everything I have made is kept here",
@@ -42,7 +60,7 @@
   },
   "halls": {
     "works": "Seven works, hung on shelves the way the first site did it.",
-    "early": "A team project from 2018, the first personal site, and what they left behind.",
+    "early": "The personal site and the team project of 2018, both coded by hand, restored as they were and open to visit.",
     "data": "How much was written and how often it changed, counted from each Git history.",
     "lab": "The moving pieces of this museum, taken apart one by one, yours to adjust."
   },
@@ -83,28 +101,27 @@
     "lead": "This museum is not the first version. Three came before it."
   },
   "chaser": {
-    "title": "Chaser, purveyor of spy equipment",
-    "lead": "December 2018, a team project by seven people. This page is rebuilt from their “About us”.",
-    "historyTitle": "History",
-    "history": "Britain’s Military Intelligence, Section 6, or MI6. In the 1930s and 1940s it ran operations in Europe, South America and parts of Asia. Chaser, the unit in charge of developing its gadgets, was cast out for inventing something nobody could use: the “Box God”. They drifted to East Asia and, to make a living, went on developing spy tools underground and selling them on the black market.",
-    "historyNote": "Fiction, as written by the team at the time.",
-    "serviceTitle": "Services",
-    "services": {
+    "intro": "Opening",
+    "art": {
+      "original": "Original",
+      "redrawn": "Redrawn"
+    },
+    "skip": "Click or press any key to skip",
+    "navLabel": "Chaser menu",
+    "menu": "Toggle the Chaser menu",
+    "nav": {
       "customize": "Custom gear",
       "market": "Equipment shop",
-      "gallery": "Agent gallery"
+      "gallery": "Agent gallery",
+      "about": "About us"
     },
+    "member": "Members",
+    "cart": "Shopping cart",
     "closed": "Closed down",
-    "agentsTitle": "Personnel files",
-    "agentsLead": "By the rules of the trade, names and numbers are blacked out. Only what each person was responsible for remains.",
+    "history": "Britain’s Military Intelligence, Section 6, also called MI6. In the 1930s and 1940s, while Nazi Germany was invading Europe, it ran spy missions in Europe, South America and parts of Asia. CHASER, the unit of MI6 that developed its gadgets, was cast out for inventing something nobody could use: the “Box God”. After leaving MI6 it drifted to East Asia and, to make a living, went on developing spy tools underground and selling them on the black market.",
     "agent": "Agent {code}",
-    "name": "Name",
-    "redacted": "Redacted",
-    "duty": "Duty",
-    "inception": "Joined",
-    "inceptionDate": "31 July 2018",
-    "seal": "Top secret",
-    "back": "Back to early works"
+    "portrait": "Portrait of agent {code}",
+    "redacted": "Redacted"
   },
   "data": {
     "title": "Data room",
@@ -283,6 +300,26 @@
       "ledSign": {
         "name": "LED sign",
         "text": "Text is turned into dots, then steps to the left one lamp at a time. The board at the entrance is one of these."
+      },
+      "palmScan": {
+        "name": "Palm scan",
+        "text": "It measures five fingertips, sweeps the palm and compares the lines. Redrawn while restoring the opening of an early work."
+      },
+      "inkSmoke": {
+        "name": "Ink smoke",
+        "text": "A few thin veils curl along a winding path, darkest where they fold. It drifts behind the login page of the first site."
+      },
+      "signalScope": {
+        "name": "Signal scope",
+        "text": "The sweep, the waveform and the dial all follow one signal: two bearings close in, and the source is where they cross."
+      },
+      "aerialScan": {
+        "name": "Night aerial",
+        "text": "Canals, blocks, roofs and shadows are all worked out live on the graphics card, without a single image. The brackets hold on to boats."
+      },
+      "orbitTrack": {
+        "name": "Orbit chart",
+        "text": "One satellite per orbit. The nearest one holds the target, and when the target turns out of sight the next one is picked."
       }
     },
     "choose": "Choose an effect",
@@ -323,7 +360,11 @@
       "targets": "Circles",
       "volley": "Sparks at once, at most",
       "cps": "Characters per second",
-      "pace": "Added per second"
+      "pace": "Added per second",
+      "density": "Density",
+      "zoom": "Zoom",
+      "boats": "Boats",
+      "orbits": "Orbits"
     }
   },
   "footer": {
@@ -338,5 +379,29 @@
     "title": "Nothing on display here",
     "text": "The address may be mistyped, or the work has moved to another hall.",
     "home": "Back to the entrance"
+  },
+  "restored": {
+    "about": "About this restoration",
+    "close": "Close the notes",
+    "kept": "Kept as it was",
+    "changed": "Replaced",
+    "photos": "Photo credits",
+    "photosLead": "All from Wikimedia Commons, under CC0 or in the public domain.",
+    "footer": "A restored early work, kept at the {museum}.",
+    "back": "Back to the early works",
+    "inertForm": "This is an exhibit. The form is switched off."
+  },
+  "console": {
+    "acquired": "Acquired: {hall}",
+    "sweep": "Frequency sweep",
+    "wave": "Waveform",
+    "bearing": "Bearing",
+    "scope": "Signal scope: a sweeping fan, a waveform, and two bearings that cross at the source",
+    "orbit": "Orbit chart: satellites circle the globe and take turns holding a target on the ground",
+    "works": "Works",
+    "lines": "Lines",
+    "commits": "Commits",
+    "tests": "Tests",
+    "updated": "Counted on"
   }
 }

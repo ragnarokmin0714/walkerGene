@@ -27,3 +27,6 @@ target/
 .DS_Store
 .vscode/
 .idea/
+
+# original photos fetched by `pnpm photos`
+client/media/photos/

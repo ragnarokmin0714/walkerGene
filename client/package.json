@@ -18,8 +18,9 @@
     "test:e2e": "playwright test --config=test/playwright.config.ts",
     "effects:compare": "node --disable-warning=ExperimentalWarning scripts/effects/compare.mjs",
     "media": "node scripts/media.mjs",
+    "photos": "node --disable-warning=ExperimentalWarning scripts/photos.mjs",
     "share": "node scripts/share-image.mjs",
-    "fonts": "node --disable-warning=ExperimentalWarning scripts/headline-font.mjs"
+    "fonts": "node --disable-warning=ExperimentalWarning scripts/font-subsets.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

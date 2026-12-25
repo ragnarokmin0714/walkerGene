@@ -15,8 +15,9 @@ export function Vitrine({ title, lead, className, children }: VitrineProps) {
         'dark grid min-w-0 content-start gap-6 border border-line bg-vitrine p-[clamp(1.25rem,3vw,2.5rem)] text-foreground',
         className,
       )}
+      data-slot="vitrine"
     >
-      <header className="grid gap-1">
+      <header className="grid gap-1" data-slot="vitrine-header">
         <h2 className="text-2xl">{title}</h2>
         {lead && <p className="text-muted-foreground">{lead}</p>}
       </header>

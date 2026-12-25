@@ -1,8 +1,7 @@
 import { notFound } from 'next/navigation'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations } from 'next-intl/server'
-import { SiteFooter } from '@/components/site/SiteFooter'
-import { SiteHeader } from '@/components/site/SiteHeader'
+import { SubsetFont } from '@/components/site/SubsetFont'
 import { routing } from '@/i18n/routing'
 import { BOOT_SCRIPT } from '@/lib/boot-script'
 import { SITE_URL } from '@/lib/site-url'
@@ -30,31 +29,30 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
+/** 所有頁面共用的外殼。頁首和頁尾由 (museum) 與 (restored) 各自決定 */
 export default async function LocaleLayout({ children, params }: LayoutProps<'/[locale]'>) {
   const { locale } = await params
 
   if (!hasLocale(routing.locales, locale)) notFound()
 
-  const messages = await getMessages()
-  const t = await getTranslations('nav')
+  const { nav } = await getMessages()
 
   return (
     <html className={fontVariables} lang={locale} suppressHydrationWarning>
       <head>
+        <SubsetFont locales={[locale]} name="headline" preload />
         <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
       </head>
       <body>
-        {/* 只把互動元件需要的文案送到瀏覽器 */}
-        <NextIntlClientProvider messages={{ nav: messages.nav, lab: messages.lab }}>
+        {/* 只把每一頁都有的互動元件需要的文案送到瀏覽器；其他頁面自己再包一層 */}
+        <NextIntlClientProvider messages={{ nav }}>
           <a
             className="sr-only z-50 bg-foreground p-4 text-background focus:not-sr-only focus:fixed"
             href="#main"
           >
-            {t('skip')}
+            {nav.skip}
           </a>
-          <SiteHeader />
-          <main className="@container" id="main" tabIndex={-1}>{children}</main>
-          <SiteFooter />
+          {children}
         </NextIntlClientProvider>
       </body>
     </html>

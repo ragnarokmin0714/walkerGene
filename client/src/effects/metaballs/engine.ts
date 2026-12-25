@@ -1,10 +1,9 @@
 import { clamp, TAU } from '../core/math'
 import { createRandom, type Random } from '../core/random'
-import { createStage, type StageView } from '../core/stage'
-import { createScreenShader, getWebgl } from '../core/webgl'
+import { defineShader } from '../core/shader'
+import { createScreenShader } from '../core/webgl'
 import { fragmentShader, MAX_BALLS } from './shader'
 import type { MetaballsParams } from './types'
-import type { EffectFactory } from '../core/types'
 
 const RADII = [0.43, 0.40, 0.36, 0.30, 0.25, 0.19, 0.15, 0.13]
 /** 用暖色的球 */
@@ -44,72 +43,32 @@ function placeBall(ball: Ball, index: number, time: number): [number, number, nu
   ]
 }
 
-function createRenderer(gl: WebGLRenderingContext, count: number) {
-  const locate = createScreenShader(gl, fragmentShader(count))
-  const uniforms = {
-    balls: locate('b'), warm: locate('w'), time: locate('t'), aspect: locate('a'), hot: locate('hot'),
-  }
-  const positions = new Float32Array(MAX_BALLS * 4)
-  const warm = new Float32Array(MAX_BALLS).map((_, i) => (WARM.has(i) ? 1 : 0))
-
-  return (balls: readonly Ball[], view: StageView, time: number, color: readonly number[]) => {
-    const aspect = view.width / view.height
-    const fit = Math.max(1, CLUSTER_ASPECT / aspect)
-
-    balls.forEach((ball, i) => positions.set(placeBall(ball, i, time), i * 4))
-    gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight)
-    gl.uniform4fv(uniforms.balls, positions)
-    gl.uniform1fv(uniforms.warm, warm)
-    gl.uniform1f(uniforms.time, time)
-    gl.uniform2f(uniforms.aspect, aspect * fit, fit)
-    gl.uniform3f(uniforms.hot, color[0], color[1], color[2])
-    gl.drawArrays(gl.TRIANGLES, 0, 3)
-  }
-}
-
 /** 融球：一群互相吸附的顆粒球，用 WebGL 逐像素計算 */
-const createMetaballs: EffectFactory<MetaballsParams> = (canvas, initial, env) => {
-  let params = initial
-  let time = 0
-  const count = clamp(Math.round(initial.count ?? 7), 3, MAX_BALLS)
-  const gl = getWebgl(canvas)
-  const balls = createBalls(createRandom(initial.seed ?? 9), count)
-  const listeners = new AbortController()
-  let render: ReturnType<typeof createRenderer> | null = createRenderer(gl, count)
-
-  const stage = createStage({
-    canvas,
-    env,
-    pixelRatio: (ratio) => QUALITY * Math.min(ratio, 1.5),
-    frame: (view, dt) => {
-      time += dt * (params.speed ?? 1)
-      render?.(balls, view, time, params.color ?? PINK)
-    },
-  })
-
-  // 顯示卡被別的分頁搶走時會失去環境；先停住，還回來再重建
-  canvas.addEventListener('webglcontextlost', (event) => {
-    event.preventDefault()
-    render = null
-  }, { signal: listeners.signal })
-  canvas.addEventListener('webglcontextrestored', () => {
-    render = createRenderer(gl, count)
-    stage.redraw()
-  }, { signal: listeners.signal })
+export default defineShader<MetaballsParams>(({ count = 7, seed = 9 }) => {
+  const total = clamp(Math.round(count), 3, MAX_BALLS)
+  const balls = createBalls(createRandom(seed), total)
 
   return {
-    update: (next) => {
-      params = next
-      stage.redraw()
-    },
-    setMotion: stage.setMotion,
-    destroy: () => {
-      listeners.abort()
-      stage.destroy()
-      // 瀏覽器同時只給十幾個 WebGL 環境，離開就還回去
-      gl.getExtension('WEBGL_lose_context')?.loseContext()
+    pixelRatio: (ratio) => QUALITY * Math.min(ratio, 1.5),
+    build: (gl) => {
+      const locate = createScreenShader(gl, fragmentShader(total))
+      const uniforms = {
+        balls: locate('b'), warm: locate('w'), time: locate('t'), aspect: locate('a'), hot: locate('hot'),
+      }
+      const positions = new Float32Array(MAX_BALLS * 4)
+      const warm = new Float32Array(MAX_BALLS).map((_, i) => (WARM.has(i) ? 1 : 0))
+
+      return ({ view, time, params: { color = PINK } }) => {
+        const aspect = view.width / view.height
+        const fit = Math.max(1, CLUSTER_ASPECT / aspect)
+
+        balls.forEach((ball, i) => positions.set(placeBall(ball, i, time), i * 4))
+        gl.uniform4fv(uniforms.balls, positions)
+        gl.uniform1fv(uniforms.warm, warm)
+        gl.uniform1f(uniforms.time, time)
+        gl.uniform2f(uniforms.aspect, aspect * fit, fit)
+        gl.uniform3f(uniforms.hot, color[0], color[1], color[2])
+      }
     },
   }
-}
-
-export default createMetaballs
+})

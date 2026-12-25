@@ -1,20 +1,30 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { SPECIMENS } from '@/components/lab/specimens'
 import { EARLY_WORKS } from '@/content/early'
 import { EXHIBITS } from '@/content/exhibits'
+import fonts from '@/content/font-subsets.json'
 import manifest from '@/content/media.json'
+import { PHOTO_SHAPES, PHOTOS } from '@/content/photos'
+import records from '@/content/photos.json'
+import { CHASER, PERSONAL_SITE } from '@/content/restorations'
 import { WORKS } from '@/content/works'
 import { SERIES_COLORS } from '@/lib/series'
 import { PROJECTS, WEEKS } from '@/lib/stats'
 import en from '../../messages/en.json'
+import ja from '../../messages/ja.json'
 import zh from '../../messages/zh-TW.json'
-import { headlineCharacters } from '../../scripts/headline-characters.mjs'
+import { FONT_LOCALES, FONT_SETS, fontCharacters } from '../../scripts/font-characters.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '../..')
+const LANGUAGES = { zh, en, ja }
 
 const isUnique = (items: readonly string[]) => new Set(items).size === items.length
+
+/** public/ 底下缺了哪些檔案 */
+const missingFiles = (folder: string, files: readonly string[]) =>
+  files.filter((file) => !existsSync(path.join(ROOT, 'public', folder, file)))
 
 describe('館藏', () => {
   it('每件作品都有統計資料，順序也相同', () => {
@@ -48,7 +58,7 @@ describe('館藏', () => {
         ? widths.flatMap((width) => [`${id}-${width}.avif`, `${id}-${width}.webp`])
         : [`${id}.mp4`, `${id}.webp`]
 
-      expect(files.filter((file) => !existsSync(path.join(ROOT, 'public/media', file))), id).toEqual([])
+      expect(missingFiles('media', files), id).toEqual([])
     }
   })
 
@@ -59,18 +69,47 @@ describe('館藏', () => {
   })
 
   it('內容裡沒有電話或電子郵件', () => {
-    const text = JSON.stringify([WORKS, EARLY_WORKS, zh, en])
+    const text = JSON.stringify([WORKS, EARLY_WORKS, CHASER, PERSONAL_SITE, PHOTOS, LANGUAGES])
 
     expect(text).not.toMatch(/[\w.+-]+@[\w-]+\.\w+/)
     expect(text).not.toMatch(/\(?0\d{1,2}\)?[-\s]\d{3,4}[-\s]?\d{3,4}/)
   })
 })
 
+describe('還原舊站用的照片', () => {
+  const photos = Object.entries(PHOTOS)
+
+  it('每一張都查過授權：只有 CC0 和公有領域，出處在 Wikimedia Commons', () => {
+    // all 是把幾張縮小拼起來的圖，不是單獨的照片
+    expect(Object.keys(records).sort()).toEqual([...Object.keys(PHOTOS), 'all'].sort())
+
+    for (const [id] of photos) {
+      const { author, license, page } = records[id as keyof typeof PHOTOS]
+
+      expect(['CC0 1.0', 'Public domain'], id).toContain(license)
+      expect(author.trim(), id).not.toBe('')
+      expect(page, id).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/)
+    }
+  })
+
+  it('每一種寬度都有檔案；大小和版位不合時執行 pnpm photos', () => {
+    for (const [id, { shape }] of photos) {
+      const { widths } = records[id as keyof typeof PHOTOS]
+      const files = widths.map((width) => `${id}-${width}.avif`)
+
+      expect(widths, id).toEqual([...PHOTO_SHAPES[shape].widths])
+      expect(missingFiles('media/photos', [...files, `${id}-${widths[0]}.webp`]), id).toEqual([])
+    }
+  })
+})
+
 describe('特效室', () => {
-  it('輪盤、清單和兩種語言的說明對得起來', () => {
+  it('輪盤、清單和每種語言的說明對得起來', () => {
     expect(SPECIMENS.map(({ id }) => id)).toEqual([...EXHIBITS])
-    expect(Object.keys(zh.lab.effects)).toEqual([...EXHIBITS])
-    expect(Object.keys(en.lab.effects)).toEqual([...EXHIBITS])
+
+    for (const [language, { lab }] of Object.entries(LANGUAGES)) {
+      expect(Object.keys(lab.effects), language).toEqual([...EXHIBITS])
+    }
   })
 
   it('滑桿的初始值落在範圍與刻度上，而且有名稱', () => {
@@ -89,11 +128,18 @@ describe('特效室', () => {
   })
 })
 
-describe('標題字型', () => {
-  it('包含標題用到的每一個字；少字時執行 pnpm fonts', async () => {
-    const included = new Set(readFileSync(path.join(ROOT, 'src/fonts/headline-tc.txt'), 'utf8'))
-    const missing = [...await headlineCharacters()].filter((character) => !included.has(character))
+describe('字型子集', () => {
+  const sets = Object.keys(FONT_SETS) as (keyof typeof fonts)[]
+  const locales = FONT_LOCALES as (keyof typeof fonts.headline.files)[]
 
-    expect(missing).toEqual([])
-  })
+  it.each(sets.flatMap((set) => locales.map((locale) => [set, locale] as const)))(
+    '%s（%s）收了用到的每一個字；少字時執行 pnpm fonts',
+    async (set, locale) => {
+      const { file, characters } = fonts[set].files[locale]
+      const missing = [...await fontCharacters(set, locale)].filter((character) => !characters.includes(character))
+
+      expect(missing).toEqual([])
+      expect(missingFiles('fonts', [file])).toEqual([])
+    },
+  )
 })
