@@ -14,7 +14,7 @@ import path from 'node:path'
 import { parseArgs } from 'node:util'
 import { chromium } from '@playwright/test'
 import sharp from 'sharp'
-import { cases } from './cases.mjs'
+import { cases } from './cases/index.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '../..')
 /** 單一色版差距在這個範圍內視為抗鋸齒誤差 */
@@ -87,16 +87,15 @@ function patch(source, { name, patches }) {
   }, source)
 }
 
-const componentPage = ({ module, params }, fontFaces, { width, height }) => `<!doctype html>
+const componentPage = ({ module, params, fonts }, fontFaces, { width, height }) => `<!doctype html>
 <meta charset="utf-8">
 <style>${fontFaces}
 body { margin: 0; background: #000 } canvas { display: block; width: ${width}px; height: ${height}px }</style>
 <canvas id="target"></canvas>
 <script type="module">
 import create from '${module}'
-const faces = ['400 12px JBM', '800 12px JBM', '600 12px INT', '700 12px BRL', '400 12px INT']
-await Promise.all(faces.map((face) => document.fonts.load(face)))
-const fonts = { mono: 'JBM,monospace', sans: 'INT,Inter,sans-serif', display: 'BRL,sans-serif' }
+await Promise.all([...document.fonts].map((face) => face.load()))
+const fonts = { mono: 'JBM,monospace', sans: 'INT,Inter,sans-serif', display: 'BRL,sans-serif', ...${JSON.stringify(fonts)} }
 window.effect = create(document.querySelector('#target'), ${params}, { fonts, motion: true })
 window.ready = true
 </script>`
@@ -159,11 +158,9 @@ async function difference(a, b) {
   return { ratio: different / (left.data.length / 4), max }
 }
 
-async function compare(browser, base, effect) {
+async function compare({ context, base, effect, errors }) {
   const source = patch(await readFile(path.join(values.refs, effect.page), 'utf8'), effect)
   const fontFaces = (source.match(/@font-face\s*{[^}]*}/g) ?? []).join('\n')
-  const context = await browser.newContext({ viewport: effect.viewport })
-  const errors = []
 
   await context.addInitScript(installFakeClock)
 
@@ -172,7 +169,10 @@ async function compare(browser, base, effect) {
 
     page.on('pageerror', (error) => errors.push(error.message))
     await page.goto(base + url)
-    await page.waitForFunction(isReady)
+    // 預設用 requestAnimationFrame 反覆檢查，但它已經換成假時鐘，只會檢查一次
+    await page.waitForFunction(isReady, null, { polling: 100 }).catch((cause) => {
+      throw new Error(`${url} 一直沒有準備好`, { cause })
+    })
 
     return page
   }
@@ -181,6 +181,8 @@ async function compare(browser, base, effect) {
 
   const original = await open(`/original/${effect.name}`, () => document.fonts.status === 'loaded')
 
+  // 畫布第一次用到某個字型時才會去載入，那一格會先用別的字型頂替
+  await original.evaluate(() => Promise.all([...document.fonts].map((face) => face.load())).then(() => true))
   await original.waitForTimeout(300)
 
   // 有些頁面要到第一格才設定畫布尺寸，先看它寫在 data-w / data-h 的設計尺寸
@@ -215,9 +217,21 @@ async function compare(browser, base, effect) {
     }
   }
 
-  await context.close()
+  return { size: `${size.width}×${size.height}`, results }
+}
 
-  return { effect, size, results, errors }
+/** 中途出錯就記在這一件上，其他特效照樣比完 */
+async function examine(browser, base, effect) {
+  const context = await browser.newContext({ viewport: effect.viewport })
+  const errors = []
+
+  try {
+    return { effect, errors, ...await compare({ context, base, effect, errors }) }
+  } catch (error) {
+    return { effect, errors: [...errors, error.message], size: '', results: [] }
+  } finally {
+    await context.close()
+  }
 }
 
 const selected = cases.filter(({ name }) => !positionals.length || positionals.includes(name))
@@ -236,7 +250,7 @@ try {
     for (let next = queue.shift(); next; next = queue.shift()) {
       const [i, effect] = next
 
-      reports[i] = await compare(browser, base, effect)
+      reports[i] = await examine(browser, base, effect)
     }
   }))
 
@@ -244,7 +258,7 @@ try {
     const bad = errors.length > 0 || results.some(({ ratio }) => ratio > MAX_DIFFERENT)
 
     failed ||= bad
-    console.info(`${bad ? '✗' : '✓'} ${effect.name} ${size.width}×${size.height}`)
+    console.info(`${bad ? '✗' : '✓'} ${effect.name} ${size}`)
     for (const { frame, ratio, max } of results) {
       console.info(`    第 ${frame} 格：${(ratio * 100).toFixed(3)}% 像素不同，最大差距 ${max}`)
     }

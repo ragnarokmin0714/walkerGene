@@ -14,6 +14,9 @@ export const mix = (a: number, b: number, k: number): number => a + (b - a) * k
 export const ease = (from: number, to: number, dt: number, tau: number): number =>
   from + (to - from) * (1 - Math.exp(-dt / tau))
 
+/** 「每格靠近幾成」換成 ease 用的時間常數；以每秒 60 格為準 */
+export const perFrame = (share: number): number => -1 / (60 * Math.log(1 - share))
+
 export const smooth = (k: number): number => k * k * (3 - 2 * k)
 
 /** 三個正弦疊成的平滑起伏，範圍約 -1 到 1 */

@@ -1,9 +1,6 @@
 import { TAU } from '../core/math'
-import { LAND_EQUATOR, LAND_ROWS, LAND_STEP, LAND_TOP } from './land'
+import type { Vec3 } from '../core/earth'
 import type { Random } from '../core/random'
-
-/** x 往右、y 往上、z 朝向觀眾；地球半徑是 1 */
-export type Vec3 = readonly [number, number, number]
 
 /** 地軸往觀眾傾斜，看得到北極 */
 const TILT = 0.42
@@ -20,27 +17,6 @@ export const spin = ([x, y, z]: Vec3, angle: number): Vec3 => {
 }
 
 export const distance = (a: Vec3, b: Vec3): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
-
-/** 陸地上的每一個點 */
-export function landPoints(): Vec3[] {
-  return LAND_ROWS.flatMap((row, line) => {
-    const latitude = (LAND_TOP - line * LAND_STEP) / 360 * TAU
-    const count = Math.round(LAND_EQUATOR * Math.cos(latitude))
-    const points: Vec3[] = []
-
-    for (let i = 0; i < count; i++) {
-      if (!(parseInt(row[i >> 2], 16) >> (3 - i % 4) & 1)) continue
-
-      const longitude = ((i + 0.5) / count - 0.5) * TAU
-
-      points.push([
-        Math.cos(latitude) * Math.sin(longitude), Math.sin(latitude), Math.cos(latitude) * Math.cos(longitude),
-      ])
-    }
-
-    return points
-  })
-}
 
 /** 還沒轉動時的座標換成經緯度的寫法，例如 N 48.2 E 016.4 */
 export function coordinates([x, y, z]: Vec3): string {

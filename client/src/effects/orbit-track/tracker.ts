@@ -1,4 +1,5 @@
-import { distance, spin, tilt, type Vec3 } from './space'
+import { distance, spin, tilt } from './space'
+import type { Vec3 } from '../core/earth'
 import type { Random } from '../core/random'
 
 /** 目標轉到這個深度以下就看不清楚，換下一個 */

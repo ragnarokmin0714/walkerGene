@@ -13,11 +13,21 @@ export interface PenDefaults {
   font: string
   size: number
   color: string
+  /** 不給就是 400 */
+  weight?: number
   /** 光暈從中心到邊緣的兩個中間色階：[位置, 透明度 hex] */
   glow: readonly [readonly [number, string], readonly [number, string]]
 }
 
 export type Paint = string | CanvasGradient
+
+export interface BoxStyle {
+  stroke?: Paint
+  fill?: Paint
+  /** 圓角；0 是直角 */
+  radius?: number
+  lineWidth?: number
+}
 
 /** #rrggbb 加上透明度 */
 export const translucent = (hex: string, alpha: number): string => {
@@ -59,18 +69,8 @@ function glowSprite(color: string, stops: PenDefaults['glow']): HTMLCanvasElemen
   return sprite
 }
 
-/** 把常用的畫法包成一組，每個特效帶自己的預設字型與顏色 */
-export function createPen(ctx: CanvasRenderingContext2D, defaults: PenDefaults) {
-  const text = (value: string, x: number, y: number, style: TextStyle = {}) => {
-    const { size = defaults.size, color = defaults.color, align = 'left' } = style
-    const { weight = 400, font = defaults.font } = style
-
-    ctx.font = `${weight} ${size}px ${font}`
-    ctx.textAlign = align
-    ctx.fillStyle = color
-    ctx.fillText(value, x, y)
-  }
-
+/** 線條 */
+function createLines(ctx: CanvasRenderingContext2D) {
   const line = (from: Point, to: Point, color: Paint, width = 1, dash?: readonly number[]) => {
     ctx.beginPath()
     ctx.moveTo(from[0], from[1])
@@ -82,38 +82,24 @@ export function createPen(ctx: CanvasRenderingContext2D, defaults: PenDefaults) 
     if (dash) ctx.setLineDash([])
   }
 
-  const poly = (points: readonly Point[], color: Paint, width = 1.5) => {
+  const poly = (points: readonly Point[], color: Paint, width = 1.5, dash?: readonly number[]) => {
     ctx.beginPath()
     for (const point of points) ctx.lineTo(point[0], point[1])
     ctx.strokeStyle = color
     ctx.lineWidth = width
     ctx.lineJoin = 'round'
+    if (dash) ctx.setLineDash(dash as number[])
     ctx.stroke()
+    if (dash) ctx.setLineDash([])
   }
 
-  const disc = (x: number, y: number, radius: number, color: Paint) => {
-    ctx.fillStyle = color
-    ctx.beginPath()
-    ctx.arc(x, y, radius, 0, TAU)
-    ctx.fill()
-  }
-
-  const ring = (x: number, y: number, radius: number, color: Paint, width = 1) => {
+  /** 圓圈；給了 from 與 to（徑度）就只畫那一段 */
+  const ring = (x: number, y: number, radius: number, color: Paint, width = 1, from = 0, to = TAU) => {
     ctx.strokeStyle = color
     ctx.lineWidth = width
     ctx.beginPath()
-    ctx.arc(x, y, radius, 0, TAU)
+    ctx.arc(x, y, radius, from, to)
     ctx.stroke()
-  }
-
-  /** 尖端朝上的小三角形 */
-  const triangle = (x: number, y: number, size: number, color: Paint) => {
-    ctx.fillStyle = color
-    ctx.beginPath()
-    ctx.moveTo(x, y - size)
-    ctx.lineTo(x + size * 0.8, y + size * 0.6)
-    ctx.lineTo(x - size * 0.8, y + size * 0.6)
-    ctx.fill()
   }
 
   /** 用二次曲線把折線磨圓，只加進目前的路徑，要自己 stroke 或 fill */
@@ -132,21 +118,84 @@ export function createPen(ctx: CanvasRenderingContext2D, defaults: PenDefaults) 
     ctx.lineTo(endX, endY)
   }
 
+  return { line, poly, ring, curve }
+}
+
+/** 填滿的形狀與外框 */
+function createShapes(ctx: CanvasRenderingContext2D) {
+  /** 把折線圍起來的範圍填滿 */
+  const area = (points: readonly Point[], color: Paint) => {
+    ctx.beginPath()
+    for (const point of points) ctx.lineTo(point[0], point[1])
+    ctx.closePath()
+    ctx.fillStyle = color
+    ctx.fill()
+  }
+
+  const rect = (x: number, y: number, width: number, height: number, color: Paint) => {
+    ctx.fillStyle = color
+    ctx.fillRect(x, y, width, height)
+  }
+
+  const disc = (x: number, y: number, radius: number, color: Paint) => {
+    ctx.fillStyle = color
+    ctx.beginPath()
+    ctx.arc(x, y, radius, 0, TAU)
+    ctx.fill()
+  }
+
+  /** 尖端朝上的小三角形 */
+  const triangle = (x: number, y: number, size: number, color: Paint) => {
+    ctx.fillStyle = color
+    ctx.beginPath()
+    ctx.moveTo(x, y - size)
+    ctx.lineTo(x + size * 0.8, y + size * 0.6)
+    ctx.lineTo(x - size * 0.8, y + size * 0.6)
+    ctx.fill()
+  }
+
   const box = (
     [x, y, width, height]: readonly [number, number, number, number],
-    { stroke, fill, radius = 3 }: { stroke?: Paint, fill?: Paint, radius?: number },
+    { stroke, fill, radius = 3, lineWidth = 1 }: BoxStyle,
   ) => {
     ctx.beginPath()
-    ctx.roundRect(x, y, width, height, radius)
+    if (radius) ctx.roundRect(x, y, width, height, radius)
     if (fill) {
       ctx.fillStyle = fill
-      ctx.fill()
+      if (radius) ctx.fill()
+      else ctx.fillRect(x, y, width, height)
     }
     if (stroke) {
       ctx.strokeStyle = stroke
-      ctx.lineWidth = 1
-      ctx.stroke()
+      ctx.lineWidth = lineWidth
+      if (radius) ctx.stroke()
+      else ctx.strokeRect(x, y, width, height)
     }
+  }
+
+  /** 只在範圍裡畫，超出的部分裁掉 */
+  const clip = ([x, y, width, height]: readonly [number, number, number, number], draw: () => void) => {
+    ctx.save()
+    ctx.beginPath()
+    ctx.rect(x, y, width, height)
+    ctx.clip()
+    draw()
+    ctx.restore()
+  }
+
+  return { area, rect, disc, triangle, box, clip }
+}
+
+/** 把常用的畫法包成一組，每個特效帶自己的預設字型與顏色 */
+export function createPen(ctx: CanvasRenderingContext2D, defaults: PenDefaults) {
+  const text = (value: string, x: number, y: number, style: TextStyle = {}) => {
+    const { size = defaults.size, color = defaults.color, align = 'left' } = style
+    const { weight = defaults.weight ?? 400, font = defaults.font } = style
+
+    ctx.font = `${weight} ${size}px ${font}`
+    ctx.textAlign = align
+    ctx.fillStyle = color
+    ctx.fillText(value, x, y)
   }
 
   const glow = (x: number, y: number, radius: number, color: string, alpha = 1) => {
@@ -163,7 +212,7 @@ export function createPen(ctx: CanvasRenderingContext2D, defaults: PenDefaults) 
     ctx.globalAlpha = before
   }
 
-  return { ctx, text, line, poly, disc, ring, triangle, curve, box, glow }
+  return { ctx, font: defaults.font, text, glow, ...createLines(ctx), ...createShapes(ctx) }
 }
 
 export type Pen = ReturnType<typeof createPen>

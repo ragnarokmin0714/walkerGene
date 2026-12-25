@@ -1,15 +1,3 @@
-/**
- * 每個特效元件要和哪個原始頁面比對。
- *
- * page     原始頁面（相對於參考資料夾）
- * canvas   原始頁面上的 canvas id
- * module   元件的繪圖引擎
- * patches  載入原始頁面時套用的文字替換：讓該特效有自己的亂數序列，並固定會影響畫面的外部狀態；
- *          也可以是函式，收到整頁原始碼、回傳改好的版本
- * params   傳給元件的參數（在瀏覽器裡求值的運算式）
- * frames   比對第幾格
- */
-
 /** web1：不啟動整頁的模擬資料，只驅動一個畫面；step 是每格先執行的程式 */
 const web1 = (canvas, step, init = '') => [
   'Promise.resolve()).then(start);',
@@ -34,27 +22,6 @@ const web1 = (canvas, step, init = '') => [
 const WAVE = 'const wave = (x, s) => sin(x * 1.3 + s) * .5 + sin(x * 2.9 + s * 2.1) * .3 + sin(x * 6.1 + s * 3.7) * .2;'
 /** 這個寬度下，web1 的設計單位剛好等於一個 CSS 像素 */
 const WEB1_VIEWPORT = { width: 1720, height: 1100 }
-
-/**
- * web3 左邊的面板把好幾張圖畫在同一張畫布上。只留下 from 到 to 之間的那段程式，
- * 畫布縮成 width × height，並把 origin 移到左上角。
- */
-const web3View = ({ from, to, origin: [x, y], width, height }) => [
-  (source) => {
-    const start = source.indexOf(from)
-    const code = source.slice(start, source.indexOf(to, start))
-
-    return source.replace('const VIEWS = [', () => `const onlyPart = (c) => { ${code} }; const VIEWS = [`)
-  },
-  ['<canvas id="view" data-w="414" data-h="434"', `<canvas id="view" data-w="${width}" data-h="${height}"`],
-  ['VIEWS[S.tab](c);', `c.translate(${-x}, ${-y}); onlyPart(c); return;`],
-]
-
-/** web4 的融球在沒有顯示卡的電腦上很慢；比其他特效時不畫它 */
-const WITHOUT_BLOBS = ['drawBlobs(); flow(dt);', 'flow(dt);']
-/** web4 有幾張小圖隔幾格才重畫一次；逐格比對時每格都畫 */
-const DRAW_EVERY_FRAME = ['if ((slow -= dt) < 0) {', 'if (true) {']
-const WEB4_VIEWPORT = { width: 1724, height: 1100 }
 
 /** 固定的走勢與比率，兩邊吃同一份資料 */
 const TRACK = {
@@ -88,88 +55,6 @@ const CANDLES = Array.from({ length: 72 }, (_, i) => {
 })
 
 export const cases = [
-  {
-    name: 'orbit-globe',
-    page: 'web3/index.html',
-    canvas: 'globe',
-    module: '/src/effects/orbit-globe/engine.ts',
-    viewport: { width: 1080, height: 1350 },
-    frames: [1, 30, 90, 150, 200, 420],
-    patches: [
-      ['const norm = v => {', 'let mainSeed = sd; sd = 5; const norm = v => {'],
-      ['const view3 = {', 'let globeSeed = sd; sd = mainSeed; const view3 = {'],
-      [
-        'function globe(dt) {',
-        `function globe(dt) { mainSeed = sd; sd = globeSeed; drawGlobe(dt); globeSeed = sd; sd = mainSeed; }
-         function drawGlobe(dt) {`,
-      ],
-      ['const w = S.prog[i]; if (w >= 100) continue;', 'continue; const w = 0;'],
-      ['S.prog = [100, 100, 100, 100, 6, 3, 1];', ''],
-    ],
-    params: `(() => {
-      const locked = ['BREAKOUT', 'BASIS CARRY', 'NEWS FADE', 'STOP GRID']
-      const scanning = [['VOL SHIELD', 58], ['FLUSH REBOUND', 34], ['ALPHA #07', 12]]
-      const reasons = ['SL TRIGGERED', 'OVERFIT', 'FEE DRAG', 'LOOK-AHEAD', 'OVER-TRADING']
-      return {
-        seed: 5,
-        hubs: [
-          ...locked.map((label) => ({ id: label, label, filled: true })),
-          ...scanning.map(([label, done]) => ({ id: label, label: label + ' · ' + done + '%' })),
-        ],
-        notes: ['3x max', '1st green close', 'both ways', 'half size', 'T-7d short', '50d trend',
-          'BTC hedge', 'all-weather', '120 trades', 'flat in chop', 'spot + perp', 'up + down',
-          'CPI -24h', '-7.5% halt'],
-        labelFrom: 4,
-        plateWidth: 100,
-        leaders: [
-          { hub: 0, start: [221, 73], bendY: 98, color: '#c89a2a' },
-          { hub: 1, start: [409, 73], bendY: 98, color: '#c89a2a' },
-          { hub: 2, start: [221, 942], bendY: 917, color: '#c89a2a' },
-          { hub: 3, start: [409, 942], bendY: 917, color: '#f52f57' },
-        ],
-        describeAlert: (_, random) => {
-          const text = 'KILLED ×' + (6 + random.index(42)) + ' · ' + random.pick(reasons)
-          random.next()
-          return text
-        },
-      }
-    })()`,
-  },
-  {
-    name: 'metaballs',
-    page: 'web4/index.html',
-    canvas: 'gl',
-    module: '/src/effects/metaballs/engine.ts',
-    viewport: WEB4_VIEWPORT,
-    // 沒有顯示卡的環境要用 CPU 算，格數取少一點
-    frames: [1, 20, 45],
-    patches: [['const NB = clamp(', 'sd = 9; const NB = clamp(']],
-    params: '{}',
-  },
-  {
-    name: 'flow-lines',
-    page: 'web4/index.html',
-    canvas: 'flow',
-    module: '/src/effects/flow-lines/engine.ts',
-    viewport: WEB4_VIEWPORT,
-    frames: [1, 60, 240, 600],
-    patches: [
-      WITHOUT_BLOBS,
-      ['const LX = 376, RX = 1328', 'sd = 9; const LX = 376, RX = 1328'],
-      ['function linePt(i, k) {', 'let flowSeed = sd; function linePt(i, k) {'],
-      [
-        'function flow(dt) {',
-        `function flow(dt) { const keep = sd; sd = flowSeed; drawFlow(dt); flowSeed = sd; sd = keep }
-         function drawFlow(dt) {`,
-      ],
-      // 標籤、球的名字和旁邊卡片的走線屬於那一頁的資料，不是這個特效
-      ['if ((flow.w = (flow.w ?? 1) - dt) < 0) {', 'if (false) {'],
-      ['B.slice(0, 4).forEach((b, i) => { const [x, y] = scr(b);', '[].forEach((b, i) => { const [x, y] = scr(b);'],
-      ['T(c, `SET $${S.cost.toFixed(4)}`, 612', '0 && T(c, `SET $${S.cost.toFixed(4)}`, 612'],
-      ['IO.forEach((o, i) => { const L = o.d[0] === \'L\', y = o.y - 34', '[].forEach((o, i) => { const L = o.d[0] === \'L\', y = o.y - 34'],
-    ],
-    params: '{ inset: [376, 370] }',
-  },
   {
     name: 'neural-sphere',
     page: 'web1/index.html',
@@ -237,18 +122,6 @@ export const cases = [
     frames: [1, 60, 300],
     patches: [['const geo = { pts: [], live: [],', 'seed = 7; const geo = { pts: [], live: [],'], web1('geoc', '')],
     params: '{ text: { best: \'NEAR-ARB\', line: \'UP + DN = $1\', x: \'AVG UP →\', y: \'↑ AVG DN\', ticks: [\'0¢\', \'50¢\', \'100¢\'] } }',
-  },
-  {
-    name: 'phase-fan',
-    page: 'web4/index.html',
-    canvas: 'pha',
-    module: '/src/effects/phase-fan/engine.ts',
-    viewport: WEB4_VIEWPORT,
-    // 原始頁面第一格的外框線寬還是預設值，從第二格開始比
-    frames: [2, 60, 300],
-    patches: [
-      WITHOUT_BLOBS, DRAW_EVERY_FRAME],
-    params: '{ labels: [\'BTC\', \'BTC\', \'ETH\', \'ETH\'], corners: [\'↑ long UP\', \'↓ long DOWN\', \'size →\'] }',
   },
   {
     name: 'follow-ribbon',
@@ -323,133 +196,6 @@ export const cases = [
     }`,
   },
   {
-    name: 'wire-ring',
-    page: 'web2/index.html',
-    canvas: 'wires',
-    module: '/src/effects/wire-ring/engine.ts',
-    viewport: { width: 1080, height: 1350 },
-    frames: [1, 60, 200],
-    patches: [
-      // 停在第四階段：一條線一直亮著，其他線輪流有光點
-      ['go(0, false); play(CONFIG.autoplay && !calm);', 'go(3, false); t = 1; play(false);'],
-      ['g.strokeStyle = past(6, 2.6) ? PINK', 'return; g.strokeStyle = past(6, 2.6) ? PINK'],
-    ],
-    params: `(() => {
-      const wire = ([x0, y0, x1, y1, h, v], color, alpha, more) => ({
-        start: [x0 - 560, y0 - 612], end: [x1 - 560, y1 - 612], leave: [h, v], color, alpha, ...more,
-      })
-      const quiet = [[532, 300, 546, 418, 0, 1], [760, 505, 740, 539, -1, 0], [760, 697, 748, 658, -1, 0],
-        [760, 889, 690, 756, -1, 0], [340, 927, 407, 731, 1, 0]]
-      return {
-        accent: '#f0a040',
-        pointer: 360 / 7,
-        offset: [20, -63],
-        wires: [
-          wire([340, 246, 452, 451, 1, 0], '#f0a040', 1, { flow: 'always' }),
-          ...quiet.map((points) => wire(points, '#5b7391', .6, { flow: 'turns' })),
-          wire([340, 440, 392, 515, 1, 0], '#5a6672', .8),
-          wire([726, 330, 692, 500, 0, 1], '#f0a040', .75, { dash: [5, 6] }),
-          wire([444, 866, 488, 792, 0, -1], '#4a545c', .4, { dash: [2, 6] }),
-        ],
-      }
-    })()`,
-  },
-  {
-    name: 'heat-field',
-    page: 'web3/index.html',
-    canvas: 'view',
-    module: '/src/effects/heat-field/engine.ts',
-    viewport: { width: 1080, height: 1350 },
-    frames: [1, 60, 300],
-    patches: [
-      ['const heat = Array.from({ length: 44 * 22 }', 'sd = 5; const heat = Array.from({ length: 44 * 22 }'],
-      // 線的進度原本跟著分頁的計時走
-      ['const n = clamp(floor(14 + (S.tabT / CONFIG.tabSeconds) * 20), 2, 33)', 'const n = max(1, round(clamp(S.t % 11 / 9) * 33))'],
-      ...web3View({
-        from: 'const cw = 340 / 44', to: 'T(c, \'LONGS SWEPT\'', origin: [12, 193], width: 340, height: 172,
-      }),
-    ],
-    params: '{ path: Array.from({ length: 34 }, (_, i) => [i * 7.9 / (340 / 44), (3 + i * .36 + Math.sin(i * .55) * 1.1) * 1.05]) }',
-  },
-  {
-    name: 'hex-radar',
-    page: 'web3/index.html',
-    canvas: 'view',
-    module: '/src/effects/hex-radar/engine.ts',
-    viewport: { width: 1080, height: 1350 },
-    frames: [1, 60, 300],
-    patches: web3View({
-      from: 'const rx = 115, ry = 305, hexa', to: 'T(c, \'PASS / FAIL', origin: [0, 216], width: 230, height: 186,
-    }),
-    params: '{ labels: [\'SHARPE\', \'WIN\', \'FEES\', \'LOW DD\', \'UNSEEN\', \'FEW TX\'] }',
-  },
-  {
-    name: 'tide-gauge',
-    page: 'web4/index.html',
-    canvas: 'osc',
-    module: '/src/effects/tide-gauge/engine.ts',
-    viewport: WEB4_VIEWPORT,
-    frames: [1, 60, 300],
-    patches: [
-      WITHOUT_BLOBS,
-      DRAW_EVERY_FRAME,
-      [
-        'for (let i = 0; i < 260; i++) hstep(); function hstep() {',
-        `let tideSeed = 9; for (let i = 0; i < 260; i++) hstep()
-         function hstep() { const keep = sd; sd = tideSeed; moveTide(); tideSeed = sd; sd = keep }
-         function moveTide() {`,
-      ],
-    ],
-    params: `{
-      text: {
-        above: '▲ UP CHEAP', below: '▼ DOWN CHEAP', zones: 'BUY LIMIT ZONES ±1 ±2', range: ['-260 TICKS', 'NOW'],
-      },
-    }`,
-  },
-  {
-    name: 'signal-grid',
-    page: 'web4/index.html',
-    canvas: 'arr',
-    module: '/src/effects/signal-grid/engine.ts',
-    viewport: WEB4_VIEWPORT,
-    frames: [1, 60, 300],
-    patches: [
-      WITHOUT_BLOBS,
-      DRAW_EVERY_FRAME,
-      ['const cells = Array.from({ length: 6 }', 'sd = 9; const cells = Array.from({ length: 6 }'],
-      ['function arr() {', 'let gridSeed = sd; function arr() {'],
-      [
-        'cells.forEach(r => { r.shift(); r.push([rnd(), rnd()]); });',
-        `const keep = sd; sd = gridSeed
-         cells.forEach(r => { r.shift(); r.push([rnd(), rnd()]); }); gridSeed = sd; sd = keep;`,
-      ],
-    ],
-    params: '{ labels: [\'BTC UP\', \'BTC DN\', \'ETH UP\', \'ETH DN\', \'PAIRS\', \'REST\'], range: [\'-9s\', \'now\'] }',
-  },
-  {
-    name: 'ghost-paths',
-    page: 'web4/index.html',
-    canvas: 'inv',
-    module: '/src/effects/ghost-paths/engine.ts',
-    viewport: WEB4_VIEWPORT,
-    frames: [1, 60, 300, 900],
-    patches: [
-      WITHOUT_BLOBS,
-      DRAW_EVERY_FRAME,
-      // 只比圖的本體：門檻的名稱、線頭的標籤、圖例與下面的比例條屬於那一頁的資料
-      ['id="inv" data-w="672" data-h="226"', 'id="inv" data-w="648" data-h="176"'],
-      ['const c = open(\'inv\'), x0 = 32', 'const c = open(\'inv\'); c.translate(-24, 0); const x0 = 32'],
-      ['seg(c, x0, y, x1, y, l, 1.8, [8, 5]);', 'seg(c, x0, y, x1, y, l, 1.8, [8, 5]); return;'],
-      ['glow(c, x, y, 9, k, .9); y = ly[i];', 'glow(c, x, y, 9, k, .9); return;'],
-      ['T(c, \'Δ = INVENTORY', 'return; T(c, \'Δ = INVENTORY'],
-      ['const ghosts = Array.from({ length: 26 }', 'sd = 9; const ghosts = Array.from({ length: 26 }'],
-      ['function inv() {', 'let pathSeed = sd; function inv() {'],
-      ['nx.inv += .11; hist.inv.forEach(', 'nx.inv += .11; const keep = sd; sd = pathSeed; hist.inv.forEach('],
-      ['[0, -.32, .1, .22][i], -70, 60)); });', '[0, -.32, .1, .22][i], -70, 60)); }); pathSeed = sd; sd = keep;'],
-    ],
-    params: '{}',
-  },
-  {
     name: 'candles',
     page: 'web1/index.html',
     canvas: 'cndc',
@@ -518,58 +264,6 @@ export const cases = [
         rLo = min(...levels); rHi = max(...levels);`),
     ],
     params: `{ outcomes: ${JSON.stringify(OUTCOMES)}, title: 'RUN LENGTH' }`,
-  },
-  {
-    name: 'depth-walls',
-    page: 'web3/index.html',
-    canvas: 'view',
-    module: '/src/effects/depth-walls/engine.ts',
-    viewport: { width: 1080, height: 1350 },
-    frames: [1, 60, 300],
-    patches: web3View({
-      from: 'const wall = 43000', to: 'T(c, \'BIDS  Σ BTC\'', origin: [12, 40], width: 390, height: 112,
-    }),
-    params: `{
-      bids: [14, 28], asks: [10, 31],
-      format: (side, at) => side.toUpperCase() + ' WALL ' + (43700 + (side === 'bid' ? -1 : 1) * at * 26).toLocaleString('en-US'),
-    }`,
-  },
-  {
-    name: 'link-matrix',
-    page: 'web3/index.html',
-    canvas: 'view',
-    module: '/src/effects/link-matrix/engine.ts',
-    viewport: { width: 1080, height: 1350 },
-    frames: [1, 60, 300],
-    patches: [
-      // 原始頁面的格距有小數，畫布寬高卻是整數；改成除得盡的格距才能比
-      (source) => source.replaceAll('* 53.4', '* 53.5').replaceAll('* 35.6', '* 35.5'),
-      ...web3View({
-        from: 'const h1 = floor(S.t / 1.1) % 15;', to: 'T(c, \'24H HIGH', origin: [12, 20], width: 362, height: 231,
-      }),
-    ],
-    params: `{
-      names: ['BTC', 'SOL', 'ETH', 'SUI', 'HYPE', 'BNB'],
-      values: [[1, .93, .94, .86, .62, .89], [.93, 1, .9, .88, .55, .85], [.94, .9, 1, .84, .58, .87],
-        [.86, .88, .84, 1, .49, .8], [.62, .55, .58, .49, 1, .57], [.89, .85, .87, .8, .57, 1]],
-    }`,
-  },
-  {
-    name: 'pinch-ribbon',
-    page: 'web4/index.html',
-    canvas: 'bow',
-    module: '/src/effects/pinch-ribbon/engine.ts',
-    viewport: WEB4_VIEWPORT,
-    frames: [1, 60, 300],
-    patches: [
-      WITHOUT_BLOBS,
-      DRAW_EVERY_FRAME,
-      // 只比帶子；右邊的金額屬於那一頁的資料
-      ['id="bow" data-w="396" data-h="180"', 'id="bow" data-w="254" data-h="154"'],
-      ['const c = open(\'bow\'), x0 = 24', 'const c = open(\'bow\'); c.translate(-14, -8); const x0 = 24'],
-      ['T(c, \'IF UP WINS\', x0, 14', 'return; T(c, \'IF UP WINS\', x0, 14'],
-    ],
-    params: '{}',
   },
   {
     name: 'spark-flight',

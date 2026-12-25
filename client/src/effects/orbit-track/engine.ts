@@ -1,8 +1,10 @@
+import { landPoints, type Vec3 } from '../core/earth'
 import { clamp, mix, smooth, TAU } from '../core/math'
 import { createPen } from '../core/pen'
 import { createRandom } from '../core/random'
 import { defineSketch } from '../core/sketch'
-import { coordinates, createOrbits, landPoints, spin, tilt, type Orbit, type Vec3 } from './space'
+import { LAND } from './land'
+import { coordinates, createOrbits, spin, tilt, type Orbit } from './space'
 import { createTracker, type Track } from './tracker'
 import type { OrbitTrackParams } from './types'
 import type { Pen } from '../core/pen'
@@ -110,7 +112,7 @@ function drawList(pen: Pen, names: readonly string[], phases: readonly number[],
 export default defineSketch<OrbitTrackParams>(({ ctx, env, initial, params }) => {
   const random = createRandom(initial.seed ?? 6)
   const orbits = createOrbits(random, clamp(Math.round(initial.rings ?? 7), 3, 9))
-  const land = landPoints()
+  const land = landPoints(LAND)
   const track = createTracker(random, land)
   const pen = createPen(ctx, {
     font: env.fonts.mono, size: 8, color: BONE, glow: [[0.3, '99'], [0.6, '2c']],

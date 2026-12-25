@@ -18,17 +18,24 @@ function compile(gl: WebGLRenderingContext, type: number, source: string): WebGL
   return shader
 }
 
-/** 編譯並啟用全螢幕著色器，回傳查詢 uniform 位置的函式 */
-export function createScreenShader(gl: WebGLRenderingContext, fragmentSource: string) {
+/** 編譯並連結一組著色器 */
+export function createProgram(gl: WebGLRenderingContext, vertexSource: string, fragmentSource: string): WebGLProgram {
   const program = gl.createProgram()
 
-  gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERTEX_SHADER))
+  gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, vertexSource))
   gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, fragmentSource))
   gl.linkProgram(program)
 
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
     throw new Error(gl.getProgramInfoLog(program) ?? 'WebGL program did not link')
   }
+
+  return program
+}
+
+/** 編譯並啟用全螢幕著色器，回傳查詢 uniform 位置的函式 */
+export function createScreenShader(gl: WebGLRenderingContext, fragmentSource: string) {
+  const program = createProgram(gl, VERTEX_SHADER, fragmentSource)
 
   gl.useProgram(program)
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())

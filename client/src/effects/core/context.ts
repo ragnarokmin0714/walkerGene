@@ -9,10 +9,20 @@ export function get2d(canvas: HTMLCanvasElement): CanvasRenderingContext2D {
   return ctx
 }
 
-export function getWebgl(canvas: HTMLCanvasElement): WebGLRenderingContext {
-  const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false })
+/** 整片都由著色器決定顏色時不需要抗鋸齒；要畫線條與模型時才打開 */
+export function getWebgl(canvas: HTMLCanvasElement, antialias = false): WebGLRenderingContext {
+  const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias })
 
   if (!gl) throw new UnsupportedError('WebGL is not available')
+
+  return gl
+}
+
+/** WebGL2：陰影要直接比較深度、材質要知道相鄰像素差多少時才需要。整張不透明 */
+export function getWebgl2(canvas: HTMLCanvasElement): WebGL2RenderingContext {
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: true })
+
+  if (!gl) throw new UnsupportedError('WebGL2 is not available')
 
   return gl
 }
