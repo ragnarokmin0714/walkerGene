@@ -1,17 +1,20 @@
 # WalkerGene Museum
 
-個人博物館網站。架構、指令、新增作品與特效的步驟見 [README.md](README.md)。
+個人博物館網站。架構、指令，以及新增作品、特效、外觀的步驟見 [README.md](README.md)。
 
 ## 規則
 
-- 註解、文件、介面文字用繁體中文（台灣用語）；commit 訊息用英文的 Conventional Commits。
-- 介面文字一律放 `client/messages/`，內容放 `client/src/content/`，兩種語言同時補齊。
+- 註解與介面文字用繁體中文（台灣用語）；README 用英文；commit 訊息用英文的 Conventional Commits。
+- 介面文字一律放 `client/messages/`，內容放 `client/src/content/`，中文、英文、日文同時補齊。改了標題或 Chaser 頁的字就執行 `pnpm fonts`。
 - 一個檔案最多 400 行，函式最多 50 行（特效 100 行、腳本 70 行），不用 `any`。
 - 顏色用 `globals.css` 的變數。展區色是 `--hall`；深色展櫃加上 `dark` 與 `bg-vitrine`。
+- 外觀的裝飾寫在 `client/src/app/looks/`，用 `data-slot` 找元件。元件本身不判斷現在是哪一種外觀，要換畫布內容時才用 `useTheme()`。
+- `client/src/app/[locale]/(restored)/` 是還原的舊站：版面、顏色、間距照原站，樣式寫在自己的 CSS，不套用館內的設計，也不隨外觀改變。改動之前先和原站比對。
 - `src/effects/` 不得引用頁面、文案或 next-intl，只能引用自己與 `core/`；`create-effect.tsx` 是唯一碰 React 的地方。
 - 特效不可直接使用 `Math.random`、`Date` 或 `requestAnimationFrame`，改用 `core/random.ts` 與 `core/stage.ts`。
 - 統計數字只能由 `server/jobs/collect_stats.py` 產生，不要手改 `stats.json`。
-- 不放真實姓名、電話、電子郵件、別人的照片或文章。
+- 不放真實姓名、電話、電子郵件、別人的照片或文章。照片只收 CC0 與公有領域，登記在 `photos.ts` 後用 `pnpm photos` 下載，出處會一起記下來。
+- 諜報螢幕只取氣氛，不放電影的片名、標誌、劇照或畫面上的原文。
 
 ## 完成之前
 
