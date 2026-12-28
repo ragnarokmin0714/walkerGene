@@ -9,7 +9,7 @@ interface VitrineProps {
 
 /**
  * 展示櫃：日夜都是暗的，裡面的文字與顏色一律用夜間館的值。
- * 團隊看板會把它換成紙面；內容非要暗底不可時，自己再包一層 .dark。
+ * 團隊看板與論文稿會把它換成紙面；內容非要暗底不可時，自己再包一層 .dark。
  */
 export function Vitrine({ title, lead, className, children }: VitrineProps) {
   return (

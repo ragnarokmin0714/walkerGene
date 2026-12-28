@@ -1,0 +1,135 @@
+/*
+ * 論文稿各頁的內容：入口、數據室、特效室、作品。
+ * 顏色、頁首、面板外框和走路的行者在 thesis.css。
+ */
+:root[data-theme="thesis"] {
+  /* 印在紙上：黑底的圖反相之後變成白底，色相再轉回來。底色 #0b0b0b 反相後就是面板的 #f4f4f4 */
+  & [data-slot="door-sign"],
+  & [data-slot="vitrine"] .dark {
+    background: var(--vitrine);
+    filter: invert(1) hue-rotate(180deg);
+  }
+
+  & [data-slot="door-sign"] { border-color: var(--line); }
+
+  /* 入口：紙輪圍住球，球反相成墨線 */
+  & [data-slot="globe"] {
+    border-left: 1px solid #b4b6af;
+    background: var(--background);
+
+    /* 手機上原本由球撐開高度；球縮小之後改由外框決定，才會和輪子同一個圓心 */
+    @media (width < 64rem) { aspect-ratio: 1; }
+
+    & canvas[data-effect="orbit-globe"] {
+      position: absolute;
+      inset: 0;
+      width: 74%;
+      height: 74%;
+      margin: auto;
+      filter: invert(1) grayscale(1) contrast(1.5);
+      mix-blend-mode: multiply;
+    }
+
+    & figcaption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      padding: 0.35rem 0.75rem;
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 0.75rem;
+    }
+  }
+
+  & [data-slot="entrance-title"] { font-size: clamp(2.25rem, 1.35rem + 2.6vw, 3.75rem); }
+
+  /* 館藏清單：指到的那一列整條塗灰 */
+  & [data-slot="collection"] a {
+    padding-inline: 0.6rem;
+
+    &:is(:hover, :focus-visible, [data-hot="true"]) {
+      background: #c9cbc4;
+      color: var(--foreground);
+    }
+
+    & > :first-child {
+      color: var(--works);
+      font-weight: 800;
+    }
+  }
+
+  /* 作品：一件一塊面板，層板收掉。照片印成灰階，指到才有顏色 */
+  & [data-slot="shelf"] {
+    gap: 1.25rem;
+
+    & [data-slot="shelf-filler"] { display: none; }
+    & [data-slot="shelf-ledge"] { border: 0; }
+    & [data-slot="accession"] { color: var(--works); }
+
+    @media (hover: hover) {
+      & [data-slot="frame"] img {
+        filter: grayscale(1) contrast(1.08);
+        transition: filter 0.35s;
+      }
+
+      & [data-slot="shelf-item"]:is(:hover, :focus-within) img { filter: none; }
+    }
+  }
+
+  & [data-slot="shelf-item"]:is(:hover, :focus-within) {
+    outline: 2px solid var(--foreground);
+    outline-offset: -1px;
+  }
+
+  & [data-slot="work-aside"] {
+    padding: 0.5rem 1.25rem 1.5rem;
+
+    & > dl { border-top: 0; }
+  }
+
+  /* 分類：沒選的是空框，選了就整塊塗黑 */
+  & [data-slot="filter"] {
+    padding: 0.35rem 0.7rem;
+    border: 1px solid #b4b6af;
+    background: var(--card);
+    font-weight: 600;
+
+    &:hover { background: var(--secondary); }
+
+    &[aria-pressed="true"] {
+      border-color: var(--foreground);
+      background: var(--foreground);
+      color: var(--background);
+      font-weight: 800;
+
+      & * { color: inherit; }
+    }
+  }
+
+  /* 特效室的螢幕不反相，特效才是原來的顏色 */
+  & [data-slot="lab-console"] {
+    & .dark {
+      background: var(--vitrine);
+      box-shadow: 0 0 0 clamp(0.6rem, 1.2vw, 1.1rem) var(--vitrine);
+    }
+
+    /* 本來就畫在紙上的特效不必再墊螢幕 */
+    & .dark:has(.bg-paper) {
+      background: none;
+      box-shadow: none;
+
+      & .bg-paper { outline: 1px solid #b4b6af; }
+    }
+
+    & [role="tab"] {
+      color: var(--foreground);
+
+      /* 最遠的一項往右偏，全寬會壓到旁邊的螢幕 */
+      @media (width >= 64rem) { width: 91%; }
+    }
+
+    /* 等寬字比較寬，輪盤中央的數字要縮小才放得下 */
+    & svg text { font-size: 1.95rem; }
+    & svg tspan { font-size: 1.1rem; }
+  }
+}

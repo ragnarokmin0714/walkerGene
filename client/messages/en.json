@@ -38,6 +38,10 @@
       "board": {
         "name": "Team board",
         "text": "Cream paper, one colour per panel, a ticker along the bottom"
+      },
+      "thesis": {
+        "name": "Thesis",
+        "text": "Black print on white paper, a turning wheel, and red as the only accent"
       }
     },
     "lookNow": "Look: {name}"
@@ -293,6 +297,12 @@
       "early": "Interface wipe: small app screens are wiped away one after another",
       "data": "Dial: a needle runs round the ticks, with each project’s number of commits in the middle",
       "lab": "Card table: a cursor moves the cards of seven effects and the curved lines follow"
+    },
+    "thesis": {
+      "works": "Paper wheel: a large wheel printed with the names of the works turns slowly, and red travellers walk outwards",
+      "early": "Halftone difference: two pictures printed in dots, with bars below showing where they differ",
+      "data": "Hand-drawn traces: three pens draw to the right across the paper",
+      "lab": "Drifting dashes: hundreds of short dashes are blown about and line up again"
     },
     "works": "Works",
     "lines": "Lines",

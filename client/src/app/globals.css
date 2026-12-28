@@ -7,6 +7,8 @@
 @import "./looks/satellite.css";
 @import "./looks/board.css";
 @import "./looks/board-pages.css";
+@import "./looks/thesis.css";
+@import "./looks/thesis-pages.css";
 
 @custom-variant dark (&:is(.dark *));
 @custom-variant still (&:is([data-motion="off"] *));
@@ -92,7 +94,7 @@
   --han-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP";
 }
 
-/* 展示櫃：日夜都是暗的，特效才看得清楚。只有團隊看板把它換成紙面，見 looks/board.css */
+/* 展示櫃：日夜都是暗的，特效才看得清楚。團隊看板與論文稿把它換成紙面，見 looks/ */
 :root {
   --vitrine: #05090b;
   --vitrine-line: rgb(230 236 234 / 14%);

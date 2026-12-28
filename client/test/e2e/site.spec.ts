@@ -45,6 +45,7 @@ for (const [theme, effect, strip] of [
   ['intercept', 'signal-scope', '.status-bar'],
   ['satellite', 'orbit-track', '.status-bar'],
   ['board', 'file-graph', '.ticker'],
+  ['thesis', 'paper-wheel', '.walkers'],
 ] as const) {
   test(`${zh.nav.looks[theme].name}：儀器畫得出來，最下面那一條不蓋住頁尾`, async ({ page }) => {
     await page.addInitScript((value) => localStorage.setItem('wg-theme', value), theme)
@@ -75,12 +76,55 @@ test('團隊看板：每個展區是看板上不同的一塊，螢幕以外都�
   expect(await background('[role="tabpanel"] .dark')).not.toBe(paper)
 })
 
+test('論文稿：每個展區附一張圖；數據室的圖印在紙上，特效室的螢幕維持原色', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('wg-theme', 'thesis'))
+
+  const filter = (selector: string) => page.locator(selector).first()
+    .evaluate((element) => getComputedStyle(element).filter)
+
+  for (const [hall, effect] of [['early', 'halftone-diff'], ['data', 'sample-traces'], ['lab', 'drift-dashes']]) {
+    await page.goto(`/zh-TW/${hall}/`)
+    await expect(page.locator(`.instrument canvas[data-effect="${effect}"]`)).toHaveAttribute('data-state', 'ready')
+    if (hall === 'data') expect(await filter('[data-slot="vitrine"] .dark')).toContain('invert')
+  }
+
+  expect(await filter('[role="tabpanel"] .dark, [role="tabpanel"].dark')).toBe('none')
+})
+
+test('論文稿的入口：球在紙輪的正中央，照樣按得到', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('wg-theme', 'thesis'))
+  await page.goto('/zh-TW/')
+
+  const effects = ['paper-wheel', 'orbit-globe']
+
+  for (const effect of effects) {
+    await expect(page.locator(`canvas[data-effect="${effect}"]`)).toHaveAttribute('data-state', 'ready')
+  }
+
+  const { gap, onTop } = await page.evaluate((names) => {
+    const [wheel, globe] = names.map((name) => {
+      const { x, y, width, height } = (document.querySelector(`canvas[data-effect="${name}"]`) as Element).getBoundingClientRect()
+
+      return [x + width / 2, y + height / 2]
+    })
+
+    return {
+      gap: Math.hypot(wheel[0] - globe[0], wheel[1] - globe[1]),
+      onTop: document.elementFromPoint(globe[0], globe[1])?.getAttribute('data-effect'),
+    }
+  }, effects)
+
+  expect(gap).toBeLessThan(2)
+  expect(onTop).toBe('orbit-globe')
+})
+
 test('夜間館沒有多出來的儀器和背景要畫', async ({ page }) => {
   await page.goto('/zh-TW/works/')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.locator('.instrument canvas, .backdrop canvas')).toHaveCount(0)
   await expect(page.locator('.status-bar')).toBeHidden()
   await expect(page.locator('.ticker')).toBeHidden()
+  await expect(page.locator('.walkers')).toBeHidden()
 })
 
 test('日間館的展櫃仍然用夜間館的展區色', async ({ page }) => {

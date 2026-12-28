@@ -1,0 +1,341 @@
+/*
+ * 論文稿：一整頁攤開的稿紙。近白的紙、細灰框、粗黑的等寬字，章節有編號；整張紙只有硃砂一個顏色。
+ *
+ * 展示櫃裡的 .dark 會換回夜間館的值，這裡分成兩種：
+ * 展示櫃與主控台整塊換成紙面；包在裡面的 .dark 才是螢幕，數據室再把它反相印在紙上。
+ * 各頁內容的樣式在 thesis-pages.css。
+ */
+
+/* 螢幕：純黑，反相之後剛好是面板的紙色 */
+[data-theme="thesis"] .dark {
+  --background: #0b0b0b;
+  --foreground: #f1f1ee;
+  --card: #171716;
+  --card-foreground: #f1f1ee;
+  --popover: #171716;
+  --popover-foreground: #f1f1ee;
+  --primary: #f1f1ee;
+  --primary-foreground: #0b0b0b;
+  --secondary: #262624;
+  --secondary-foreground: #f1f1ee;
+  --muted: #262624;
+  --muted-foreground: #acada7;
+  --accent: #262624;
+  --accent-foreground: #f1f1ee;
+  --destructive: #ff8f7d;
+  --border: #f1f1ee;
+  --input: #73746e;
+  --ring: #ff9a7a;
+  --line: rgb(241 241 238 / 20%);
+  --works: #ff9a7a;
+  --early: #ff9a7a;
+  --data: #ff9a7a;
+  --lab: #ff9a7a;
+  --frame: #f1f1ee;
+  --ledge: #262624;
+  --frame-shadow: none;
+  --vitrine: #0b0b0b;
+  --vitrine-line: rgb(241 241 238 / 20%);
+  --heat-none: #1c1c1b;
+  --heat-low: #34342f;
+  --heat-high: #f1f1ee;
+  --radius: 0rem;
+}
+
+/* 紙面 */
+:root[data-theme="thesis"],
+[data-theme="thesis"] :is([data-slot="vitrine"], [data-slot="lab-console"]) {
+  --background: #fafaf8;
+  --foreground: #141413;
+  --card: #f4f4f4;
+  --card-foreground: #141413;
+  --popover: #fafaf8;
+  --popover-foreground: #141413;
+  --primary: #141413;
+  --primary-foreground: #fafaf8;
+  --secondary: #e6e7e2;
+  --secondary-foreground: #141413;
+  --muted: #e6e7e2;
+  --muted-foreground: #5a5c55;
+  --accent: #dcddd7;
+  --accent-foreground: #141413;
+  --destructive: #9c1c1c;
+  --border: #141413;
+  --input: #84867e;
+  --ring: #b0371b;
+  --line: rgb(20 20 19 / 22%);
+  --works: #b0371b;
+  --early: #b0371b;
+  --data: #b0371b;
+  --lab: #b0371b;
+  --frame: #fafaf8;
+  --ledge: #c9cbc4;
+  --frame-shadow: 0 0 0 1px rgb(20 20 19 / 22%);
+  --vitrine: #f4f4f4;
+  --vitrine-line: rgb(20 20 19 / 22%);
+  --heat-none: #e9eae5;
+  --heat-low: #d0d2ca;
+  --heat-high: #141413;
+  --radius: 0rem;
+}
+
+:root[data-theme="thesis"] {
+  --strip: 3.25rem;
+  --paper: #f8f8f5;
+  --font-barlow: var(--font-jetbrains);
+  --font-inter: var(--font-jetbrains);
+  --headline: var(--han-sans);
+  /* 尺：密密的刻度，每十格一條長的 */
+  --ticks:
+    repeating-linear-gradient(#141413 0 1px, transparent 1px 60px),
+    repeating-linear-gradient(rgb(20 20 19 / 55%) 0 1px, transparent 1px 6px);
+  font-variant-ligatures: none;
+
+  /* 還原的舊站照原樣 */
+  & [data-slot="restored"] { font-variant-ligatures: normal; }
+
+  /* 展區的章次，標題與面板的編號都從它來 */
+  & [data-hall="works"] { --chapter: 1; }
+  & [data-hall="early"] { --chapter: 2; }
+  & [data-hall="data"] { --chapter: 3; }
+  & [data-hall="lab"] { --chapter: 4; }
+
+  /* 稿紙右緣有一把尺，深淺像紙輪外圈的刻度 */
+  & .backdrop {
+    background: var(--background);
+
+    @media (width >= 80rem) {
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0 0 0 auto;
+        width: 14px;
+        border-left: 1px solid var(--foreground);
+        background:
+          var(--ticks),
+          linear-gradient(rgb(20 20 19 / 12%) 0 18%, rgb(20 20 19 / 70%) 0 27%, transparent 0 41%, rgb(20 20 19 / 28%) 0 58%, transparent 0 73%, rgb(20 20 19 / 45%) 0 81%, transparent 0);
+      }
+    }
+  }
+
+  /* 頁首：粗黑的標題，兩半之間一條斜線 */
+  & [data-slot="site-header"] { border-color: transparent; }
+
+  & [data-slot="wordmark"] {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+
+    & svg { display: none; }
+
+    & span span + span::before {
+      content: " / ";
+      color: var(--works);
+    }
+  }
+
+  /* 目前所在的位置：像影片裡正在進行的那一步，整塊塗灰 */
+  & [data-slot="nav-link"] {
+    padding-inline: 0.6rem;
+    font-weight: 600;
+
+    &:hover { background: var(--secondary); }
+
+    &[aria-current="page"] {
+      background: #c9cbc4;
+      font-weight: 800;
+    }
+
+    & .hexagon { display: none; }
+  }
+
+  /* 頁首下面的一排小數字 */
+  & .status-bar {
+    display: block;
+    height: var(--strip);
+    padding: 0.65rem calc(max(0px, (100% - 88rem) / 2) + clamp(1.25rem, 4vw, 4rem)) 0;
+    overflow: hidden;
+  }
+
+  & .status-figures {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+
+    & dt {
+      color: var(--muted-foreground);
+      font-size: 0.6875rem;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    & dd {
+      font-size: 0.875rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.4;
+    }
+
+    @media (width < 48rem) {
+      & > :nth-child(n + 4) { display: none; }
+    }
+  }
+
+  /* 捲到哪裡：頁首下緣的線分成五段，黑色的部分慢慢往右長 */
+  & .status-scroll {
+    --segments: repeating-linear-gradient(90deg, #000 0 calc(20% - 4px), transparent 0 20%);
+
+    position: fixed;
+    inset: 4rem 0 auto;
+    z-index: 41;
+    display: block;
+    width: 100%;
+    height: 4px;
+    background: #b4b6af;
+    mask-image: var(--segments);
+
+    & > span { background: var(--foreground); }
+
+    @supports not (animation-timeline: scroll()) {
+      & > span { display: none; }
+    }
+  }
+
+  /* 面板：細灰框，標題下面一條細線 */
+  & :is(
+    [data-slot="hall-panel"],
+    [data-slot="vitrine"],
+    [data-slot="shelf-item"],
+    [data-slot="picture"],
+    [data-slot="work-aside"]
+  ) {
+    border: 1px solid #b4b6af;
+    background: var(--card);
+  }
+
+  & [data-slot="hall-panel"] {
+    margin-top: -1.5rem;
+
+    /* 等寬字比較寬，要縮小一點，標題才不會折成兩行；寬螢幕的標題旁邊還有圖 */
+    & h1 { font-size: min(9.8vw, 1.6rem + 3vw); }
+
+    @media (width >= 64rem) {
+      & :has(> h1) { padding-block: 1.25rem; }
+      & h1 { font-size: clamp(2rem, 8.9vw - 3.6rem, 4rem); }
+    }
+  }
+
+  & .instrument {
+    overflow: hidden;
+
+    @media (width >= 64rem) {
+      width: min(46%, 38rem);
+      height: 18rem;
+      border-left: 1px solid #b4b6af;
+    }
+
+    /* 不是滿版的圖要留一點邊 */
+    & canvas:not([data-effect="paper-wheel"]) {
+      padding: 1rem 1.25rem;
+      filter: grayscale(1);
+    }
+  }
+
+  /* <main> 是容器查詢的容器，計數器放在它身上傳不進去 */
+  & main > * { counter-reset: chapter var(--chapter, 0) section; }
+
+  /* 章次與節次，像論文的目錄 */
+  & [data-slot="hall-panel"] h1::before,
+  & [data-slot="vitrine-header"] h2::before {
+    margin-right: 0.4em;
+    color: var(--hall);
+  }
+
+  & [data-slot="hall-panel"] h1::before {
+    content: counter(chapter);
+    content: counter(chapter) / "";
+  }
+
+  & [data-slot="vitrine-header"] h2::before {
+    counter-increment: section;
+    content: counter(chapter) "." counter(section);
+    content: counter(chapter) "." counter(section) / "";
+  }
+
+  & [data-slot="vitrine-header"] {
+    margin: calc(-1 * clamp(1.25rem, 3vw, 2.5rem)) calc(-1 * clamp(1.25rem, 3vw, 2.5rem)) 0;
+
+    & h2 {
+      padding: 0.6rem clamp(1rem, 2vw, 1.5rem) 0.5rem;
+      border-bottom: 1px solid #b4b6af;
+      font-size: 1.0625rem;
+    }
+
+    & p {
+      padding: 0.6rem clamp(1rem, 2vw, 1.5rem) 0;
+      font-size: 0.8125rem;
+      line-height: 1.6;
+    }
+  }
+
+  & :is(h1, h2, h3):not([data-slot="restored"] *) {
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+
+    &:lang(zh),
+    &:lang(ja) { letter-spacing: 0; }
+  }
+
+  /* 最下面那條路。兩個行者相隔 60 個像素，走 60 個像素剛好接上，看起來就一直往前 */
+  & .walkers {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: block;
+    width: 100%;
+    height: var(--status);
+    border-top: 1px solid #b4b6af;
+    background: linear-gradient(var(--foreground) 0 0) 0 calc(100% - 7px) / 100% 1px no-repeat, var(--background);
+    fill: #cf4a2c;
+    shape-rendering: crispEdges;
+
+    & rect {
+      width: calc(100% + 60px);
+      /* 線在底部往上 7 個像素，小人高 22 個像素 */
+      transform: translate(-60px, calc(var(--status) - 30px));
+      animation: walkers-go 8s steps(60) infinite, walkers-step 0.56s steps(1) infinite;
+    }
+
+    /* 停用動態時只留一個姿勢 */
+    & rect + rect {
+      opacity: 0;
+      animation-delay: 0s, -0.28s;
+    }
+  }
+
+  & ::selection {
+    background: var(--works);
+    color: #fff;
+  }
+}
+
+@keyframes walkers-go {
+  from {
+    translate: 0;
+  }
+
+  to {
+    translate: 60px;
+  }
+}
+
+@keyframes walkers-step {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}

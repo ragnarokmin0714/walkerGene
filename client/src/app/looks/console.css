@@ -1,5 +1,5 @@
 /*
- * 諜報螢幕與團隊看板共用的零件：背景、展區標題旁的儀器，以及畫面最下面固定的一條。
+ * 日夜館以外的外觀共用的零件：背景、展區標題旁的儀器，以及畫面最下面固定的一條。
  * 日夜館用不到，所以平常是藏起來的；顏色與邊框寫在各自的檔案。
  */
 .backdrop,
@@ -7,11 +7,12 @@
 .acquired,
 .open-sign,
 .status-bar,
-.ticker {
+.ticker,
+.walkers {
   display: none;
 }
 
-:root:is([data-theme="intercept"], [data-theme="satellite"], [data-theme="board"]) {
+:root:is([data-theme="intercept"], [data-theme="satellite"], [data-theme="board"], [data-theme="thesis"]) {
   --status: 2.25rem;
 
   /* 用鍵盤移動時，焦點不能被上下兩條蓋住 */
@@ -67,7 +68,7 @@
     }
   }
 
-  /* 展架上的照片不再側著身：這裡是螢幕或看板，不是牆面 */
+  /* 展架上的照片不再側著身：這裡是螢幕或紙面，不是牆面 */
   & [data-slot="frame"] {
     transform: none;
   }
@@ -102,24 +103,24 @@
       & > div:nth-child(n + 3) { display: none; }
     }
   }
+}
 
-  /* 捲到哪裡；瀏覽器不支援時整條藏起來 */
-  & .status-scroll {
-    display: none;
-    flex: none;
-    width: clamp(6rem, 18vw, 16rem);
+/* 捲到哪裡；瀏覽器不支援時整條藏起來 */
+:root:is([data-theme="intercept"], [data-theme="satellite"], [data-theme="thesis"]) .status-scroll {
+  display: none;
+  flex: none;
+  width: clamp(6rem, 18vw, 16rem);
 
-    @supports (animation-timeline: scroll()) {
-      display: block;
-    }
+  @supports (animation-timeline: scroll()) {
+    display: block;
+  }
 
-    & > span {
-      display: block;
-      height: 100%;
-      transform-origin: left;
-      animation: status-scroll linear both;
-      animation-timeline: scroll(root);
-    }
+  & > span {
+    display: block;
+    height: 100%;
+    transform-origin: left;
+    animation: status-scroll linear both;
+    animation-timeline: scroll(root);
   }
 }
 

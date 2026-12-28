@@ -12,7 +12,7 @@ A museum for one person's work: the software I write, the websites I made when I
 | Data room | Lines, commits and tests counted from Git, and a studio with one room per project |
 | Effects lab | About ninety animations in five groups, shown one at a time. Change the seed, move the sliders, copy the code |
 
-The button at the top right switches between five looks. *Night museum* and *Day museum* are the building with its lights off and on. *Signal intercept* and *Satellite tracking* borrow the mood of computer screens in spy films, the first from the 1990s and the second from recent years. *Team board* is cream paper covered in colour-coded panels, with a ticker along the bottom.
+The button at the top right switches between six looks. *Night museum* and *Day museum* are the building with its lights off and on. *Signal intercept* and *Satellite tracking* borrow the mood of computer screens in spy films, the first from the 1990s and the second from recent years. *Team board* is cream paper covered in colour-coded panels, with a ticker along the bottom. *Thesis* is black print on white paper: a turning wheel of small print, numbered sections, and a row of pixel travellers walking along the bottom.
 
 ## Getting started
 

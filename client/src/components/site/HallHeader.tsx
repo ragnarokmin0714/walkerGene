@@ -49,6 +49,7 @@ export async function HallHeader({ hall, title, lead }: HallHeaderProps) {
             scope: t('console.scope'),
             orbit: t('console.orbit'),
             board: t(`console.board.${hall}`),
+            thesis: t(`console.thesis.${hall}`),
             titles: { sweep: t('console.sweep'), wave: t('console.wave'), bearing: t('console.bearing') },
           }}
         />
