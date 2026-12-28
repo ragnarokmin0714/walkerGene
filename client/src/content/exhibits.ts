@@ -3,17 +3,17 @@ export const EXHIBIT_GROUPS = {
   forms: [
     'orbitGlobe', 'metaballs', 'neuralSphere', 'strandSwarm', 'satelliteShell', 'flowLines', 'twistStrands',
     'lineFigures', 'compassStar', 'contourCloud', 'sparkFlight', 'inkSmoke', 'echoLines', 'pinchRibbon', 'phaseFan',
-    'fiberBloom', 'orbitNebula', 'paperWheel', 'driftDashes',
+    'fiberBloom', 'orbitNebula', 'paperWheel', 'driftDashes', 'fiberTorus', 'sharedStars',
   ],
   models: [
     'posteriorFan', 'particleFilter', 'jumpFinder', 'crowdLattice', 'fitSurface', 'noiseSpectrum', 'tailCloud',
     'banditLanes', 'flowBuckets', 'capitalTree', 'randomWalker', 'dropHistogram', 'ghostPaths', 'waveletMap', 'lookAlikes',
-    'signalSieve', 'formulaTree', 'leadRing', 'forecastRace', 'honestBand', 'edgeChains',
+    'signalSieve', 'formulaTree', 'leadRing', 'forecastRace', 'honestBand', 'edgeChains', 'exitGates', 'payoffMatrix',
   ],
   charts: [
     'glowArea', 'candles', 'treeMap', 'followRibbon', 'tideGauge', 'rankTable', 'depthWalls', 'priceLadder',
     'mirrorFlow', 'shareBars', 'runSteps', 'yieldCurve', 'lagBars', 'linkMatrix', 'priceGrid', 'heatField',
-    'waterLine', 'peakBars', 'sampleTraces',
+    'waterLine', 'peakBars', 'sampleTraces', 'scoreLadder', 'bubbleTape', 'blockStream',
   ],
   parts: [
     'typewriter', 'rollingNumber', 'pixelNumber', 'ledSign', 'alertStack', 'chargeBar', 'signalGrid', 'tickDial',

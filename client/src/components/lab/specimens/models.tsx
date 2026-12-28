@@ -1,5 +1,5 @@
 import {
-  AudioWaveform, ChartNoAxesColumn, CloudLightning, Copy, Cylinder, Filter, Footprints, Funnel, Link2, Magnet,
+  AudioWaveform, ChartNoAxesColumn, CloudLightning, Copy, Cylinder, DoorOpen, Filter, Footprints, Funnel, Grid3x3, Link2, Magnet,
   Mountain, Network, Route, Scaling, ScanSearch, Sigma, Signpost, Trophy, Umbrella, Waypoints, Zap,
 } from 'lucide-react'
 import { BanditLanes } from '@/effects/bandit-lanes'
@@ -7,6 +7,7 @@ import { CapitalTree } from '@/effects/capital-tree'
 import { CrowdLattice } from '@/effects/crowd-lattice'
 import { DropHistogram } from '@/effects/drop-histogram'
 import { EdgeChains } from '@/effects/edge-chains'
+import { ExitGates } from '@/effects/exit-gates'
 import { FitSurface } from '@/effects/fit-surface'
 import { FlowBuckets } from '@/effects/flow-buckets'
 import { ForecastRace } from '@/effects/forecast-race'
@@ -18,6 +19,7 @@ import { LeadRing } from '@/effects/lead-ring'
 import { LookAlikes } from '@/effects/look-alikes'
 import { NoiseSpectrum } from '@/effects/noise-spectrum'
 import { ParticleFilter } from '@/effects/particle-filter'
+import { PayoffMatrix } from '@/effects/payoff-matrix'
 import { PosteriorFan } from '@/effects/posterior-fan'
 import { RandomWalker } from '@/effects/random-walker'
 import { SignalSieve } from '@/effects/signal-sieve'
@@ -25,6 +27,7 @@ import { TailCloud } from '@/effects/tail-cloud'
 import { WaveletMap } from '@/effects/wavelet-map'
 import { whole } from '@/lib/number'
 import { define, SPEED, type Displays } from './define'
+import { RANKED } from './samples/market'
 
 /** 尾巴厚度的滑桿往右是越厚；特效的參數相反，2 最厚 */
 const THINNEST = 16
@@ -274,6 +277,28 @@ export const MODELS = {
     ],
     params: ({ seed, edge, speed }, { edgeChains: { captions } }) => ({
       seed, edge, speed, labels: captions,
+    }),
+  }),
+  exitGates: define({
+    icon: DoorOpen,
+    Effect: ExitGates,
+    seed: 9,
+    sliders: [
+      { key: 'reach', min: 6, max: 34, step: 1, initial: 18, rebuild: true },
+      { key: 'lean', min: -1, max: 1, step: 0.05, initial: 0, rebuild: true },
+      SPEED,
+    ],
+    params: ({ seed, reach, lean, speed }, { exitGates: { captions } }) => ({
+      seed, reach, lean, speed, labels: captions,
+    }),
+  }),
+  payoffMatrix: define({
+    icon: Grid3x3,
+    Effect: PayoffMatrix,
+    seed: 9,
+    sliders: [{ key: 'sway', min: 0.2, max: 3, step: 0.1, initial: 1 }, SPEED],
+    params: ({ seed, sway, speed }, { payoffMatrix: { captions } }) => ({
+      seed, sway, speed, names: RANKED.slice(0, 4).map(({ name }) => name), labels: captions,
     }),
   }),
 } satisfies Displays

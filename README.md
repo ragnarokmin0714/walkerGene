@@ -10,7 +10,7 @@ A museum for one person's work: the software I write, the websites I made when I
 | Works | A slanted wall of screenshots, filtered by category. Some works can be tried on the page |
 | Early works | Two sites from a front-end course in 2018, restored to look and move as they did then, and two home page designs from the same time, built for the first time in 2026 |
 | Data room | Lines, commits and tests counted from Git, and a studio with one room per project |
-| Effects lab | About ninety animations in five groups, shown one at a time. Change the seed, move the sliders, copy the code |
+| Effects lab | Nearly a hundred animations in five groups, shown one at a time. Change the seed, move the sliders, copy the code |
 
 The button at the top right switches between six looks. *Night museum* and *Day museum* are the building with its lights off and on. *Signal intercept* and *Satellite tracking* borrow the mood of computer screens in spy films, the first from the 1990s and the second from recent years. *Team board* is cream paper covered in colour-coded panels, with a ticker along the bottom. *Thesis* is black print on white paper: a turning wheel of small print, numbered sections, and a row of pixel travellers walking along the bottom.
 

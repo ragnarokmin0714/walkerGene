@@ -1,12 +1,13 @@
 import {
-  Atom, AudioLines, BrainCircuit, Compass, Dna, Droplets, Earth, Fan, Flower2, LoaderPinwheel, Orbit, Ribbon,
-  Shapes, Shuffle, Sparkles, SunDim, Target, Waves, Wind,
+  Atom, AudioLines, BrainCircuit, Compass, Dna, Donut, Droplets, Earth, Fan, Flower2, LoaderPinwheel, Orbit, Ribbon,
+  Shapes, Share2, Shuffle, Sparkles, SunDim, Target, Waves, Wind,
 } from 'lucide-react'
 import { CompassStar } from '@/effects/compass-star'
 import { ContourCloud } from '@/effects/contour-cloud'
 import { DriftDashes } from '@/effects/drift-dashes'
 import { EchoLines } from '@/effects/echo-lines'
 import { FiberBloom } from '@/effects/fiber-bloom'
+import { FiberTorus } from '@/effects/fiber-torus'
 import { FlowLines } from '@/effects/flow-lines'
 import { InkSmoke } from '@/effects/ink-smoke'
 import { LineFigures } from '@/effects/line-figures'
@@ -18,11 +19,13 @@ import { PaperWheel } from '@/effects/paper-wheel'
 import { PhaseFan } from '@/effects/phase-fan'
 import { PinchRibbon } from '@/effects/pinch-ribbon'
 import { SatelliteShell } from '@/effects/satellite-shell'
+import { SharedStars } from '@/effects/shared-stars'
 import { SparkFlight } from '@/effects/spark-flight'
 import { StrandSwarm } from '@/effects/strand-swarm'
 import { TwistStrands } from '@/effects/twist-strands'
 import { hueToRgb } from '@/lib/color'
 import { define, PAPER, SPEED, type Displays } from './define'
+import { fibersOf, STARS } from './samples/projects'
 import { CITIES, CODE } from './samples/site'
 
 const SIGNALS = ['#62aef7', '#5bea9d', '#ff4358', '#f7e84a']
@@ -223,5 +226,21 @@ export const FORMS = {
     params: ({ seed, count, speed }, { driftDashes: { captions: { drift, sort, back } } }) => ({
       seed, count, speed, steps: [drift, sort, back] as const,
     }),
+  }),
+  fiberTorus: define({
+    icon: Donut,
+    Effect: FiberTorus,
+    seed: 5,
+    sliders: [{ key: 'tilt', min: -60, max: 60, step: 1, initial: 12 }, SPEED],
+    params: ({ seed, tilt, speed }, { fiberTorus: { captions } }) => ({
+      seed, tilt, speed, groups: fibersOf(captions.lines),
+    }),
+  }),
+  sharedStars: define({
+    icon: Share2,
+    Effect: SharedStars,
+    seed: 5,
+    sliders: [SPEED],
+    params: ({ seed, speed }, { sharedStars: { captions } }) => ({ seed, speed, stars: STARS, labels: captions }),
   }),
 } satisfies Displays

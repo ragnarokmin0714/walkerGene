@@ -1,8 +1,10 @@
 import {
-  Activity, ArrowUpDown, BrickWall, Calculator, ChartCandlestick, ChartColumnStacked, ChartLine,
-  ChartNoAxesColumnIncreasing, ChartSpline, Flame, FlipVertical2, GitCompareArrows, LayoutPanelLeft, ListOrdered,
+  Activity, ArrowUpDown, Blocks, BrickWall, Calculator, ChartCandlestick, ChartColumnStacked, ChartLine,
+  ChartNoAxesColumnIncreasing, ChartScatter, ChartSpline, Flame, FlipVertical2, GitCompareArrows, LayoutPanelLeft, ListChecks, ListOrdered,
   Signature, Spline, Table2, TrendingUpDown, WavesLadder,
 } from 'lucide-react'
+import { BlockStream } from '@/effects/block-stream'
+import { BubbleTape } from '@/effects/bubble-tape'
 import { Candles } from '@/effects/candles'
 import { fill } from '@/effects/core/text'
 import { DepthWalls } from '@/effects/depth-walls'
@@ -18,6 +20,7 @@ import { PriceLadder } from '@/effects/price-ladder'
 import { RankTable } from '@/effects/rank-table'
 import { RunSteps } from '@/effects/run-steps'
 import { SampleTraces } from '@/effects/sample-traces'
+import { ScoreLadder } from '@/effects/score-ladder'
 import { ShareBars } from '@/effects/share-bars'
 import { TideGauge } from '@/effects/tide-gauge'
 import { TreeMap } from '@/effects/tree-map'
@@ -26,6 +29,7 @@ import { YieldCurve } from '@/effects/yield-curve'
 import { monthDay } from '@/lib/date'
 import { define, PAPER, SPEED, type Displays } from './define'
 import { RANKED, sectorsOf, stagesOf } from './samples/market'
+import { BLOCKS, BLOCK_SIZE } from './samples/projects'
 import { BUSIEST } from './samples/site'
 
 /** 走勢與圖表 */
@@ -227,6 +231,30 @@ export const CHARTS = {
     ],
     params: ({ seed, noise, speed }, { sampleTraces: { captions: { pulse, breath, step } } }) => ({
       seed, noise, speed, names: [pulse, breath, step],
+    }),
+  }),
+  scoreLadder: define({
+    icon: ListChecks,
+    Effect: ScoreLadder,
+    seed: 9,
+    sliders: [{ key: 'pass', min: 40, max: 80, step: 1, initial: 62, rebuild: true }, SPEED],
+    params: ({ seed, pass, speed }, { scoreLadder: { captions: { signal, sure, cost, ...labels } } }) => ({
+      seed, pass, speed, labels: { ...labels, parts: [signal, sure, cost] as const },
+    }),
+  }),
+  bubbleTape: define({
+    icon: ChartScatter,
+    Effect: BubbleTape,
+    seed: 9,
+    sliders: [{ key: 'bulk', min: 0, max: 1, step: 0.05, initial: 0.3, rebuild: true }, SPEED],
+    params: ({ seed, bulk, speed }, { bubbleTape: { captions } }) => ({ seed, bulk, speed, labels: captions }),
+  }),
+  blockStream: define({
+    icon: Blocks,
+    Effect: BlockStream,
+    sliders: [SPEED],
+    params: ({ speed }, { blockStream: { captions } }) => ({
+      ...BLOCKS, speed, title: fill(captions.title, { size: BLOCK_SIZE }),
     }),
   }),
 } satisfies Displays

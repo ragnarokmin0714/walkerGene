@@ -11,6 +11,7 @@ export type SliderKey =
   | 'walls' | 'size' | 'pinches' | 'targets' | 'volley' | 'cps' | 'pace' | 'density' | 'zoom' | 'boats'
   | 'orbits' | 'smoothness' | 'jumps' | 'lean' | 'heat' | 'groups' | 'link' | 'tail' | 'dust' | 'spin'
   | 'tilt' | 'links' | 'spikes' | 'petals' | 'probes' | 'walkers' | 'lead' | 'edge' | 'robots'
+  | 'reach' | 'pass' | 'bulk'
 export type Values = Partial<Record<SliderKey, number>>
 
 /** 每件展品的名稱、說明與圖上的字，已經是目前的語言 */

@@ -317,7 +317,10 @@
       "walkers": "Travellers per lane",
       "lead": "Head start",
       "edge": "True edge, % a day",
-      "robots": "Robots per lane"
+      "robots": "Robots per lane",
+      "reach": "How far the upper gate is",
+      "pass": "Score needed",
+      "bulk": "How common big trades are"
     }
   },
   "footer": {

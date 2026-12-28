@@ -91,6 +91,21 @@
       "back": "Go back"
     }
   },
+  "fiberTorus": {
+    "name": "Fibre torus",
+    "text": "A thick ring woven from the code of the seven projects in this museum: one fibre is a hundred lines, one pin on the outside is one test. Each project in turn sends its thread in and its own fibres light up. If it has been released, the latest version comes out on the right.",
+    "captions": {
+      "lines": "{count} lines"
+    }
+  },
+  "sharedStars": {
+    "name": "Shared stars",
+    "text": "Seven stars for the seven projects in this museum, each circled by the languages and tools it uses. When two projects use the same one, a red line joins them. The globe turns to bring each star to the front.",
+    "captions": {
+      "summary": "Uses {count}, {shared} of them shared",
+      "users": "Projects using each"
+    }
+  },
   "posteriorFan": {
     "name": "Forecast fan",
     "text": "White dots are measurements, and the blue line is the likeliest path through them. Past “now” there is nothing to go on, so the possible range opens like a fan. The data is simulated.",
@@ -304,6 +319,33 @@
       "some": "Edge {share}"
     }
   },
+  "exitGates": {
+    "name": "Three exits",
+    "text": "Hundreds of random paths leave from where things stand now. Reach the upper gate and take the gain, hit the lower gate and stop, or run out of time and leave on the right. The bars outside each gate count how many left there, and when. The data is simulated.",
+    "captions": {
+      "title": "WHICH WAY OUT?",
+      "count": "{count} PATHS DONE",
+      "now": "NOW",
+      "top": "Upper gate",
+      "bottom": "Lower gate",
+      "time": "Out of time",
+      "note": "White line: the average path. Average time used: {share}"
+    }
+  },
+  "payoffMatrix": {
+    "name": "Payoff matrix",
+    "text": "Each row holds a few bets, and each column is one way things could end, with the gain or loss worked out in advance. The white line is where things stand now, and the white frame is the closest ending. The bottom row is the total if all four move together. The numbers are simulated.",
+    "captions": {
+      "down": "FAR DOWN",
+      "same": "NO CHANGE",
+      "up": "FAR UP",
+      "now": "IF NOW",
+      "total": "ALL",
+      "worst": "Worst {value}",
+      "best": "Best {value}",
+      "note": "A gold flash: that row has just added a bet"
+    }
+  },
   "glowArea": {
     "name": "Glowing trend",
     "text": "Green is the running total of wins and losses, with a head that pulses. Yellow is the recent win rate; the dashed line is the rate needed to break even. The numbers are simulated."
@@ -429,6 +471,41 @@
       "pulse": "Pulse",
       "breath": "Breath",
       "step": "Steps"
+    }
+  },
+  "scoreLadder": {
+    "name": "Score ladder",
+    "text": "Proposals fly in one at a time and are scored on three things added together; only those past the dashed line are taken. If three of the last five were taken, even a high score has to wait. On the right is what happened next: high scores do better on average, but luck plays a large part. The data is simulated.",
+    "captions": {
+      "signal": "Signal",
+      "sure": "Certainty",
+      "cost": "Cost",
+      "rule": "Take at {level} or more",
+      "name": "#{id}",
+      "take": "TAKE",
+      "skip": "SKIP",
+      "stop": "WAIT",
+      "enough": "{gap} over",
+      "short": "{gap} short",
+      "full": "3 just taken",
+      "note": "Average afterwards: taken {taken}, not taken {passed}"
+    }
+  },
+  "bubbleTape": {
+    "name": "Trade bubbles",
+    "text": "One bubble per trade: green for buying, red for selling, larger for larger trades, with the amount written on the biggest. The bars on the right show how much changed hands at each price, and the dashed line is the average price weighted by amount. The numbers are simulated.",
+    "captions": {
+      "buy": "Buy",
+      "sell": "Sell",
+      "average": "Average",
+      "count": "Last {count}"
+    }
+  },
+  "blockStream": {
+    "name": "Block stream",
+    "text": "Blocks drop from the pipe and stack up, then the finished column is pushed to the right. One column is one week, and one block is five commits to a project in this museum, or whatever is left over. The tags hang on each project’s busiest week.",
+    "captions": {
+      "title": "1 BLOCK = {size} COMMITS"
     }
   },
   "typewriter": {
