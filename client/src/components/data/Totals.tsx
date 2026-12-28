@@ -29,7 +29,7 @@ export function Totals({ lines, commits, figures, text }: TotalsProps) {
   const sphere = useMemo<NeuralSphereParams>(() => ({ nodes: commits, fit: SPHERE_FIT }), [commits])
 
   return (
-    <div className="grid items-center gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_24rem]">
+    <div className="dark grid items-center gap-x-12 gap-y-8 text-foreground lg:grid-cols-[minmax(0,1fr)_24rem]">
       <div className="grid gap-8">
         <div>
           <p className="text-muted-foreground">{text.lines}</p>

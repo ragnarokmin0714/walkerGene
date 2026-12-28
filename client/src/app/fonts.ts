@@ -1,4 +1,4 @@
-import { Azeret_Mono, Barlow_Condensed, Inter, JetBrains_Mono, Share_Tech_Mono } from 'next/font/google'
+import { Azeret_Mono, Barlow_Condensed, Inter, JetBrains_Mono, Rubik, Share_Tech_Mono } from 'next/font/google'
 
 /** 指標字：展區編號、英文標題 */
 const signage = Barlow_Condensed({
@@ -22,6 +22,15 @@ const satellite = Share_Tech_Mono({
   preload: false,
 })
 
-export const fontVariables = [signage, body, mono, intercept, satellite]
+/** 團隊看板頁首的標題牌；看板其他的字用上面的 JetBrains Mono */
+const plate = Rubik({
+  subsets: ['latin'],
+  weight: '900',
+  style: 'italic',
+  variable: '--font-rubik',
+  preload: false,
+})
+
+export const fontVariables = [signage, body, mono, intercept, satellite, plate]
   .map((font) => font.variable)
   .join(' ')

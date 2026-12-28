@@ -8,6 +8,8 @@ import type { Point } from '../core/types'
 
 const DESIGN = [331, 260] as const
 const CARD = { width: 108, height: 40 }
+/** 名稱的字級，以及一張牌放得下多寬的名稱 */
+const NAME = { size: 10.6, weight: 800, width: 92 }
 const COLORS = [PAPER.blue, PAPER.pink, PAPER.wine, PAPER.brown, PAPER.mint, PAPER.violet, PAPER.magenta]
 /** 桌上可以放牌的十個位置；牌比位置少，才有地方可以搬 */
 const SLOTS: readonly Point[] = [
@@ -106,12 +108,19 @@ function drawLink(pen: Pen, [a, b]: readonly [Point, Point], isOn: boolean, phas
   }
 }
 
-function drawCard(pen: Pen, { name, notes }: LinkCard, [x, y]: Point, { color, isOn }: { color: string, isOn: boolean }) {
+interface CardLook {
+  color: string
+  isOn: boolean
+  /** 名稱的字級 */
+  size: number
+}
+
+function drawCard(pen: Pen, { name, notes }: LinkCard, [x, y]: Point, { color, isOn, size }: CardLook) {
   pen.rect(x, y, CARD.width, CARD.height, '#e3dec4')
   pen.rect(x, y, CARD.width, CARD.height, translucent(color, isOn ? 0.52 : 0.22))
   pen.rect(x, y, 4, CARD.height, color)
   if (isOn) pen.box([x - 0.75, y - 0.75, CARD.width + 1.5, CARD.height + 1.5], { stroke: color, radius: 2, lineWidth: 1.5 })
-  pen.text(name, x + 10, y + 16, { size: 10.6, weight: 800 })
+  pen.text(name, x + 10, y + 16, { size, weight: NAME.weight })
   if (!notes) return
 
   pen.text(notes[0], x + 10, y + 30, { size: 9, color: '#5d5a48' })
@@ -129,6 +138,13 @@ export default defineSketch<CardLinksParams>(({ ctx, env, initial, params }) => 
   const pen = createPaperPen(ctx, env.fonts)
   const dealer = createDealer(createRandom(initial.seed ?? 8))
   let time = 0
+
+  /** 名稱太長就縮小，不要超出牌的邊緣 */
+  const fit = (name: string): number => {
+    ctx.font = `${NAME.weight} ${NAME.size}px ${env.fonts.mono}`
+
+    return NAME.size * Math.min(1, NAME.width / Math.max(1, ctx.measureText(name).width))
+  }
 
   return {
     design: DESIGN,
@@ -148,7 +164,11 @@ export default defineSketch<CardLinksParams>(({ ctx, env, initial, params }) => 
       const order = COLORS.map((_, i) => i).filter((i) => i !== held).concat(held)
 
       for (const i of order) {
-        if (cards[i]) drawCard(pen, cards[i], dealer.cards[i].at, { color: COLORS[i], isOn: isCarrying && i === held })
+        const card = cards[i]
+
+        if (!card) continue
+
+        drawCard(pen, card, dealer.cards[i].at, { color: COLORS[i], isOn: isCarrying && i === held, size: fit(card.name) })
       }
 
       if (cards.length) drawCursor(pen, cursor)

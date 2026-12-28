@@ -51,7 +51,7 @@ export function Studio({ rooms, latest, text }: StudioProps) {
   return (
     <div
       ref={ref}
-      className="studio relative grid grid-cols-2 gap-3 sm:grid-cols-3 lg:block lg:aspect-(--plan)"
+      className="studio dark relative grid text-foreground grid-cols-2 gap-3 sm:grid-cols-3 lg:block lg:aspect-(--plan)"
       data-state={state}
       style={{ '--plan': `${STUDIO_WIDTH} / ${height}` } as React.CSSProperties}
     >

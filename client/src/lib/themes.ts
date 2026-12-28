@@ -1,7 +1,11 @@
-/** 四種外觀，順序就是選單的順序；第一個是預設。後兩種模仿諜報片裡的電腦畫面 */
-export const THEMES = ['night', 'day', 'intercept', 'satellite'] as const
+/**
+ * 五種外觀，順序就是選單的順序；第一個是預設。
+ * intercept 與 satellite 模仿諜報片裡的電腦畫面，board 模仿貼滿彩色面板的團隊看板。
+ */
+export const THEMES = ['night', 'day', 'intercept', 'satellite', 'board'] as const
 
 export type Theme = (typeof THEMES)[number]
 
-/** 只有日間館是淺色的 */
-export const isDark = (theme: Theme): boolean => theme !== 'day'
+export const LIGHT_THEMES: readonly Theme[] = ['day', 'board']
+
+export const isDark = (theme: Theme): boolean => !LIGHT_THEMES.includes(theme)

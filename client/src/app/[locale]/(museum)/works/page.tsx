@@ -14,10 +14,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function WorksPage() {
   const t = await getTranslations()
   const locale = await getLocale()
-  const works = WORKS.map((work): ShelfWork => ({
+  const works = WORKS.map((work, index): ShelfWork => ({
     slug: work.slug,
     name: work.name,
     accession: accession(work),
+    number: index + 1,
     kind: work.kind,
     summary: work.summary[locale],
     playable: work.demo !== undefined,

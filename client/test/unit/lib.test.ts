@@ -86,9 +86,14 @@ describe('外觀', () => {
 
   it.each(THEMES.slice(2))('%s 重新指定了夜間館的每一個顏色，展示櫃裡也一樣', (look) => {
     const css = readFileSync(`src/app/looks/${look}.css`, 'utf8')
-    const [, rules] = css.match(new RegExp(`^:root\\[data-theme="${look}"\\],\\n\\[data-theme="${look}"\\] \\.dark {([^}]+)}`, 'm')) ?? []
+    const palettes = [...css.matchAll(/^([:[][^{}]+) {\n([^{}]+)^}/gm)]
 
     expect(night.size).toBeGreaterThan(20)
-    expect([...night.keys()].filter((name) => !variables(rules ?? '').has(name))).toEqual([])
+    // 兩個地方可以共用同一組顏色，也可以分開寫
+    for (const place of [`:root[data-theme="${look}"]`, `[data-theme="${look}"] .dark`]) {
+      const [, , rules] = palettes.find(([, selectors]) => selectors.split(',\n').includes(place)) ?? []
+
+      expect([...night.keys()].filter((name) => !variables(rules ?? '').has(name)), place).toEqual([])
+    }
   })
 })

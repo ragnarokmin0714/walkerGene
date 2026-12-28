@@ -7,6 +7,7 @@ import { SiteControls } from './SiteControls'
 
 export async function SiteHeader() {
   const t = await getTranslations()
+  const [walker, gene] = t('site.wordmark').split(/(?=Gene)/)
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background" data-slot="site-header">
@@ -14,10 +15,11 @@ export async function SiteHeader() {
         <Link
           aria-label={`${t('site.wordmark')} — ${t('nav.home')}`}
           className="flex items-center gap-3 font-heading text-xl font-bold sm:text-2xl"
+          data-slot="wordmark"
           href="/"
         >
           <HexMark className="h-9" />
-          {t('site.wordmark')}
+          <span><span>{walker}</span><span>{gene}</span></span>
         </Link>
         <nav aria-label={t('nav.label')} className="hidden lg:block">
           <NavLinks className="flex gap-6 whitespace-nowrap" />

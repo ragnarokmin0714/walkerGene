@@ -12,7 +12,7 @@ export async function WorkAside({ work }: { work: Work }) {
   const stats = findStats(work.slug)
 
   return (
-    <aside className="grid content-start gap-10">
+    <aside className="grid content-start gap-10" data-slot="work-aside">
       <WorkFacts stats={stats} work={work} />
       {stats && <WeekBars {...await weekBars(stats)} />}
       <section className="grid gap-3">

@@ -12,7 +12,7 @@ A museum for one person's work: the software I write, the websites I made when I
 | Data room | Lines, commits and tests counted from Git, and a studio with one room per project |
 | Effects lab | About seventy animations in five groups, shown one at a time. Change the seed, move the sliders, copy the code |
 
-The button at the top right switches between four looks. *Night museum* and *Day museum* are the building with its lights off and on. *Signal intercept* and *Satellite tracking* borrow the mood of computer screens in spy films, the first from the 1990s and the second from recent years.
+The button at the top right switches between five looks. *Night museum* and *Day museum* are the building with its lights off and on. *Signal intercept* and *Satellite tracking* borrow the mood of computer screens in spy films, the first from the 1990s and the second from recent years. *Team board* is cream paper covered in colour-coded panels, with a ticker along the bottom.
 
 ## Getting started
 
@@ -31,7 +31,7 @@ client/               Next.js static site (TypeScript, Tailwind, shadcn/ui, next
   messages/           Interface text, one file per language. exhibits/ holds the lab's exhibits
   media/              Original images; `pnpm media` converts them into public/media
   src/app/            Pages. (museum) is the site itself, (restored) holds the old sites
-  src/app/looks/      One stylesheet per spy-screen look
+  src/app/looks/      Stylesheets of the looks other than night and day
   src/content/        Works, early works, photos, the lab's groups and their order, statistics
   src/effects/        Effect components. They know nothing about the pages and can be reused elsewhere
   scripts/            Image and font conversion, CSP, effect comparison
@@ -86,7 +86,7 @@ It reads the local repositories listed in `server/jobs/projects.json` and writes
 ## Adding a look
 
 1. Add its name to `THEMES` in `client/src/lib/themes.ts`, and its label and description under `nav.looks` in every language.
-2. Create `client/src/app/looks/<name>.css` and import it in `globals.css`. Set every colour that the night look sets. A test compares the two.
+2. Create `client/src/app/looks/<name>.css` and import it in `globals.css`. Set every colour that the night look sets, both on `:root` and on `.dark`, which marks the display cases. A test compares them. A light look also goes into `LIGHT_THEMES`.
 3. Add its thumbnail to `looks/menu.css`.
 
 Decoration belongs in the stylesheet, which finds components by their `data-slot` attribute. The restored sites keep their own colours in every look.

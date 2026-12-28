@@ -1,7 +1,7 @@
 import { AGENTS } from '../../src/content/chaser'
 import { SITE_PHOTOS, SLIDES } from '../../src/content/personal-site'
 import { PHOTOS } from '../../src/content/photos'
-import { THEMES } from '../../src/lib/themes'
+import { LIGHT_THEMES, THEMES } from '../../src/lib/themes'
 import { expect, overflow, test } from './fixtures'
 
 const CHASER = '/zh-TW/early/chaser/'
@@ -9,7 +9,7 @@ const PERSONAL = '/zh-TW/early/walkergene/'
 /** 外觀最可能影響到的樣式 */
 const STYLES = [
   'color', 'background-color', 'background-image', 'box-shadow', 'width', 'height',
-  'font-family', 'font-size', 'font-weight', 'letter-spacing', 'line-height', 'text-transform',
+  'font-family', 'font-size', 'font-weight', 'font-variant-ligatures', 'letter-spacing', 'line-height', 'text-transform',
 ]
 
 test('換外觀只換博物館自己的部分，舊站一點都不變', async ({ page }) => {
@@ -18,16 +18,16 @@ test('換外觀只換博物館自己的部分，舊站一點都不變', async ({
   for (const path of [CHASER, PERSONAL, `${PERSONAL}gallery/`, `${PERSONAL}travel/`]) {
     await page.goto(path)
 
-    const [night, ...others] = await page.evaluate(([themes, names]) => themes.map((theme) => {
+    const [night, ...others] = await page.evaluate(([themes, light, names]) => themes.map((theme) => {
       document.documentElement.dataset.theme = theme
-      document.documentElement.classList.toggle('dark', theme !== 'day')
+      document.documentElement.classList.toggle('dark', !light.includes(theme))
 
       return [...document.querySelectorAll('[data-slot="restored"] *:not(.sr-only, .sr-only *)')].map((element) => {
         const style = getComputedStyle(element)
 
         return [element.tagName, ...names.map((name) => style.getPropertyValue(name))].join('｜')
       })
-    }), [THEMES, STYLES] as const)
+    }), [THEMES, LIGHT_THEMES, STYLES] as const)
 
     expect(night.length, path).toBeGreaterThan(50)
     for (const other of others) {

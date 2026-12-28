@@ -34,6 +34,10 @@
       "satellite": {
         "name": "Satellite tracking",
         "text": "The tracking screen in a recent spy film: night-vision aerials, yellow target boxes"
+      },
+      "board": {
+        "name": "Team board",
+        "text": "Cream paper, one colour per panel, a ticker along the bottom"
       }
     },
     "lookNow": "Look: {name}"
@@ -130,7 +134,7 @@
     "growthTitle": "How the code grew",
     "growthLead": "Net lines added each week, blank ones included, summed up. Drag on the chart or use the slider to see any week.",
     "weeklyTitle": "Commits per week",
-    "weeklyLead": "One square is one week; the brighter, the more commits.",
+    "weeklyLead": "One square is one week; the stronger the colour, the more commits.",
     "kindsTitle": "What the work was",
     "kindsLead": "Sorted by how each commit message begins.",
     "languagesTitle": "Written in",
@@ -272,11 +276,18 @@
   },
   "console": {
     "acquired": "Acquired: {hall}",
+    "open": "Open",
     "sweep": "Frequency sweep",
     "wave": "Waveform",
     "bearing": "Bearing",
     "scope": "Signal scope: a sweeping fan, a waveform, and two bearings that cross at the source",
     "orbit": "Orbit chart: satellites circle the globe and take turns holding a target on the ground",
+    "board": {
+      "works": "File constellation: each of the seven works is a cluster of stars around the museum",
+      "early": "Interface wipe: small app screens are wiped away one after another",
+      "data": "Dial: a needle runs round the ticks, with each project’s number of commits in the middle",
+      "lab": "Card table: a cursor moves the cards of seven effects and the curved lines follow"
+    },
     "works": "Works",
     "lines": "Lines",
     "commits": "Commits",

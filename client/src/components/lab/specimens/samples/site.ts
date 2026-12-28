@@ -4,7 +4,6 @@ import type { ClassDiagramParams } from '@/effects/class-diagram/types'
 import type { DeployFile } from '@/effects/deploy-order/types'
 import type { QueryLine } from '@/effects/query-steps/types'
 import type { RouterTarget, RouterTask } from '@/effects/task-router/types'
-import type { DialGroup } from '@/effects/tick-dial/types'
 import type { LedgerEntry } from '@/effects/two-clocks/types'
 import { monthDay } from '@/lib/date'
 import { SERIES_COLORS } from '@/lib/series'
@@ -73,20 +72,6 @@ export const CITIES = [
 /** 牽線牌桌：每個專案一張牌，左邊是最新版本，右邊是測試數量 */
 export const CARDS: readonly LinkCard[] = PROJECTS.map(({ slug, latest, tests }) => ({
   name: slug, notes: [latest ?? '–', String(tests)],
-}))
-
-const DIAL_COLORS = ['#7a0d28', '#e868e8', '#9a55e0', '#4d93bd', '#46b588', '#6e1410', '#3f8a1f']
-const DIAL_TICKS = 120
-/** 再少也要看得到 */
-const MIN_TICKS = 3
-const commits = sum(PROJECTS.map((project) => project.commits))
-
-/** 刻度盤：每個專案占的格數和提交次數成正比 */
-export const DIAL: readonly DialGroup[] = PROJECTS.map((project, i) => ({
-  name: project.slug,
-  value: project.commits,
-  ticks: Math.max(MIN_TICKS, Math.round(project.commits / commits * DIAL_TICKS)),
-  color: DIAL_COLORS[i % DIAL_COLORS.length],
 }))
 
 /** 占比長條：每四週一根，亮的是當時最忙的專案；湊不滿四週的從最前面去掉 */

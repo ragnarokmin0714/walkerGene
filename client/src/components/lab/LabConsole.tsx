@@ -44,7 +44,7 @@ function Stage({ specimen, codeOpen, onCodeToggle }: StageProps) {
       id={PANEL_ID}
       role="tabpanel"
     >
-      <div className="flex h-[clamp(20rem,46svh,30rem)] lg:h-[clamp(20rem,62svh,40rem)] items-center overflow-hidden xl:row-span-2">
+      <div className="dark flex h-[clamp(20rem,46svh,30rem)] items-center overflow-hidden text-foreground lg:h-[clamp(20rem,62svh,40rem)] xl:row-span-2">
         <Render
           key={buildKey(specimen, settings)}
           canvas={{

@@ -20,11 +20,12 @@ import { TaskRouter } from '@/effects/task-router'
 import { TerminalFarm } from '@/effects/terminal-farm'
 import { TickDial } from '@/effects/tick-dial'
 import { Typewriter } from '@/effects/typewriter'
+import { COMMIT_DIAL } from '@/lib/commit-dial'
 import { monthDay } from '@/lib/date'
 import { whole } from '@/lib/number'
 import { define, PAPER, SPEED, type Displays } from './define'
 import {
-  ANSWER, CARDS, CODE, COMMITS, DIAL, NEWS, QUESTION, STEPS, TARGETS, TASKS, TYPES,
+  ANSWER, CARDS, CODE, COMMITS, NEWS, QUESTION, STEPS, TARGETS, TASKS, TYPES,
 } from './samples/site'
 
 /** 充能條的四條：各充到進度的幾成 */
@@ -121,7 +122,7 @@ export const PARTS = {
     Effect: TickDial,
     frame: PAPER,
     sliders: [SPEED],
-    params: ({ speed }, { tickDial: { captions } }) => ({ groups: DIAL, speed, labels: captions }),
+    params: ({ speed }, { tickDial: { captions } }) => ({ groups: COMMIT_DIAL, speed, labels: captions }),
   }),
   liveTiles: define({
     icon: LayoutDashboard,

@@ -48,7 +48,7 @@ export function Entrance({ works, text, children }: EntranceProps) {
   }), [works, alarm, focus, router])
 
   return (
-    <div className="grid lg:min-h-[calc(100svh-9rem-var(--status))] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+    <div className="grid lg:min-h-[calc(100svh-9rem-var(--status)-var(--strip))] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
       <div className="max-lg:contents lg:wall-start lg:flex lg:flex-col lg:justify-center lg:gap-10 lg:py-10 lg:pr-[clamp(1.5rem,3vw,3.5rem)]">
         <div className="grid gap-5 max-lg:wall max-lg:py-10">{children}</div>
         <section aria-label={text.collection} className="max-lg:wall max-lg:order-last max-lg:py-10">

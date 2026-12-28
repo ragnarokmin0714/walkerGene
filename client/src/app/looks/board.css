@@ -1,0 +1,383 @@
+/*
+ * 團隊看板：米色紙面上貼滿面板，一塊一種顏色，四角有框、標題前有編號，底下一條跑馬燈。
+ *
+ * 展示櫃裡的 .dark 會換回夜間館的值，這裡分成兩種：
+ * 展示櫃與主控台整塊換成紙面；包在裡面的 .dark 才是螢幕，給需要暗底的特效。
+ * 各頁內容的樣式在 board-pages.css。
+ */
+
+/* 螢幕：紙面上的一小塊深紫黑色 */
+[data-theme="board"] .dark {
+  --background: #201418;
+  --foreground: #f3ead6;
+  --card: #2c1c23;
+  --card-foreground: #f3ead6;
+  --popover: #2c1c23;
+  --popover-foreground: #f3ead6;
+  --primary: #f3ead6;
+  --primary-foreground: #201418;
+  --secondary: #3a262f;
+  --secondary-foreground: #f3ead6;
+  --muted: #3a262f;
+  --muted-foreground: #bbaaa6;
+  --accent: #3a262f;
+  --accent-foreground: #f3ead6;
+  --destructive: #ff8b86;
+  --border: #f3ead6;
+  --input: #7d686c;
+  --ring: #62d3cf;
+  --line: rgb(243 234 214 / 18%);
+  --works: #f07ad4;
+  --early: #93cf62;
+  --data: #74bfe6;
+  --lab: #c193f5;
+  --frame: #f3ead6;
+  --ledge: #3a262f;
+  --frame-shadow: 4px 4px 0 rgb(0 0 0 / 35%);
+  --vitrine: #201418;
+  --vitrine-line: rgb(243 234 214 / 18%);
+  --heat-none: rgb(243 234 214 / 8%);
+  --heat-low: #3a2030;
+  --heat-high: #f07ad4;
+  --wine: #f2829c;
+  --mint: #6fd6ab;
+  --rust: #f09a72;
+  --radius: 0.1875rem;
+}
+
+/* 紙面 */
+:root[data-theme="board"],
+[data-theme="board"] :is([data-slot="vitrine"], [data-slot="lab-console"]) {
+  --background: #f8f3d9;
+  --foreground: #17140f;
+  --card: #f0ecd1;
+  --card-foreground: #17140f;
+  --popover: #f8f4db;
+  --popover-foreground: #17140f;
+  --primary: #17140f;
+  --primary-foreground: #f8f4db;
+  --secondary: #e2ddc2;
+  --secondary-foreground: #17140f;
+  --muted: #e2ddc2;
+  --muted-foreground: #5a5642;
+  --accent: #e2ddc2;
+  --accent-foreground: #17140f;
+  --destructive: #9c1c2c;
+  --border: #17140f;
+  --input: #858064;
+  --ring: #0f6f78;
+  --line: rgb(74 68 40 / 24%);
+  --works: #a01880;
+  --early: #2c6a12;
+  --data: #1d6088;
+  --lab: #7430bd;
+  --frame: #f8f4db;
+  --ledge: #d8d3b6;
+  --frame-shadow: 0 0 0 1px rgb(74 68 40 / 24%);
+  --vitrine: #201418;
+  --vitrine-line: rgb(74 68 40 / 24%);
+  --heat-none: #e6e1c6;
+  --heat-low: #dbe3c4;
+  --heat-high: #0f6650;
+  --wine: #7a0d28;
+  --mint: #0f6650;
+  --rust: #8a3410;
+  --radius: 0.1875rem;
+}
+
+:root[data-theme="board"] {
+  --strip: 4.75rem;
+  --font-barlow: var(--font-jetbrains);
+  --font-inter: var(--font-jetbrains);
+  --headline: var(--han-sans);
+  --tone: var(--hall);
+  font-variant-ligatures: none;
+
+  /* 還原的舊站照原樣 */
+  & [data-slot="restored"] { font-variant-ligatures: normal; }
+
+  /* --hall 寫字，--tone 塗底。先是展區的顏色，再來是七件作品各自的顏色 */
+  & [data-hall="works"] { --tone: #cf2aa8; }
+  & [data-hall="early"] { --tone: #3a8220; }
+  & [data-hall="data"] { --tone: #2f7ba6; }
+  & [data-hall="lab"] { --tone: #9450dc; }
+  & [data-tint="1"] { --hall: var(--works); --tone: #cf2aa8; }
+  & [data-tint="2"] { --hall: var(--early); --tone: #3a8220; }
+  & [data-tint="3"] { --hall: var(--data); --tone: #2f7ba6; }
+  & [data-tint="4"] { --hall: var(--wine); --tone: #7a0d28; }
+  & [data-tint="5"] { --hall: var(--mint); --tone: #1c805d; }
+  & [data-tint="6"] { --hall: var(--lab); --tone: #9450dc; }
+  & [data-tint="7"] { --hall: var(--rust); --tone: #a3441c; }
+
+  & .backdrop { background: var(--background); }
+
+  /* 頁首：青綠色的標題牌，桃紅色的影子錯開四個像素 */
+  & [data-slot="site-header"] { border-color: var(--line); }
+
+  & [data-slot="wordmark"] {
+    padding: 0.3rem 0.9rem;
+    border-radius: 3px;
+    background: #1f9a9a;
+    box-shadow: 4px 4px 0 #cf2aa8;
+    color: #fff;
+    font: italic 900 1.3rem/1.3 var(--font-rubik), var(--font-sans);
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+
+    & svg { display: none; }
+
+    /* 後半只描邊；color 不改成透明，檢查工具才量得到對比 */
+    & span span + span {
+      margin-left: 0.12em;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 1.1px #fff;
+    }
+  }
+
+  & [data-slot="nav-link"] {
+    padding-inline: 0.6rem;
+    border-left: 3px solid transparent;
+    font-weight: 600;
+
+    &:hover { background: var(--secondary); }
+
+    &[aria-current="page"] {
+      border-color: var(--tone);
+      background: #dcd7bd;
+      font-weight: 800;
+    }
+
+    & .hexagon { display: none; }
+  }
+
+  /* 頁首下面的一排大數字 */
+  & .status-bar {
+    display: block;
+    height: var(--strip);
+    padding: 0.7rem calc(max(0px, (100% - 88rem) / 2) + clamp(1.25rem, 4vw, 4rem)) 0;
+    overflow: hidden;
+  }
+
+  & .status-scroll { display: none; }
+
+  & [data-slot="hall-panel"] {
+    margin-top: -1.5rem;
+
+    /* 等寬字比較寬，要縮小一點，標題才不會折成兩行；寬螢幕的標題旁邊還有圖 */
+    & h1 { font-size: min(9.8vw, 1.6rem + 3vw); }
+
+    @media (width >= 64rem) {
+      & :has(> h1) { padding-block: 1.25rem; }
+      & h1 { font-size: clamp(2rem, 8.9vw - 3.6rem, 4rem); }
+    }
+  }
+
+  /* 星圖的畫布比外框大一圈，字才看得清楚；超出去的星星就裁掉，和看板上一樣 */
+  & .instrument {
+    overflow: hidden;
+
+    @media (width >= 64rem) {
+      width: min(42%, 34rem);
+      height: 17rem;
+    }
+
+    & canvas[data-effect="file-graph"] {
+      width: 144%;
+      height: 144%;
+      margin: -22%;
+    }
+  }
+
+  & .status-figures {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+
+    & dt {
+      color: var(--muted-foreground);
+      font-size: 0.6875rem;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    & dd {
+      font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+    }
+
+    & > :nth-child(2) dd { color: #2c6a12; }
+    & > :nth-child(3) dd { color: #7430bd; }
+    & > :nth-child(4) dd { color: #7a0d28; }
+    & > :nth-child(5) dd { color: #0f6f78; }
+
+    @media (width < 48rem) {
+      & > :nth-child(n + 4) { display: none; }
+    }
+  }
+
+  /* 面板的編號從 01 開始。<main> 是容器查詢的容器，計數器放在它身上傳不進去 */
+  & main > * { counter-reset: panel; }
+
+  /* 面板：四個角的框比面板大一圈 */
+  & :is(
+    [data-slot="hall-panel"],
+    [data-slot="vitrine"],
+    [data-slot="shelf-item"],
+    [data-slot="picture"],
+    [data-slot="work-aside"]
+  ) {
+    --corner: linear-gradient(var(--tone) 0 0);
+
+    position: relative;
+    border: 1px solid var(--line);
+    background: var(--card);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      background:
+        var(--corner) 0 0 / 14px 2px,
+        var(--corner) 0 0 / 2px 14px,
+        var(--corner) 100% 0 / 14px 2px,
+        var(--corner) 100% 0 / 2px 14px,
+        var(--corner) 0 100% / 14px 2px,
+        var(--corner) 0 100% / 2px 14px,
+        var(--corner) 100% 100% / 14px 2px,
+        var(--corner) 100% 100% / 2px 14px;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+  }
+
+  /* 編號小方塊 */
+  & [data-slot="hall-panel"] h1::before,
+  & [data-slot="vitrine-header"] h2::before {
+    counter-increment: panel;
+    content: counter(panel, decimal-leading-zero);
+    content: counter(panel, decimal-leading-zero) / "";
+    display: inline-block;
+    margin-right: 0.75em;
+    padding: 0.15em 0.5em;
+    border-radius: 2px;
+    background: var(--tone);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.4;
+    vertical-align: 0.15em;
+  }
+
+  & [data-slot="vitrine-header"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1rem;
+    margin: calc(-1 * clamp(1.25rem, 3vw, 2.5rem)) calc(-1 * clamp(1.25rem, 3vw, 2.5rem)) 0;
+    padding: 0.55rem 0.9rem;
+    background:
+      linear-gradient(var(--tone) 0 0) 0 100% / 100% 2px no-repeat,
+      rgb(74 68 40 / 7%);
+
+    & h2 { font-size: 1.0625rem; }
+    & p { font-size: 0.8125rem; line-height: 1.55; }
+
+    /* 底線隨著捲動畫出來，像看板上的進度 */
+    @supports (animation-timeline: view()) {
+      animation: panel-progress linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+
+  & :is(h1, h2, h3):not([data-slot="restored"] *) {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+
+    &:lang(zh),
+    &:lang(ja) { letter-spacing: 0; }
+  }
+
+  & .open-sign {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--early);
+    font-size: 0.875rem;
+    font-weight: 700;
+
+    &::before {
+      content: "";
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: currentcolor;
+      animation: type-cursor 1.6s steps(1) infinite;
+    }
+  }
+
+  /* 跑馬燈 */
+  & .ticker {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: flex;
+    height: var(--status);
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+    background: var(--background);
+    font-size: 0.8125rem;
+    line-height: var(--status);
+    white-space: nowrap;
+
+    & ul {
+      display: flex;
+      flex: none;
+      justify-content: space-around;
+      min-width: 100%;
+      animation: ticker 70s linear infinite;
+    }
+
+    & li {
+      padding-inline: 1.1rem;
+      color: #8b2f77;
+
+      &::before {
+        content: "";
+        display: inline-block;
+        width: 0.4rem;
+        height: 0.4rem;
+        margin-right: 2.2rem;
+        background: #b678a8;
+        vertical-align: 0.12em;
+      }
+
+      &[data-line="true"] {
+        color: var(--foreground);
+        font-weight: 800;
+      }
+    }
+  }
+
+  & ::selection {
+    background: #cf2aa8;
+    color: #fff;
+  }
+}
+
+@keyframes panel-progress {
+  from {
+    background-size: 0 2px, auto;
+  }
+}
+
+@keyframes ticker {
+  to {
+    translate: -100%;
+  }
+}

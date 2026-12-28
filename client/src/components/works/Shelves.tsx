@@ -13,6 +13,8 @@ export interface ShelfWork {
   slug: string
   name: string
   accession: string
+  /** 館藏編號，從 1 開始；彩色的外觀用它決定這件作品的顏色 */
+  number: number
   kind: WorkKind
   summary: string
   playable: boolean
@@ -38,14 +40,16 @@ const fillerClass = (works: readonly ShelfWork[]): string => {
 }
 
 function ShelfItem({ work, index, text }: { work: ShelfWork, index: number, text: ShelvesProps['text'] }) {
-  const { slug, name, accession, kind, summary, playable, image, wide } = work
+  const { slug, name, accession, number, kind, summary, playable, image, wide } = work
 
   return (
     <li
       className={cn('group relative row-span-2 grid grid-rows-subgrid gap-0', wide && 'col-span-2')}
+      data-slot="shelf-item"
+      data-tint={number}
       style={{ viewTransitionName: `work-${slug}` }}
     >
-      <div className="flex items-end border-b-8 border-ledge px-[6%] pt-8">
+      <div className="flex items-end border-b-8 border-ledge px-[6%] pt-8" data-slot="shelf-ledge">
         <Frame
           eager={index < 2}
           image={image}
@@ -55,7 +59,7 @@ function ShelfItem({ work, index, text }: { work: ShelfWork, index: number, text
       </div>
       <div className="grid content-start gap-1 px-[6%] pt-4 pb-10">
         <p className="text-sm text-muted-foreground">
-          <span className="font-heading text-base font-bold">{accession}</span>
+          <span className="font-heading text-base font-bold" data-slot="accession">{accession}</span>
           <span className="ml-3">{text.kinds[kind]}</span>
         </p>
         <h2 className="text-2xl">
@@ -85,7 +89,7 @@ export function Shelves({ works, options, text }: ShelvesProps) {
         selected={selected}
         onSelect={(kind) => withTransition(motion, () => setSelected(kind))}
       />
-      <ul className="grid grid-cols-2 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 lg:grid-cols-4" data-slot="shelf">
         {shown.map((work, index) => (
           <ShelfItem key={work.slug} index={index} text={text} work={work} />
         ))}
@@ -93,6 +97,7 @@ export function Shelves({ works, options, text }: ShelvesProps) {
           <li
             aria-hidden="true"
             className={cn('row-span-2 grid grid-rows-subgrid gap-0 max-lg:hidden', filler)}
+            data-slot="shelf-filler"
           >
             <div className="border-b-8 border-ledge" />
           </li>

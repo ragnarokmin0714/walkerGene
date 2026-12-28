@@ -41,25 +41,46 @@ test('外觀選單用鍵盤就能操作', async ({ page }) => {
   await expect(page.getByRole('button', { name: '外觀：日間館' })).toBeFocused()
 })
 
-for (const [theme, effect] of [['intercept', 'signal-scope'], ['satellite', 'orbit-track']] as const) {
-  test(`${zh.nav.looks[theme].name}：儀器畫得出來，狀態列不蓋住頁尾`, async ({ page }) => {
+for (const [theme, effect, strip] of [
+  ['intercept', 'signal-scope', '.status-bar'],
+  ['satellite', 'orbit-track', '.status-bar'],
+  ['board', 'file-graph', '.ticker'],
+] as const) {
+  test(`${zh.nav.looks[theme].name}：儀器畫得出來，最下面那一條不蓋住頁尾`, async ({ page }) => {
     await page.addInitScript((value) => localStorage.setItem('wg-theme', value), theme)
     await page.goto('/zh-TW/works/')
     await expect(page.locator(`.instrument canvas[data-effect="${effect}"]`)).toHaveAttribute('data-state', 'ready')
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
 
     const footer = await page.getByRole('contentinfo').boundingBox()
-    const bar = await page.locator('.status-bar').boundingBox()
+    const bar = await page.locator(strip).boundingBox()
 
     expect(footer && bar && footer.y + footer.height <= bar.y + 1).toBe(true)
   })
 }
+
+test('團隊看板：每個展區是看板上不同的一塊，螢幕以外都是紙面', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('wg-theme', 'board'))
+
+  for (const [hall, effect] of [['early', 'app-wipe'], ['data', 'tick-dial'], ['lab', 'card-links']]) {
+    await page.goto(`/zh-TW/${hall}/`)
+    await expect(page.locator(`.instrument canvas[data-effect="${effect}"]`)).toHaveAttribute('data-state', 'ready')
+  }
+
+  const background = (selector: string) => page.locator(selector).first()
+    .evaluate((element) => getComputedStyle(element).backgroundColor)
+  const paper = 'rgb(240, 236, 209)'
+
+  expect(await background('[data-slot="lab-console"]')).toBe(paper)
+  expect(await background('[role="tabpanel"] .dark')).not.toBe(paper)
+})
 
 test('夜間館沒有多出來的儀器和背景要畫', async ({ page }) => {
   await page.goto('/zh-TW/works/')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.locator('.instrument canvas, .backdrop canvas')).toHaveCount(0)
   await expect(page.locator('.status-bar')).toBeHidden()
+  await expect(page.locator('.ticker')).toBeHidden()
 })
 
 test('日間館的展櫃仍然用夜間館的展區色', async ({ page }) => {

@@ -1,6 +1,7 @@
 import { Backdrop } from '@/components/looks/Backdrop'
 import { StatusBar } from '@/components/looks/StatusBar'
 import { TargetLock } from '@/components/looks/TargetLock'
+import { Ticker } from '@/components/looks/Ticker'
 import { SiteFooter } from '@/components/site/SiteFooter'
 import { SiteHeader } from '@/components/site/SiteHeader'
 
@@ -10,9 +11,10 @@ export default function MuseumLayout({ children }: { children: React.ReactNode }
     <>
       <Backdrop />
       <SiteHeader />
+      <StatusBar />
       <main className="@container" id="main" tabIndex={-1}>{children}</main>
       <SiteFooter />
-      <StatusBar />
+      <Ticker />
       <TargetLock />
     </>
   )

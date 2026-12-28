@@ -14,9 +14,9 @@ interface CollectionProps {
 /** 館藏清單；指到哪一件，軌道球就轉到哪一件 */
 export function Collection({ works, hovered, playable, onFocusChange }: CollectionProps) {
   return (
-    <ol className="border-t">
+    <ol className="border-t" data-slot="collection">
       {works.map((work, index) => (
-        <li key={work.slug} className="border-b">
+        <li key={work.slug} className="border-b" data-tint={index + 1}>
           <Link
             className="group flex items-baseline gap-4 py-2 transition-colors hover:text-lab focus-visible:text-lab data-[hot=true]:text-lab"
             data-hot={hovered === work.slug}

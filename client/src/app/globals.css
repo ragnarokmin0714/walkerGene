@@ -5,6 +5,8 @@
 @import "./looks/console.css";
 @import "./looks/intercept.css";
 @import "./looks/satellite.css";
+@import "./looks/board.css";
+@import "./looks/board-pages.css";
 
 @custom-variant dark (&:is(.dark *));
 @custom-variant still (&:is([data-motion="off"] *));
@@ -90,7 +92,7 @@
   --han-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP";
 }
 
-/* 展示櫃：日夜都是暗的，特效才看得清楚 */
+/* 展示櫃：日夜都是暗的，特效才看得清楚。只有團隊看板把它換成紙面，見 looks/board.css */
 :root {
   --vitrine: #05090b;
   --vitrine-line: rgb(230 236 234 / 14%);
@@ -98,8 +100,13 @@
   --paper: #f0ecd1;
   /* 還原的舊站上方那一條的高度 */
   --museum-bar: 2.75rem;
-  /* 諜報螢幕底部狀態列的高度；日夜館沒有這一條 */
+  /* 固定在畫面最下面那一條的高度，以及頁首下面那一條的高度；日夜館兩條都沒有 */
   --status: 0rem;
+  --strip: 0rem;
+  /* 熱度圖的一格：沒有、最少、最多 */
+  --heat-none: rgb(230 236 234 / 6%);
+  --heat-low: #06201f;
+  --heat-high: #7ff0ea;
   --hall: var(--foreground);
 }
 

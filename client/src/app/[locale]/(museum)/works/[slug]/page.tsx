@@ -39,7 +39,7 @@ export default async function WorkPage({ params }: Props) {
   const [cover, ...others] = work.images
 
   return (
-    <div data-hall="works">
+    <div data-hall="works" data-tint={WORKS.indexOf(work) + 1}>
       <article className="wall grid gap-x-16 gap-y-12 pt-8 lg:grid-cols-[minmax(0,1fr)_21rem]">
         <header className="grid gap-4 lg:col-span-2">
           <Link

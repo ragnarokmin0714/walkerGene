@@ -22,11 +22,9 @@ interface Cell {
   week: number
 }
 
-const EMPTY = 'rgb(230 236 234 / 6%)'
-
-/** 單一色相由暗到亮；開根號讓次數少的週也看得出差別 */
+/** 單一色相由淡到濃，三個顏色在 globals.css；開根號讓次數少的週也看得出差別 */
 const shade = (value: number, max: number): string =>
-  value ? `color-mix(in oklab, #7ff0ea ${Math.round(16 + 84 * Math.sqrt(value / max))}%, #06201f)` : EMPTY
+  value ? `color-mix(in oklab, var(--heat-high) ${Math.round(16 + 84 * Math.sqrt(value / max))}%, var(--heat-low))` : 'var(--heat-none)'
 
 /** 圖下方：左邊是指到的那一格，右邊是深淺對照 */
 function HeatKey({ rows, weeks, text, active, max }: HeatGridProps & { active: Cell | null, max: number }) {

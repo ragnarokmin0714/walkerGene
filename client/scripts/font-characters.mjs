@@ -16,6 +16,9 @@ const UNITS = { 'zh-TW': '年月日萬億', ja: '年月日万億' }
 /** 標點、假名、漢字、全形符號 */
 const CJK = /[\u2014-\u2026\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/g
 
+/** 諜報螢幕與團隊看板的字；這三種外觀的標題用系統字型 */
+const LOOK_ONLY = 'console'
+
 /** 走訪整份文案，挑出 key 符合的字串 */
 function pick(node, wanted, key = '') {
   if (typeof node === 'string') return wanted.test(key) ? [node] : []
@@ -33,7 +36,7 @@ export const FONT_SETS = {
     weight: 900,
     texts: ({ exhibits, ...messages }, locale) => [
       UNITS[locale],
-      ...pick(messages, HEADLINE_KEY),
+      ...pick({ ...messages, [LOOK_ONLY]: {} }, HEADLINE_KEY),
       ...exhibitNames({ exhibits }),
       ...WORKS.map((work) => work.name),
       ...EARLY_WORKS.map((work) => work.title[locale]),

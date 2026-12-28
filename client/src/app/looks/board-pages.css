@@ -1,0 +1,143 @@
+/*
+ * 團隊看板各頁的內容：數據室、特效室、入口、作品。
+ * 顏色、頁首、面板外框和跑馬燈在 board.css。
+ */
+:root[data-theme="board"] {
+  /* 數據室的面板照順序換顏色；螢幕裡的 .dark 要用亮的那一組，所以一起指定 */
+  & [data-slot="vitrine"]:nth-of-type(6n + 2) { &, & .dark { --hall: var(--early); --tone: #3a8220; } }
+  & [data-slot="vitrine"]:nth-of-type(6n + 3) { &, & .dark { --hall: var(--lab); --tone: #9450dc; } }
+  & [data-slot="vitrine"]:nth-of-type(6n + 4) { &, & .dark { --hall: var(--mint); --tone: #1c805d; } }
+  & [data-slot="vitrine"]:nth-of-type(6n + 5) { &, & .dark { --hall: var(--works); --tone: #cf2aa8; } }
+  & [data-slot="vitrine"]:nth-of-type(6n + 6) { &, & .dark { --hall: var(--wine); --tone: #7a0d28; } }
+
+  & [data-slot="work-aside"] {
+    padding: 0.5rem 1.25rem 1.5rem;
+
+    & > dl { border-top: 0; }
+  }
+
+  /* 螢幕：紙面上的深色小視窗。邊緣用影子往外推，裡面的版面才不會被擠動 */
+  & [data-slot="vitrine"] { --vitrine: #f0ecd1; }
+
+  & :is([data-slot="vitrine"], [data-slot="lab-console"]) .dark {
+    border-radius: 1px;
+    background: var(--vitrine);
+    box-shadow: 0 0 0 clamp(0.6rem, 1.2vw, 1.1rem) var(--vitrine);
+  }
+
+  & [data-slot="lab-console"] {
+    --vitrine: #f0ecd1;
+    --card: #e2ddc2;
+
+    /* 本來就畫在紙上的特效不必再墊螢幕 */
+    & .dark:has(.bg-paper) {
+      background: none;
+      box-shadow: none;
+
+      & .bg-paper { outline: 1px solid rgb(74 68 40 / 24%); }
+    }
+
+    /* 離得遠的項目會變淡；紙面上用次要文字的顏色，淡下去就看不清楚 */
+    & [role="tab"] {
+      color: var(--foreground);
+
+      /* 最遠的一項往右偏，全寬會壓到旁邊的螢幕 */
+      @media (width >= 64rem) { width: 91%; }
+    }
+
+    /* 等寬字比較寬，輪盤中央的數字要縮小才放得下 */
+    & svg text { font-size: 1.95rem; }
+    & svg tspan { font-size: 1.1rem; }
+  }
+
+  /* 入口的球：反相之後，發光的金線成了紙上的墨線；再把色相轉到桃紅色 */
+  & [data-slot="globe"] {
+    border-left: 1px solid var(--line);
+    background: radial-gradient(#d3cdae 1px, transparent 1.3px) 0 0 / 15px 15px var(--card);
+
+    & canvas {
+      filter: invert(1) hue-rotate(88deg);
+      mix-blend-mode: multiply;
+    }
+
+    & figcaption { color: var(--muted-foreground); }
+  }
+
+  & [data-slot="entrance-title"] { font-size: clamp(2.25rem, 1.35rem + 2.6vw, 3.75rem); }
+
+  /* 館藏清單：編號是彩色小方塊，指到的那一列左邊加一條色帶 */
+  & [data-slot="collection"] {
+    & a {
+      padding-inline: 0.6rem;
+      border-left: 3px solid transparent;
+
+      &:is(:hover, :focus-visible, [data-hot="true"]) {
+        border-color: var(--tone);
+        background: #dcd7bd;
+        color: var(--foreground);
+      }
+
+      & > :first-child {
+        width: auto;
+        padding: 0.1rem 0.4rem;
+        border-radius: 2px;
+        background: var(--tone);
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+    }
+  }
+
+  /* 作品：一件一塊面板，層板收掉 */
+  & [data-slot="shelf"] {
+    gap: 1.25rem;
+
+    & [data-slot="shelf-filler"] { display: none; }
+    & [data-slot="shelf-ledge"] { border: 0; }
+    & [data-slot="accession"] { color: var(--hall); }
+  }
+
+  /* 滑鼠或鍵盤移到哪一塊，那一塊就亮起外框 */
+  & :is([data-slot="shelf-item"], [data-slot="vitrine"]):is(:hover, :focus-within) {
+    outline: 2px solid var(--tone);
+    outline-offset: -1px;
+  }
+
+  /* 分類：件數放在彩色小方塊裡，一類一個顏色 */
+  & [data-slot="filter"] {
+    display: flex;
+    align-items: center;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--card);
+    font-weight: 600;
+
+    & > span {
+      order: -1;
+      margin: 0 0.6rem 0 0;
+      padding: 0.1rem 0.45rem;
+      border-radius: 2px;
+      background: var(--tone);
+      color: #fff;
+      font-size: 0.75rem;
+      line-height: 1.5;
+    }
+
+    &[aria-pressed="true"] {
+      border-color: var(--tone);
+      background: #dcd7bd;
+      box-shadow: 3px 3px 0 var(--tone);
+      font-weight: 800;
+    }
+
+    &:nth-child(1) { --tone: #17140f; }
+    &:nth-child(2) { --tone: #cf2aa8; }
+    &:nth-child(3) { --tone: #7a0d28; }
+    &:nth-child(4) { --tone: #3a8220; }
+    &:nth-child(5) { --tone: #2f7ba6; }
+    &:nth-child(6) { --tone: #9450dc; }
+  }
+}

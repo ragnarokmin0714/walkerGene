@@ -1,7 +1,10 @@
 import { getFormatter, getTranslations } from 'next-intl/server'
 import { GENERATED, PROJECTS, sum, totalLines } from '@/lib/stats'
 
-/** 諜報螢幕最下面一列：館內的數字，以及這一頁捲到哪裡。數據室有同樣的數字，所以對輔助工具隱藏 */
+/**
+ * 館內的數字，以及這一頁捲到哪裡。諜報螢幕固定在最下面一列，團隊看板排在頁首下面。
+ * 數據室有同樣的數字，所以對輔助工具隱藏。
+ */
 export async function StatusBar() {
   const t = await getTranslations('console')
   const format = await getFormatter()

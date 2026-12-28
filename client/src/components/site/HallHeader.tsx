@@ -3,6 +3,7 @@ import { EARLY_WORKS } from '@/content/early'
 import { EXHIBITS, type Exhibit } from '@/content/exhibits'
 import { WORKS } from '@/content/works'
 import type { Locale } from '@/i18n/routing'
+import { COMMIT_DIAL } from '@/lib/commit-dial'
 import { languageTotals } from '@/lib/data-room'
 import type { Hall } from '@/lib/halls'
 import { Instrument } from '../looks/Instrument'
@@ -14,7 +15,7 @@ interface HallHeaderProps {
   lead: string
 }
 
-/** 每一廳裡有什麼；軌道圖拿來當衛星的名字 */
+/** 每一廳裡有什麼；儀器拿來替衛星、星團和牌取名字 */
 const contents: Record<Hall, (locale: Locale, exhibit: (id: Exhibit) => string) => string[]> = {
   works: () => WORKS.map(({ name }) => name),
   early: (locale) => EARLY_WORKS.map(({ title }) => title[locale]),
@@ -35,13 +36,19 @@ export async function HallHeader({ hall, title, lead }: HallHeaderProps) {
           <h1 className="text-[clamp(2.5rem,1.6rem+3vw,4.25rem)]">{title}</h1>
           <p className="max-w-[40rem] text-lg text-muted-foreground">{lead}</p>
           <p aria-hidden="true" className="acquired"><span>{t('console.acquired', { hall: title })}</span></p>
+          <p aria-hidden="true" className="open-sign">{t('console.open')}</p>
         </div>
         <Instrument
+          dial={{
+            groups: COMMIT_DIAL,
+            labels: { unit: t('exhibits.tickDial.captions.unit'), total: t('exhibits.tickDial.captions.total') },
+          }}
           hall={hall}
           names={names}
           text={{
             scope: t('console.scope'),
             orbit: t('console.orbit'),
+            board: t(`console.board.${hall}`),
             titles: { sweep: t('console.sweep'), wave: t('console.wave'), bearing: t('console.bearing') },
           }}
         />
