@@ -1,0 +1,155 @@
+/* 木框黑板：左邊兩欄六張照片，右邊是 BY 和走路的人，下面是粉筆溝 */
+.board {
+  --wood:
+    repeating-linear-gradient(92deg, rgb(0 0 0 / 14%) 0 2px, transparent 2px 9px, rgb(255 220 180 / 6%) 9px 11px, transparent 11px 23px),
+    linear-gradient(#7a4526, #4f2a16);
+
+  padding: clamp(0.7rem, 1.8vw, 1.7rem);
+  background: var(--wood);
+  box-shadow: 0 1.4rem 2.6rem rgb(0 0 0 / 45%), inset 0 0 0 2px #2f180c, inset 0 2px 0 4px rgb(255 210 160 / 18%);
+}
+
+.board-slate {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr clamp(12rem, 26%, 20rem);
+  gap: clamp(1rem, 3vw, 3rem);
+  padding: clamp(1rem, 3vw, 3rem);
+  background:
+    radial-gradient(60% 40% at 22% 30%, rgb(255 255 255 / 9%), transparent),
+    radial-gradient(50% 50% at 80% 75%, rgb(255 255 255 / 8%), transparent),
+    linear-gradient(105deg, #1f4636, #2f6450 45%, #234f3e);
+  box-shadow: inset 0 0 1.4rem rgb(0 0 0 / 70%);
+  user-select: none;
+}
+
+.board-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(0.75rem, 1.6vw, 1.5rem);
+}
+
+.board-photo {
+  position: relative;
+  aspect-ratio: 1.65;
+
+  & :is(img, div) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* 畫布會自己畫出照片；畫不出來才看得到下面這張 */
+  &:has(canvas[data-state="ready"]) img { opacity: 0; }
+
+  [data-motion="on"] &:has(canvas:not([data-state="failed"])) img { opacity: 0; }
+
+  & figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 0.2rem 0.6rem;
+    background: rgb(10 20 16 / 72%);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    pointer-events: none;
+  }
+}
+
+.board-by {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  padding-top: clamp(2rem, 6vw, 6rem);
+  color: var(--sun);
+  font: 400 clamp(1.3rem, 2.3vw, 2.2rem) / 1.1 var(--font-poster), sans-serif;
+}
+
+.board-walker {
+  width: min(100%, 13rem);
+  margin: 0.5rem 0;
+  fill: none;
+  stroke: #f6f4e8;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 5 0.7 9 1.1 3 0.6;
+}
+
+/* 可以寫字的一層；沒拿粉筆的時候讓出來，才點得到照片 */
+.board-ink {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  &[data-drawing] {
+    pointer-events: auto;
+    cursor: crosshair;
+    touch-action: none;
+  }
+
+  &[data-drawing="eraser"] { cursor: cell; }
+}
+
+.board-tray {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin-top: clamp(0.7rem, 1.8vw, 1.7rem);
+  padding: 0.7rem 1rem;
+  background: linear-gradient(#5d3219, #3b1f0f);
+  box-shadow: inset 0 3px 6px rgb(0 0 0 / 60%), 0 1px 0 rgb(255 210 160 / 22%);
+
+  & p { margin-left: auto; font-size: 1rem; }
+}
+
+.board-tool {
+  --color: #f6f4e8;
+
+  width: 4.2rem;
+  height: 1.5rem;
+  border-radius: 0.3rem 0.5rem 0.5rem 0.3rem;
+  background: linear-gradient(rgb(255 255 255 / 45%), transparent 40%, rgb(0 0 0 / 28%)), var(--color);
+  box-shadow: 0 3px 4px rgb(0 0 0 / 50%);
+  cursor: pointer;
+  transition: translate 0.2s, rotate 0.2s;
+
+  &[data-tool="yellow"] { --color: #ffe45c; }
+  &[data-tool="pink"] { --color: #ff9db3; }
+
+  &[data-tool="eraser"] {
+    width: 5rem;
+    height: 2rem;
+    background: linear-gradient(#c78a4e 0 55%, #3a3f45 55%);
+  }
+
+  &:hover { rotate: -4deg; }
+
+  &[aria-pressed="true"] {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+    rotate: -9deg;
+    translate: 0 -0.5rem;
+  }
+}
+
+.board-wipe {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid rgb(255 255 255 / 55%);
+  cursor: pointer;
+
+  &:hover { background: rgb(255 255 255 / 14%); }
+}
+
+@media (width < 48rem) {
+  .board { margin-inline: -0.4rem; }
+  .board-slate { grid-template-columns: 1fr; padding-top: 4rem; }
+  .board-by { grid-template-columns: auto 5.5rem 1fr; align-items: center; gap: 1rem; padding-top: 0; }
+  .board-walker { margin: 0; }
+  .board-photo figcaption { display: none; }
+  .board-tool { width: 3.4rem; height: 1.8rem; }
+  .board-tray p { width: 100%; margin: 0; }
+}

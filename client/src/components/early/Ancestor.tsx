@@ -25,6 +25,15 @@ function Relic({ relic }: { relic: EarlyWork['relic'] }) {
     )
   }
 
+  if (relic === 'drafts') {
+    return (
+      <div className="grid gap-4 py-2 *:w-[88%] *:border-[0.4rem] *:border-frame *:shadow-frame">
+        <div className="-rotate-2"><Picture alt="" className="h-auto w-full" id="draft-red" sizes="(min-width: 64rem) 20rem, 75vw" /></div>
+        <div className="rotate-2 justify-self-end"><Picture alt="" className="h-auto w-full" id="draft-white" sizes="(min-width: 64rem) 20rem, 75vw" /></div>
+      </div>
+    )
+  }
+
   return relic === 'mark' ? <HexMark className="mx-auto h-52" /> : null
 }
 
@@ -45,15 +54,14 @@ export async function Ancestor({ work }: { work: EarlyWork }) {
         <h2 className="text-3xl">{work.title[locale]}</h2>
         <p className="text-sm text-muted-foreground">{joinList(locale, work.medium)}</p>
         {work.text[locale].map((paragraph) => <p key={paragraph} className="text-lg">{paragraph}</p>)}
-        {work.href && work.link && (
-          <Link
-            className="flex items-center gap-2 justify-self-start underline decoration-hall underline-offset-6 hover:text-hall"
-            href={work.href}
-          >
-            {work.link[locale]}
-            <ArrowRight aria-hidden="true" className="size-4" />
-          </Link>
-        )}
+        <div className="flex flex-wrap gap-x-8 gap-y-3 empty:hidden">
+          {work.doors?.map(({ href, text }) => (
+            <Link key={href} className="flex items-center gap-2 underline decoration-hall underline-offset-6 hover:text-hall" href={href}>
+              {text[locale]}
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+          ))}
+        </div>
       </div>
       <div className="self-center max-lg:max-w-[24rem]">
         <Relic relic={work.relic} />

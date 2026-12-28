@@ -12,12 +12,14 @@ import { RestorationNotes } from './RestorationNotes'
 interface RestorationBarProps {
   work: Restoration
   photos?: readonly PhotoId[]
+  /** 照舊設計圖新做的頁面，不是還原 */
+  isDraft?: boolean
   /** 只屬於這件作品的開關 */
   children?: React.ReactNode
 }
 
 /** 還原的舊站上方唯一屬於博物館的一條：出口、說明、語言和動態開關 */
-export async function RestorationBar({ work, photos, children }: RestorationBarProps) {
+export async function RestorationBar({ work, photos, isDraft = false, children }: RestorationBarProps) {
   const t = await getTranslations()
   const locale = await getLocale()
 
@@ -34,7 +36,7 @@ export async function RestorationBar({ work, photos, children }: RestorationBarP
       </p>
       <div className="ml-auto flex items-center gap-1">
         {children}
-        <NotesSheet closeLabel={t('restored.close')} label={t('restored.about')}>
+        <NotesSheet closeLabel={t('restored.close')} label={t(isDraft ? 'restored.aboutDraft' : 'restored.about')}>
           <RestorationNotes photos={photos} work={work} />
         </NotesSheet>
         <LanguageLinks className="max-md:hidden" itemClassName="px-2 py-1.5" />

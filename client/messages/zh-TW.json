@@ -157,6 +157,40 @@
       "closed": "店已經歇業，不收會員了。"
     }
   },
+  "drafts": {
+    "menu": "首頁提案的選單",
+    "neverOpened": "商店從來沒有開過。",
+    "red": {
+      "smash": "敲碎它",
+      "smashHint": "露出下一張",
+      "photo": "第 {number} 張，共 {total} 張：{alt}。按一下敲碎它",
+      "tray": "粉筆溝",
+      "tools": {
+        "white": "白粉筆",
+        "yellow": "黃粉筆",
+        "pink": "紅粉筆",
+        "eraser": "板擦"
+      },
+      "wipe": "全部擦掉",
+      "pickUp": "拿一支粉筆，在黑板上畫。",
+      "putBack": "再按一次就放回去。"
+    },
+    "white": {
+      "reveal": "第 {number} 張，共 {total} 張：{alt}。按一下，讓墨把下一張暈開",
+      "next": "點照片，下一張會從那裡暈開",
+      "fog": {
+        "walker": "霧裡有一個人在走路",
+        "couple": "霧裡有兩個人牽著手"
+      },
+      "wipe": "用手把霧抹開",
+      "scene": "下雨天，一個人撐著傘坐在長椅上，旁邊有一棵樹",
+      "sceneHint": "滑鼠往哪裡，風就往哪裡吹；點一下樹。",
+      "letters": "墨滴聚成 WALKER GENE 這幾個字",
+      "lettersHint": "點一下，把字打散。",
+      "again": "{alt}。按一下，讓它再從墨裡暈開一次",
+      "shake": "搖一搖樹"
+    }
+  },
   "data": {
     "title": "數據室",
     "lead": "這些數字由一支 Python 程式直接從每個專案的 Git 紀錄數出來，統計到 {date}。",
@@ -301,6 +335,7 @@
   },
   "restored": {
     "about": "還原說明",
+    "aboutDraft": "作品說明",
     "close": "關閉說明",
     "kept": "照原樣留下的",
     "changed": "換掉的",
@@ -308,7 +343,8 @@
     "photosLead": "全部取自 Wikimedia Commons，授權是 CC0 或公有領域。",
     "footer": "這是還原的舊作，由{museum}收藏。",
     "back": "回到早期作品",
-    "inertForm": "這是展品，表單已經停用。"
+    "inertForm": "這是展品，表單已經停用。",
+    "draftFooter": "這是照著舊設計圖新做的頁面，由{museum}收藏。"
   },
   "console": {
     "acquired": "已鎖定：{hall}",

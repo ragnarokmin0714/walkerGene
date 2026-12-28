@@ -7,11 +7,10 @@ export interface EarlyWork {
   title: Localized
   medium: readonly string[]
   text: Localized<readonly string[]>
-  /** 旁邊陳列的東西：舊標誌、點陣字標題、現在的站標 */
-  relic?: 'logo' | 'bits' | 'mark'
-  /** 站內頁面 */
-  href?: '/early/walkergene' | '/early/chaser' | '/'
-  link?: Localized
+  /** 旁邊陳列的東西：舊標誌、兩張首頁提案、點陣字標題、現在的站標 */
+  relic?: 'logo' | 'drafts' | 'bits' | 'mark'
+  /** 通往站內頁面的連結 */
+  doors?: readonly { href: '/early/walkergene' | '/early/red' | '/early/white' | '/early/chaser' | '/', text: Localized }[]
 }
 
 /** 這個網站的家譜：每一代都從上一代留下一點東西 */
@@ -40,8 +39,36 @@ export const EARLY_WORKS: readonly EarlyWork[] = [
       ],
     },
     relic: 'logo',
-    href: '/early/walkergene',
-    link: { 'zh-TW': '打開還原的網站', en: 'Open the restored site', ja: '復元したサイトを開く' },
+    doors: [{ href: '/early/walkergene', text: { 'zh-TW': '打開還原的網站', en: 'Open the restored site', ja: '復元したサイトを開く' } }],
+  },
+  {
+    id: 'drafts',
+    date: '2018',
+    title: {
+      'zh-TW': '兩張沒做出來的首頁',
+      en: 'Two home pages that were never built',
+      ja: '作られなかった二枚のトップページ',
+    },
+    medium: ['Canvas', 'WebGL', 'CSS'],
+    text: {
+      'zh-TW': [
+        '作品集的附件裡還留著兩張首頁設計，一張紅、一張白，當年只畫成圖。',
+        '2026 年照著圖把兩張都做成真的網頁，各配上自己才有的特效：紅的敲得碎、寫得上去；白的會下雨、會起霧，腳印跟著你往下走。',
+      ],
+      en: [
+        'Two more home page designs sat in the appendix of a portfolio, one red and one white. Back then they were only pictures.',
+        'In 2026 both were built from those pictures, each with effects of its own. The red one can be smashed and written on. The white one rains and fogs over, and footprints walk down with you.',
+      ],
+      ja: [
+        '作品集の付録に、赤と白、二枚のトップページのデザインが残っていました。当時は絵だけでした。',
+        '2026 年、その絵のとおりに二枚ともウェブページにして、それぞれにしかない動きをつけました。赤は割れて、書ける。白は雨が降り、霧がかかり、足あとが一緒に下りていきます。',
+      ],
+    },
+    relic: 'drafts',
+    doors: [
+      { href: '/early/red', text: { 'zh-TW': '打開紅版', en: 'Open the red one', ja: '赤い案を開く' } },
+      { href: '/early/white', text: { 'zh-TW': '打開白版', en: 'Open the white one', ja: '白い案を開く' } },
+    ],
   },
   {
     id: 'chaser',
@@ -67,8 +94,7 @@ export const EARLY_WORKS: readonly EarlyWork[] = [
       ],
     },
     relic: 'bits',
-    href: '/early/chaser',
-    link: { 'zh-TW': '掃描掌紋，進去看', en: 'Scan your palm and go in', ja: '手のひらをかざして中へ' },
+    doors: [{ href: '/early/chaser', text: { 'zh-TW': '掃描掌紋，進去看', en: 'Scan your palm and go in', ja: '手のひらをかざして中へ' } }],
   },
   {
     id: 'walkergene-2026',
@@ -96,12 +122,11 @@ export const EARLY_WORKS: readonly EarlyWork[] = [
     title: { 'zh-TW': '行者基因博物館', en: 'WalkerGene Museum', ja: 'WalkerGene 博物館' },
     medium: ['Next.js', 'Canvas', 'WebGL'],
     text: {
-      'zh-TW': ['你現在站的地方。前面三代的東西，加上這一年做的作品，第一次放在同一個屋簷下。'],
-      en: ['Where you are standing. The three before it and this year’s work, under one roof for the first time.'],
-      ja: ['いま立っている場所です。前の三代とこの一年の作品が、初めて一つ屋根の下に集まりました。'],
+      'zh-TW': ['你現在站的地方。前面幾代的東西，加上這一年做的作品，第一次放在同一個屋簷下。'],
+      en: ['Where you are standing. The ones before it and this year’s work, under one roof for the first time.'],
+      ja: ['いま立っている場所です。これまでの代とこの一年の作品が、初めて一つ屋根の下に集まりました。'],
     },
     relic: 'mark',
-    href: '/',
-    link: { 'zh-TW': '回到入口', en: 'Back to the entrance', ja: '入口へ戻る' },
+    doors: [{ href: '/', text: { 'zh-TW': '回到入口', en: 'Back to the entrance', ja: '入口へ戻る' } }],
   },
 ]

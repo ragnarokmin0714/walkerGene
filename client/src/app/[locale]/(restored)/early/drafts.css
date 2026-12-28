@@ -1,0 +1,42 @@
+/* 兩張首頁提案共用的：貼在畫面上的背景畫布，和墨漬標誌 */
+.draft, .draft > * { position: relative; }
+.draft { font-family: var(--font-draft), var(--han-sans), sans-serif; }
+
+/* 背景的畫布只有一個畫面大，捲動時貼在畫面上，不佔版面 */
+.draft > .draft-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  & > div {
+    position: sticky;
+    top: var(--museum-bar);
+    height: calc(100svh - var(--museum-bar));
+  }
+}
+
+.draft-logo {
+  position: relative;
+  display: grid;
+  flex: none;
+  align-content: center;
+  width: clamp(7rem, 13vw, 11rem);
+  aspect-ratio: 5 / 3;
+  justify-content: center;
+  color: #fff;
+  font: 700 clamp(1.1rem, 2vw, 1.7rem) / 1.05 var(--font-draft), sans-serif;
+  letter-spacing: 0.02em;
+
+  & svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: #0d0b0b;
+  }
+
+  & span { position: relative; }
+  & span:last-child { padding-left: 0.9em; }
+  & b { font-weight: inherit; color: #ffd93b; }
+  & span:last-child b { color: #58c7f3; }
+}

@@ -16,7 +16,7 @@ const STYLES = [
 test('換外觀只換博物館自己的部分，舊站一點都不變', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
 
-  for (const path of [CHASER, PERSONAL, `${PERSONAL}gallery/`, `${PERSONAL}travel/`]) {
+  for (const path of [CHASER, PERSONAL, `${PERSONAL}gallery/`, `${PERSONAL}travel/`, '/zh-TW/early/red/', '/zh-TW/early/white/']) {
     await page.goto(path)
 
     const [night, ...others] = await page.evaluate(([themes, light, names]) => themes.map((theme) => {

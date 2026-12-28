@@ -14,15 +14,19 @@ interface ShaderSketch<P> extends Pick<StageOptions, 'pixelRatio' | 'settle' | '
   build: (gl: WebGLRenderingContext) => (frame: ShaderFrame<P>) => void
 }
 
-/** WebGL 特效的共同骨架：拿繪圖環境、建立舞台、失去環境時重建、離開時還回去 */
+/**
+ * WebGL 特效的共同骨架：拿繪圖環境、建立舞台、失去環境時重建、離開時還回去。
+ * redraw 給晚一點才載好的東西用（例如照片）：動畫停住時手動重畫一格。
+ */
 export function defineShader<P extends { speed?: number }>(
-  setup: (initial: P) => ShaderSketch<P>,
+  setup: (initial: P, redraw: () => void) => ShaderSketch<P>,
 ): EffectFactory<P> {
   return (canvas, initial, env) => {
     let params = initial
     let time = 0
+    let redraw: () => void = () => undefined
     const gl = getWebgl(canvas)
-    const { build, ...options } = setup(initial)
+    const { build, ...options } = setup(initial, () => redraw())
     const listeners = new AbortController()
     let draw: ReturnType<typeof build> | null = build(gl)
 
@@ -37,6 +41,8 @@ export function defineShader<P extends { speed?: number }>(
         gl.drawArrays(gl.TRIANGLES, 0, 3)
       },
     })
+
+    redraw = stage.redraw
 
     // 顯示卡被別的分頁搶走時會失去環境；先停住，還回來再重建
     canvas.addEventListener('webglcontextlost', (event) => {

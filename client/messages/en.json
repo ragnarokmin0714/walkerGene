@@ -157,6 +157,40 @@
       "closed": "The shop has closed and takes no members."
     }
   },
+  "drafts": {
+    "menu": "Menu of the draft",
+    "neverOpened": "The shop never opened.",
+    "red": {
+      "smash": "Smash it",
+      "smashHint": "and see the next one",
+      "photo": "Photo {number} of {total}: {alt}. Press to smash it",
+      "tray": "Chalk tray",
+      "tools": {
+        "white": "White chalk",
+        "yellow": "Yellow chalk",
+        "pink": "Pink chalk",
+        "eraser": "Eraser"
+      },
+      "wipe": "Wipe it all",
+      "pickUp": "Pick up a piece of chalk and draw on the board.",
+      "putBack": "Press again to put it back."
+    },
+    "white": {
+      "reveal": "Photo {number} of {total}: {alt}. Press to let the next one bleed through",
+      "next": "Press the photo and the next one spreads from there",
+      "fog": {
+        "walker": "Someone walking in the fog",
+        "couple": "Two people in the fog, holding hands"
+      },
+      "wipe": "Wipe the fog away",
+      "scene": "A rainy day. Someone sits on a bench under an umbrella, next to a tree",
+      "sceneHint": "The wind follows your mouse. Press the tree.",
+      "letters": "Drops of ink gather into the words WALKER GENE",
+      "lettersHint": "Press to scatter the letters.",
+      "again": "{alt}. Press to let it bleed out of the ink again",
+      "shake": "Shake the tree"
+    }
+  },
   "data": {
     "title": "Data room",
     "lead": "A Python script counts these straight from the Git history of each project, up to {date}.",
@@ -301,6 +335,7 @@
   },
   "restored": {
     "about": "About this restoration",
+    "aboutDraft": "About this page",
     "close": "Close the notes",
     "kept": "Kept as it was",
     "changed": "Replaced",
@@ -308,7 +343,8 @@
     "photosLead": "All from Wikimedia Commons, under CC0 or in the public domain.",
     "footer": "A restored early work, kept at the {museum}.",
     "back": "Back to the early works",
-    "inertForm": "This is an exhibit. The form is switched off."
+    "inertForm": "This is an exhibit. The form is switched off.",
+    "draftFooter": "A new page built from an old design, kept at the {museum}."
   },
   "console": {
     "acquired": "Acquired: {hall}",

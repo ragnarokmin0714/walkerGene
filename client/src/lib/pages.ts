@@ -10,5 +10,7 @@ export const PAGE_PATHS: readonly string[] = [
   '/early/walkergene/gallery/',
   '/early/walkergene/travel/',
   '/early/walkergene/login/',
+  '/early/red/',
+  '/early/white/',
   '/early/chaser/',
 ]

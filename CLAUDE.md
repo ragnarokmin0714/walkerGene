@@ -10,6 +10,7 @@
 - 顏色用 `globals.css` 的變數。展區色是 `--hall`；深色展櫃加上 `dark` 與 `bg-vitrine`。團隊看板與論文稿會把展櫃換成紙面，所以裡面非要暗底不可的內容（發光的畫布）自己再包一層 `dark`。
 - 外觀的裝飾寫在 `client/src/app/looks/`，用 `data-slot` 找元件。元件本身不判斷現在是哪一種外觀，要換畫布內容時才用 `useTheme()`。
 - `client/src/app/[locale]/(restored)/` 是還原的舊站：版面、顏色、間距照原站，樣式寫在自己的 CSS，不套用館內的設計，也不隨外觀改變。改動之前先和原站比對。
+- 同一個資料夾裡的 `early/red/`、`early/white/` 是照舊設計圖新做的兩頁，不是還原：排法照圖，特效和手機版自己設計，顏色對比要過無障礙檢查。它們的特效只給這兩頁用，不進特效室。
 - `src/effects/` 不得引用頁面、文案或 next-intl，只能引用自己與 `core/`；`create-effect.tsx` 是唯一碰 React 的地方。
 - 特效不可直接使用 `Math.random`、`Date` 或 `requestAnimationFrame`，改用 `core/random.ts` 與 `core/stage.ts`。
 - 統計數字只能由 `server/jobs/collect_stats.py` 產生，不要手改 `stats.json`。

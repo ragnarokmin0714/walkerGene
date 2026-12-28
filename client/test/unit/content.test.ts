@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { SPECIMENS } from '@/components/lab/specimens'
+import { RED_DRAFT, RED_TEXT, WHITE_DRAFT, WHITE_TEXT } from '@/content/drafts'
 import { EARLY_WORKS } from '@/content/early'
 import { EXHIBITS } from '@/content/exhibits'
 import fonts from '@/content/font-subsets.json'
@@ -73,7 +74,8 @@ describe('館藏', () => {
   })
 
   it('內容裡沒有電話或電子郵件', () => {
-    const text = JSON.stringify([WORKS, EARLY_WORKS, CHASER, PERSONAL_SITE, PHOTOS, LANGUAGES, EXHIBIT_TEXTS])
+    const drafts = [RED_DRAFT, RED_TEXT, WHITE_DRAFT, WHITE_TEXT]
+    const text = JSON.stringify([WORKS, EARLY_WORKS, CHASER, PERSONAL_SITE, drafts, PHOTOS, LANGUAGES, EXHIBIT_TEXTS])
 
     expect(text).not.toMatch(/[\w.+-]+@[\w-]+\.\w+/)
     expect(text).not.toMatch(/\(?0\d{1,2}\)?[-\s]\d{3,4}[-\s]?\d{3,4}/)

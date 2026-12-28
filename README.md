@@ -8,7 +8,7 @@ A museum for one person's work: the software I write, the websites I made when I
 |---|---|
 | Entrance | A globe of orbits. Each numbered node leads to one work |
 | Works | A slanted wall of screenshots, filtered by category. Some works can be tried on the page |
-| Early works | Two sites from a front-end course in 2018, restored to look and move as they did then |
+| Early works | Two sites from a front-end course in 2018, restored to look and move as they did then, and two home page designs from the same time, built for the first time in 2026 |
 | Data room | Lines, commits and tests counted from Git, and a studio with one room per project |
 | Effects lab | About ninety animations in five groups, shown one at a time. Change the seed, move the sliders, copy the code |
 
@@ -30,7 +30,7 @@ pnpm dev        # http://localhost:3001
 client/               Next.js static site (TypeScript, Tailwind, shadcn/ui, next-intl)
   messages/           Interface text, one file per language. exhibits/ holds the lab's exhibits
   media/              Original images; `pnpm media` converts them into public/media
-  src/app/            Pages. (museum) is the site itself, (restored) holds the old sites
+  src/app/            Pages. (museum) is the site itself, (restored) holds the old sites and the two home page designs
   src/app/looks/      Stylesheets of the looks other than night and day
   src/content/        Works, early works, photos, the lab's groups and their order, statistics
   src/effects/        Effect components. They know nothing about the pages and can be reused elsewhere
@@ -53,7 +53,7 @@ Run these in `client/`.
 | `pnpm lint`, `pnpm typecheck`, `pnpm test` | Static checks and unit tests |
 | `pnpm test:e2e` | Browser tests against `out/`, so build first. With `ALL_BROWSERS=1` they also run in Firefox and WebKit, the engine behind Safari |
 | `pnpm media` | Converts new or changed images in `media/` |
-| `pnpm photos` | Downloads the restored sites' photos from Wikimedia Commons, checks each licence, then crops and converts them |
+| `pnpm photos` | Downloads the old sites' photos from Wikimedia Commons, checks each licence, then crops and converts them |
 | `pnpm fonts` | Rebuilds the Chinese and Japanese font subsets after headings or the Chaser page change |
 | `pnpm share` | Takes a new link preview image of the entrance. Build first |
 | `pnpm effects:compare` | Compares effects with the pages they came from, frame by frame. Only works on a machine that has those pages |
@@ -81,6 +81,8 @@ It reads the local repositories listed in `server/jobs/projects.json` and writes
 4. Write its name, its description and the words drawn in the picture in `messages/exhibits/`, in every language. The name of a new slider goes in `messages/`. Then run `pnpm fonts`. TypeScript or a test reports whatever is missing.
 5. If it was taken from another page, add a case under `scripts/effects/cases/` and run `pnpm effects:compare <name>`.
 
+An effect that belongs to one page only, such as those of the two home page designs, skips steps 3 to 5.
+
 `core/stage.ts` takes care of size, pixel ratio, pausing and cleaning up, so an engine only draws one frame. When a value eases towards a target, check `view.still`: with animations off, time does not advance and the value has to jump to the target.
 
 ## Adding a look
@@ -89,7 +91,7 @@ It reads the local repositories listed in `server/jobs/projects.json` and writes
 2. Create `client/src/app/looks/<name>.css` and import it in `globals.css`. Set every colour that the night look sets, both on `:root` and on `.dark`, which marks the display cases. A test compares them. A light look also goes into `LIGHT_THEMES`.
 3. Add its thumbnail to `looks/menu.css`.
 
-Decoration belongs in the stylesheet, which finds components by their `data-slot` attribute. The restored sites keep their own colours in every look.
+Decoration belongs in the stylesheet, which finds components by their `data-slot` attribute. The restored sites and the two home page designs keep their own colours in every look.
 
 ## Deployment
 
@@ -103,7 +105,7 @@ Put `client/out/` on any static host.
 
 ## What stays out
 
-- Other people's photos, articles and commercial fonts. The restored sites use CC0 and public domain photos instead, and their notes say what was replaced.
+- Other people's photos, articles and commercial fonts. The restored sites and the two home page designs use CC0 and public domain photos instead, and their notes say what was replaced.
 - Names and portraits of the people in the 2018 team project. They appear only as code letters.
 - Titles, logos, stills and on-screen wording from films.
 - Trackers. The site contacts another one only after a visitor presses “Start” on a work.
@@ -111,5 +113,5 @@ Put `client/out/` on any static host.
 ## Credits
 
 - Chinese and Japanese headings use subsets of Noto Serif TC and Noto Serif JP, under the SIL Open Font License 1.1. The licence text is in `client/public/fonts/OFL.txt`.
-- Photos come from Wikimedia Commons, all CC0 or public domain. Authors and sources are listed in `client/src/content/photos.json` and on the restored site itself.
+- Photos come from Wikimedia Commons, all CC0 or public domain. Authors and sources are listed in `client/src/content/photos.json` and in the notes of each restored site and home page design.
 - The coastlines on the orbit tracker and the satellite globe come from [Natural Earth](https://www.naturalearthdata.com/), which is in the public domain.
