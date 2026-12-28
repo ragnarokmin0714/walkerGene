@@ -1,9 +1,10 @@
 import {
-  Cable, CalendarClock, DraftingCompass, FolderTree, Hand, Hexagon, House, Map, Radar, Satellite,
+  Cable, CalendarClock, Contrast, DraftingCompass, FolderTree, Hand, Hexagon, House, Map, Radar, Satellite,
 } from 'lucide-react'
 import { HexMark } from '@/components/site/HexMark'
 import { AerialScan } from '@/effects/aerial-scan'
 import { FileGraph } from '@/effects/file-graph'
+import { HalftoneDiff } from '@/effects/halftone-diff'
 import { HexRadar } from '@/effects/hex-radar'
 import { HouseBuild } from '@/effects/house-build'
 import { OrbitTrack } from '@/effects/orbit-track'
@@ -11,7 +12,7 @@ import { PalmScan } from '@/effects/palm-scan'
 import { SignalScope } from '@/effects/signal-scope'
 import { TwoClocks } from '@/effects/two-clocks'
 import { WireRing } from '@/effects/wire-ring'
-import { define, SPEED, type Displays } from './define'
+import { define, PAPER, SPEED, type Displays } from './define'
 import { FILES, FOLDERS, LEDGER, LEDGER_DAYS, ledgerDay } from './samples/site'
 
 const DRAFT = { cursor: 'Walker', project: 'HOUSE 01' }
@@ -101,6 +102,19 @@ export const GAUGES = {
     sliders: [{ key: 'links', min: 1176, max: 3176, step: 100, initial: 1676, rebuild: true }, SPEED],
     params: ({ seed, links, speed }, { fileGraph: { captions } }) => ({
       seed, links, speed, names: FOLDERS, hub: 'WALKERGENE', files: FILES, zoom: captions.zoom,
+    }),
+  }),
+  halftoneDiff: define({
+    icon: Contrast,
+    Effect: HalftoneDiff,
+    frame: PAPER,
+    seed: 5,
+    sliders: [
+      { key: 'shift', min: 0, max: 1, step: 0.05, initial: 0.5 },
+      SPEED,
+    ],
+    params: ({ seed, shift, speed }, { halftoneDiff: { captions } }) => ({
+      seed, shift, speed, labels: captions,
     }),
   }),
 } satisfies Displays

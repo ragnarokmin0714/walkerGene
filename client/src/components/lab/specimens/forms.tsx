@@ -1,16 +1,20 @@
 import {
-  Atom, AudioLines, BrainCircuit, Compass, Dna, Droplets, Earth, Fan, Orbit, Ribbon, Shapes, Sparkles, Target,
-  Waves, Wind,
+  Atom, AudioLines, BrainCircuit, Compass, Dna, Droplets, Earth, Fan, Flower2, LoaderPinwheel, Orbit, Ribbon,
+  Shapes, Shuffle, Sparkles, SunDim, Target, Waves, Wind,
 } from 'lucide-react'
 import { CompassStar } from '@/effects/compass-star'
 import { ContourCloud } from '@/effects/contour-cloud'
+import { DriftDashes } from '@/effects/drift-dashes'
 import { EchoLines } from '@/effects/echo-lines'
+import { FiberBloom } from '@/effects/fiber-bloom'
 import { FlowLines } from '@/effects/flow-lines'
 import { InkSmoke } from '@/effects/ink-smoke'
 import { LineFigures } from '@/effects/line-figures'
 import { Metaballs } from '@/effects/metaballs'
 import { NeuralSphere } from '@/effects/neural-sphere'
 import { OrbitGlobe } from '@/effects/orbit-globe'
+import { OrbitNebula } from '@/effects/orbit-nebula'
+import { PaperWheel } from '@/effects/paper-wheel'
 import { PhaseFan } from '@/effects/phase-fan'
 import { PinchRibbon } from '@/effects/pinch-ribbon'
 import { SatelliteShell } from '@/effects/satellite-shell'
@@ -18,8 +22,8 @@ import { SparkFlight } from '@/effects/spark-flight'
 import { StrandSwarm } from '@/effects/strand-swarm'
 import { TwistStrands } from '@/effects/twist-strands'
 import { hueToRgb } from '@/lib/color'
-import { define, SPEED, type Displays } from './define'
-import { CITIES } from './samples/site'
+import { define, PAPER, SPEED, type Displays } from './define'
+import { CITIES, CODE } from './samples/site'
 
 const SIGNALS = ['#62aef7', '#5bea9d', '#ff4358', '#f7e84a']
 const NODES = Array.from({ length: 10 }, (_, i) => String(i + 1).padStart(2, '0'))
@@ -170,5 +174,54 @@ export const FORMS = {
       { key: 'speed', min: 0, max: 8, step: 0.1, initial: 1 },
     ],
     params: ({ spread, speed }) => ({ spread, speed }),
+  }),
+  fiberBloom: define({
+    icon: Flower2,
+    Effect: FiberBloom,
+    seed: 5,
+    sliders: [
+      { key: 'petals', min: 3, max: 9, step: 1, initial: 5 },
+      { key: 'lines', min: 500, max: 12000, step: 500, initial: 6000, rebuild: true },
+      { key: 'probes', min: 0, max: 12, step: 1, initial: 10, rebuild: true },
+      SPEED,
+    ],
+    params: ({ seed, petals, lines, probes, speed }) => ({ seed, petals, lines, probes, speed }),
+  }),
+  orbitNebula: define({
+    icon: SunDim,
+    Effect: OrbitNebula,
+    seed: 5,
+    sliders: [
+      { key: 'orbits', min: 0, max: 14, step: 1, initial: 8, rebuild: true },
+      { key: 'dust', min: 1000, max: 40000, step: 1000, initial: 26000, rebuild: true },
+      { key: 'probes', min: 0, max: 12, step: 1, initial: 10, rebuild: true },
+      SPEED,
+    ],
+    params: ({ seed, orbits, dust, probes, speed }) => ({ seed, orbits, dust, probes, speed }),
+  }),
+  paperWheel: define({
+    icon: LoaderPinwheel,
+    Effect: PaperWheel,
+    frame: PAPER,
+    seed: 5,
+    sliders: [
+      { key: 'lines', min: 0, max: 320, step: 10, initial: 260, rebuild: true },
+      { key: 'walkers', min: 0, max: 20, step: 1, initial: 14 },
+      SPEED,
+    ],
+    params: ({ seed, lines, walkers, speed }) => ({ seed, lines, walkers, words: CODE, speed }),
+  }),
+  driftDashes: define({
+    icon: Shuffle,
+    Effect: DriftDashes,
+    frame: PAPER,
+    seed: 5,
+    sliders: [
+      { key: 'count', min: 100, max: 1600, step: 50, initial: 700, rebuild: true },
+      SPEED,
+    ],
+    params: ({ seed, count, speed }, { driftDashes: { captions: { drift, sort, back } } }) => ({
+      seed, count, speed, steps: [drift, sort, back] as const,
+    }),
   }),
 } satisfies Displays

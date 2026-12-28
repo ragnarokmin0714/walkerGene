@@ -1,6 +1,7 @@
 import {
-  Activity, ArrowUpDown, BrickWall, Calculator, ChartCandlestick, ChartColumnStacked, ChartLine, ChartSpline, Flame,
-  FlipVertical2, GitCompareArrows, LayoutPanelLeft, ListOrdered, Spline, Table2, TrendingUpDown,
+  Activity, ArrowUpDown, BrickWall, Calculator, ChartCandlestick, ChartColumnStacked, ChartLine,
+  ChartNoAxesColumnIncreasing, ChartSpline, Flame, FlipVertical2, GitCompareArrows, LayoutPanelLeft, ListOrdered,
+  Signature, Spline, Table2, TrendingUpDown, WavesLadder,
 } from 'lucide-react'
 import { Candles } from '@/effects/candles'
 import { fill } from '@/effects/core/text'
@@ -11,16 +12,19 @@ import { HeatField } from '@/effects/heat-field'
 import { LagBars } from '@/effects/lag-bars'
 import { LinkMatrix } from '@/effects/link-matrix'
 import { MirrorFlow } from '@/effects/mirror-flow'
+import { PeakBars } from '@/effects/peak-bars'
 import { PriceGrid } from '@/effects/price-grid'
 import { PriceLadder } from '@/effects/price-ladder'
 import { RankTable } from '@/effects/rank-table'
 import { RunSteps } from '@/effects/run-steps'
+import { SampleTraces } from '@/effects/sample-traces'
 import { ShareBars } from '@/effects/share-bars'
 import { TideGauge } from '@/effects/tide-gauge'
 import { TreeMap } from '@/effects/tree-map'
+import { WaterLine } from '@/effects/water-line'
 import { YieldCurve } from '@/effects/yield-curve'
 import { monthDay } from '@/lib/date'
-import { define, SPEED, type Displays } from './define'
+import { define, PAPER, SPEED, type Displays } from './define'
 import { RANKED, sectorsOf, stagesOf } from './samples/market'
 import { BUSIEST } from './samples/site'
 
@@ -187,6 +191,42 @@ export const CHARTS = {
       blobs,
       grid: [cells, Math.round(cells / 2)] as const,
       speed,
+    }),
+  }),
+  waterLine: define({
+    icon: WavesLadder,
+    Effect: WaterLine,
+    seed: 9,
+    sliders: [
+      { key: 'lean', min: -1, max: 1, step: 0.05, initial: 0.3, rebuild: true },
+      SPEED,
+    ],
+    params: ({ seed, lean, speed }, { waterLine: { captions } }) => ({
+      seed, lean, speed, labels: captions,
+    }),
+  }),
+  peakBars: define({
+    icon: ChartNoAxesColumnIncreasing,
+    Effect: PeakBars,
+    seed: 9,
+    sliders: [
+      { key: 'columns', min: 8, max: 64, step: 1, initial: 32, rebuild: true },
+      { key: 'gain', min: 0.2, max: 1.6, step: 0.05, initial: 1 },
+      SPEED,
+    ],
+    params: ({ seed, columns, gain, speed }) => ({ seed, columns, gain, speed }),
+  }),
+  sampleTraces: define({
+    icon: Signature,
+    Effect: SampleTraces,
+    frame: PAPER,
+    seed: 9,
+    sliders: [
+      { key: 'noise', min: 0, max: 1, step: 0.05, initial: 0.25 },
+      SPEED,
+    ],
+    params: ({ seed, noise, speed }, { sampleTraces: { captions: { pulse, breath, step } } }) => ({
+      seed, noise, speed, names: [pulse, breath, step],
     }),
   }),
 } satisfies Displays

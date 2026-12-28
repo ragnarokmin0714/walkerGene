@@ -3,9 +3,11 @@ import type { LinkCard } from '@/effects/card-links/types'
 import type { ClassDiagramParams } from '@/effects/class-diagram/types'
 import type { DeployFile } from '@/effects/deploy-order/types'
 import type { QueryLine } from '@/effects/query-steps/types'
+import type { ParadeLane } from '@/effects/robot-parade/types'
 import type { RouterTarget, RouterTask } from '@/effects/task-router/types'
 import type { LedgerEntry } from '@/effects/two-clocks/types'
 import { monthDay } from '@/lib/date'
+import { whole } from '@/lib/number'
 import { SERIES_COLORS } from '@/lib/series'
 import { PROJECTS, sum, WEEKS } from '@/lib/stats'
 
@@ -86,6 +88,27 @@ export const BUSIEST = Array.from({ length: Math.floor(WEEKS.length / SPAN) }, (
 
   return { week: WEEKS[from], total, project, share: total ? count / total : 0 }
 })
+
+/** 半圓錶：七個專案的程式各用什麼語言寫，由多到少 */
+const LINES = new Map<string, number>()
+
+for (const { lines } of PROJECTS) {
+  for (const [language, count = 0] of Object.entries(lines)) LINES.set(language, (LINES.get(language) ?? 0) + count)
+}
+
+export const RUST_SHARE = (LINES.get('Rust') ?? 0) / Math.max(1, sum([...LINES.values()]))
+export const LANGUAGES = [...LINES]
+  .sort(([, a], [, b]) => b - a)
+  .slice(0, 4)
+  .map(([language, count]) => [language, whole(count)] as const)
+
+/** 機器人遊行：測試最多的四個專案，最多的那一個走到底 */
+const MOST_TESTS = Math.max(1, ...PROJECTS.map(({ tests }) => tests))
+
+export const TESTED: readonly ParadeLane[] = [...PROJECTS]
+  .sort((a, b) => b.tests - a.tests)
+  .slice(0, 4)
+  .map(({ slug, tests }) => ({ name: slug, value: tests / MOST_TESTS }))
 
 /** 通知堆：每個專案一則 */
 export const NEWS = PROJECTS.map(({ slug, latest, tests, commits: count, last }, i) => ({

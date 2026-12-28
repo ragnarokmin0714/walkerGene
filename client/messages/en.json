@@ -88,7 +88,7 @@
     "lines": "{count, number} lines of code",
     "commits": "{count, number} commits",
     "tests": "{count, number} automated tests",
-    "releases": "{count, number} releases, latest {latest}",
+    "releases": "{count, plural, one {# release} other {# releases}}, latest {latest}",
     "accession": "Accession no.",
     "details": "Look closer",
     "try": "Try it right here",
@@ -247,7 +247,13 @@
       "spin": "Camera spin",
       "tilt": "Camera height",
       "links": "Links",
-      "spikes": "Points on the star"
+      "spikes": "Points on the star",
+      "petals": "Petals",
+      "probes": "Numbered tags",
+      "walkers": "Travellers per lane",
+      "lead": "Head start",
+      "edge": "True edge, % a day",
+      "robots": "Robots per lane"
     }
   },
   "footer": {

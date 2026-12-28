@@ -1,9 +1,10 @@
 import {
-  AppWindow, BatteryCharging, BellRing, CircleGauge, Database, GitBranch, Grid3x3, Hash, Keyboard, LayoutDashboard,
-  LayoutGrid, ListChecks, RectangleEllipsis, Spade, Split, SquareTerminal, Workflow,
+  AppWindow, BatteryCharging, BellRing, Bot, CircleGauge, Database, Gauge, GitBranch, Grid3x3, Hash, Keyboard,
+  LayoutDashboard, LayoutGrid, ListChecks, RectangleEllipsis, Spade, Split, SquareTerminal, Workflow,
 } from 'lucide-react'
 import { AlertStack } from '@/effects/alert-stack'
 import { AppWipe } from '@/effects/app-wipe'
+import { ArcGauge } from '@/effects/arc-gauge'
 import { BranchGraph } from '@/effects/branch-graph'
 import { CardLinks } from '@/effects/card-links'
 import { ChargeBar } from '@/effects/charge-bar'
@@ -14,6 +15,7 @@ import { LedSign } from '@/effects/led-sign'
 import { LiveTiles } from '@/effects/live-tiles'
 import { PixelNumber } from '@/effects/pixel-number'
 import { QuerySteps } from '@/effects/query-steps'
+import { RobotParade } from '@/effects/robot-parade'
 import { RollingNumber } from '@/effects/rolling-number'
 import { SignalGrid } from '@/effects/signal-grid'
 import { TaskRouter } from '@/effects/task-router'
@@ -25,7 +27,7 @@ import { monthDay } from '@/lib/date'
 import { whole } from '@/lib/number'
 import { define, PAPER, SPEED, type Displays } from './define'
 import {
-  ANSWER, CARDS, CODE, COMMITS, NEWS, QUESTION, STEPS, TARGETS, TASKS, TYPES,
+  ANSWER, CARDS, CODE, COMMITS, LANGUAGES, NEWS, QUESTION, RUST_SHARE, STEPS, TARGETS, TASKS, TESTED, TYPES,
 } from './samples/site'
 
 /** 充能條的四條：各充到進度的幾成 */
@@ -192,5 +194,24 @@ export const PARTS = {
     params: ({ seed, speed }, { terminalFarm: { captions } }) => ({
       seed, lines: CODE, speed, states: [captions.write, captions.test, captions.done] as const,
     }),
+  }),
+  arcGauge: define({
+    icon: Gauge,
+    Effect: ArcGauge,
+    seed: 5,
+    sliders: [SPEED],
+    params: ({ seed, speed }, { arcGauge: { captions: { label, rest } } }) => ({
+      seed, speed, value: RUST_SHARE, label, sides: ['Rust', rest] as const, rows: LANGUAGES,
+    }),
+  }),
+  robotParade: define({
+    icon: Bot,
+    Effect: RobotParade,
+    seed: 5,
+    sliders: [
+      { key: 'robots', min: 1, max: 14, step: 1, initial: 10 },
+      SPEED,
+    ],
+    params: ({ seed, robots, speed }) => ({ seed, lanes: TESTED, robots, speed }),
   }),
 } satisfies Displays

@@ -1,20 +1,28 @@
 import {
-  AudioWaveform, ChartNoAxesColumn, CloudLightning, Cylinder, Footprints, Funnel, Magnet, Mountain, Network, Route,
-  Signpost, Umbrella, Zap,
+  AudioWaveform, ChartNoAxesColumn, CloudLightning, Copy, Cylinder, Filter, Footprints, Funnel, Link2, Magnet,
+  Mountain, Network, Route, Scaling, ScanSearch, Sigma, Signpost, Trophy, Umbrella, Waypoints, Zap,
 } from 'lucide-react'
 import { BanditLanes } from '@/effects/bandit-lanes'
 import { CapitalTree } from '@/effects/capital-tree'
 import { CrowdLattice } from '@/effects/crowd-lattice'
 import { DropHistogram } from '@/effects/drop-histogram'
+import { EdgeChains } from '@/effects/edge-chains'
 import { FitSurface } from '@/effects/fit-surface'
 import { FlowBuckets } from '@/effects/flow-buckets'
+import { ForecastRace } from '@/effects/forecast-race'
+import { FormulaTree } from '@/effects/formula-tree'
 import { GhostPaths } from '@/effects/ghost-paths'
+import { HonestBand } from '@/effects/honest-band'
 import { JumpFinder } from '@/effects/jump-finder'
+import { LeadRing } from '@/effects/lead-ring'
+import { LookAlikes } from '@/effects/look-alikes'
 import { NoiseSpectrum } from '@/effects/noise-spectrum'
 import { ParticleFilter } from '@/effects/particle-filter'
 import { PosteriorFan } from '@/effects/posterior-fan'
 import { RandomWalker } from '@/effects/random-walker'
+import { SignalSieve } from '@/effects/signal-sieve'
 import { TailCloud } from '@/effects/tail-cloud'
+import { WaveletMap } from '@/effects/wavelet-map'
 import { whole } from '@/lib/number'
 import { define, SPEED, type Displays } from './define'
 
@@ -170,5 +178,102 @@ export const MODELS = {
       { key: 'speed', min: 0, max: 8, step: 0.1, initial: 1 },
     ],
     params: ({ seed, ghosts, speed }) => ({ seed, ghosts, speed }),
+  }),
+  waveletMap: define({
+    icon: ScanSearch,
+    Effect: WaveletMap,
+    seed: 9,
+    sliders: [
+      { key: 'noise', min: 0.1, max: 1, step: 0.05, initial: 0.45, rebuild: true },
+      SPEED,
+    ],
+    params: ({ seed, noise, speed }, { waveletMap: { captions } }) => ({
+      seed, noise, speed, labels: captions,
+    }),
+  }),
+  lookAlikes: define({
+    icon: Copy,
+    Effect: LookAlikes,
+    seed: 9,
+    sliders: [
+      { key: 'count', min: 3, max: 16, step: 1, initial: 8, rebuild: true },
+      SPEED,
+    ],
+    params: ({ seed, count, speed }, { lookAlikes: { captions } }) => ({
+      seed, count, speed, labels: captions,
+    }),
+  }),
+  signalSieve: define({
+    icon: Filter,
+    Effect: SignalSieve,
+    seed: 9,
+    sliders: [
+      { key: 'gain', min: 1, max: 6, step: 0.1, initial: 3.5, rebuild: true },
+      SPEED,
+    ],
+    params: ({ seed, gain, speed }, { signalSieve: { captions } }) => ({
+      seed, gain, speed, labels: captions,
+    }),
+  }),
+  formulaTree: define({
+    icon: Sigma,
+    Effect: FormulaTree,
+    seed: 9,
+    sliders: [
+      { key: 'link', min: 0, max: 0.6, step: 0.05, initial: 0.25, rebuild: true },
+      SPEED,
+    ],
+    params: ({ seed, link, speed }, { formulaTree: { captions } }) => ({
+      seed, link, speed, labels: captions,
+    }),
+  }),
+  leadRing: define({
+    icon: Waypoints,
+    Effect: LeadRing,
+    seed: 9,
+    sliders: [
+      { key: 'link', min: 0, max: 0.9, step: 0.05, initial: 0.45, rebuild: true },
+      { key: 'lead', min: 0, max: 0.6, step: 0.05, initial: 0, rebuild: true },
+      SPEED,
+    ],
+    params: ({ seed, link, lead, speed }, { leadRing: { captions } }) => ({
+      seed, link, lead, speed, labels: captions,
+    }),
+  }),
+  forecastRace: define({
+    icon: Trophy,
+    Effect: ForecastRace,
+    seed: 9,
+    sliders: [
+      { key: 'lean', min: 0, max: 1, step: 0.05, initial: 0, rebuild: true },
+      SPEED,
+    ],
+    params: ({ seed, lean, speed }, { forecastRace: { captions: { title, miss, same, mean, trend, drift } } }) => ({
+      seed, lean, speed, labels: { title, miss, methods: [same, mean, trend, drift] as const },
+    }),
+  }),
+  honestBand: define({
+    icon: Scaling,
+    Effect: HonestBand,
+    seed: 9,
+    sliders: [
+      { key: 'level', min: 0.5, max: 0.98, step: 0.01, initial: 0.9, rebuild: true },
+      SPEED,
+    ],
+    params: ({ seed, level, speed }, { honestBand: { captions } }) => ({
+      seed, level, speed, labels: captions,
+    }),
+  }),
+  edgeChains: define({
+    icon: Link2,
+    Effect: EdgeChains,
+    seed: 9,
+    sliders: [
+      { key: 'edge', min: -0.3, max: 0.5, step: 0.02, initial: 0.1, rebuild: true },
+      SPEED,
+    ],
+    params: ({ seed, edge, speed }, { edgeChains: { captions } }) => ({
+      seed, edge, speed, labels: captions,
+    }),
   }),
 } satisfies Displays

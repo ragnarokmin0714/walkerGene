@@ -247,7 +247,13 @@
       "spin": "鏡頭轉速",
       "tilt": "鏡頭高低",
       "links": "連線數",
-      "spikes": "尖角數"
+      "spikes": "尖角數",
+      "petals": "花瓣數",
+      "probes": "編號數",
+      "walkers": "一條路最多幾人",
+      "lead": "帶頭的程度",
+      "edge": "真正的優勢（每天 %）",
+      "robots": "一條路最多幾個"
     }
   },
   "footer": {

@@ -3,23 +3,26 @@ export const EXHIBIT_GROUPS = {
   forms: [
     'orbitGlobe', 'metaballs', 'neuralSphere', 'strandSwarm', 'satelliteShell', 'flowLines', 'twistStrands',
     'lineFigures', 'compassStar', 'contourCloud', 'sparkFlight', 'inkSmoke', 'echoLines', 'pinchRibbon', 'phaseFan',
+    'fiberBloom', 'orbitNebula', 'paperWheel', 'driftDashes',
   ],
   models: [
     'posteriorFan', 'particleFilter', 'jumpFinder', 'crowdLattice', 'fitSurface', 'noiseSpectrum', 'tailCloud',
-    'banditLanes', 'flowBuckets', 'capitalTree', 'randomWalker', 'dropHistogram', 'ghostPaths',
+    'banditLanes', 'flowBuckets', 'capitalTree', 'randomWalker', 'dropHistogram', 'ghostPaths', 'waveletMap', 'lookAlikes',
+    'signalSieve', 'formulaTree', 'leadRing', 'forecastRace', 'honestBand', 'edgeChains',
   ],
   charts: [
     'glowArea', 'candles', 'treeMap', 'followRibbon', 'tideGauge', 'rankTable', 'depthWalls', 'priceLadder',
     'mirrorFlow', 'shareBars', 'runSteps', 'yieldCurve', 'lagBars', 'linkMatrix', 'priceGrid', 'heatField',
+    'waterLine', 'peakBars', 'sampleTraces',
   ],
   parts: [
     'typewriter', 'rollingNumber', 'pixelNumber', 'ledSign', 'alertStack', 'chargeBar', 'signalGrid', 'tickDial',
     'liveTiles', 'cardLinks', 'appWipe', 'querySteps', 'taskRouter', 'classDiagram', 'branchGraph', 'deployOrder',
-    'terminalFarm',
+    'terminalFarm', 'arcGauge', 'robotParade',
   ],
   gauges: [
     'housePlan', 'houseModel', 'signalScope', 'twoClocks', 'hexRadar', 'wireRing', 'palmScan', 'aerialScan',
-    'orbitTrack', 'fileGraph',
+    'orbitTrack', 'fileGraph', 'halftoneDiff',
   ],
 } as const
 

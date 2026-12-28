@@ -70,6 +70,27 @@
     "name": "Phase fan",
     "text": "A fan opening from a single point on the left. A bright band sways through the middle while four dots drift inside."
   },
+  "fiberBloom": {
+    "name": "Fibre bloom",
+    "text": "Thousands of red fibres grow from a line shaped like petals, now opening into a full flower, now shrinking to a jet that sprays left and right. The dial around it marks ten bearings, and thin wires tie the numbers back to the bloom."
+  },
+  "orbitNebula": {
+    "name": "Orbit nebula",
+    "text": "Gold, blue and red dust gathers in three layers of clumps and sways with the whole cloud. The white lines are the paths of small lights flying around it, each tilted its own way."
+  },
+  "paperWheel": {
+    "name": "Paper wheel",
+    "text": "A very large wheel turns slowly, its rim covered in print and its middle a tangle of thin lines. Small red travellers with staffs walk outwards along the spokes. The print is this museum’s own code."
+  },
+  "driftDashes": {
+    "name": "Drifting dashes",
+    "text": "Hundreds of short dashes are pushed about by an unseen wind, settle back onto the ruled lines, then return to where they began. The names below show which step it is on.",
+    "captions": {
+      "drift": "Drift",
+      "sort": "Line up",
+      "back": "Go back"
+    }
+  },
   "posteriorFan": {
     "name": "Forecast fan",
     "text": "White dots are measurements, and the blue line is the likeliest path through them. Past “now” there is nothing to go on, so the possible range opens like a fan. The data is simulated.",
@@ -201,6 +222,88 @@
     "name": "Parallel paths",
     "text": "The faint lines are dozens of other ways it could have gone. The four bright ones are this attempt, which starts over whenever it reaches the end."
   },
+  "waveletMap": {
+    "name": "Wavelet map",
+    "text": "One line seen through magnifiers of many sizes. Quick ripples show at the top of the map and slow swells at the bottom, brighter where they are strong. Ripples too small to matter are taken out as noise, which leaves the clean line. The data is simulated.",
+    "captions": {
+      "price": "Grey: raw  Bright: cleaned",
+      "map": "Fast at the top, slow at the bottom",
+      "verdict": "{share} of the movement was noise"
+    }
+  },
+  "lookAlikes": {
+    "name": "Look-alikes",
+    "text": "The latest stretch is compared with every earlier one, and the closest shapes are laid on top of it. On the right is where each of them went next: a similar past does not mean a similar future. The data is simulated.",
+    "captions": {
+      "recent": "The latest stretch",
+      "next": "What came next",
+      "profile": "Distance to every earlier stretch; lower is closer",
+      "verdict": "{up} of the {count} closest went up"
+    }
+  },
+  "signalSieve": {
+    "name": "Signal sieve",
+    "text": "Test hundreds of ideas at once and a few will look good even if none of them work. Each orange one seems real on its own but is often just lucky. The more you test, the stricter you have to be; what survives the sieve is green. The upper group is all false, and the lower one hides a few that are real. The data is simulated.",
+    "captions": {
+      "empty": "None of these work",
+      "mixed": "A few of these are real",
+      "kept": "{count} kept",
+      "lucky": "Unsifted, {count} more would pass"
+    }
+  },
+  "formulaTree": {
+    "name": "Formula tree",
+    "text": "Random formulas are crossed and mutated, and each generation keeps the more accurate ones. Amber is the score on the practice data, red on data they have never seen: the wider the gap, the more they have simply learnt the answers by heart. The data is simulated.",
+    "captions": {
+      "title": "Best formula of generation {turn}",
+      "score": "How well it predicts",
+      "tuned": "Practised",
+      "fresh": "Never seen"
+    }
+  },
+  "leadRing": {
+    "name": "Who moves first",
+    "text": "Eight things rise and fall together and look closely tied. Ask of each pair whether one moving today makes the other move tomorrow, and nearly every answer is no. Raise “Head start” to make a green arrow appear. The data is simulated.",
+    "captions": {
+      "title": "Who leads whom",
+      "progress": "{tested} / {total} pairs",
+      "found": "{count} real leaders",
+      "gold": "Gold: same-day moves",
+      "day": "d"
+    }
+  },
+  "forecastRace": {
+    "name": "Forecast race",
+    "text": "Four ways of guessing sit the same exam: same as today, the recent average, follow the trend, and keep the drift since the start. When there is no trend, the laziest one often wins. The data is simulated.",
+    "captions": {
+      "title": "Four ways to guess",
+      "miss": "Average miss over {count} tests",
+      "same": "Same as today",
+      "mean": "Recent average",
+      "trend": "Follow the trend",
+      "drift": "Keep drifting"
+    }
+  },
+  "honestBand": {
+    "name": "Honest band",
+    "text": "Instead of one number, it only says “somewhere in here”. The band comes from how far off the last hundred or so guesses were, so it widens when things get rough. In the long run, a promise of 90% really is close to 90%. The data is simulated.",
+    "captions": {
+      "title": "Where tomorrow will land",
+      "inside": "Landed inside so far",
+      "misses": "{count} misses",
+      "target": "Promised {level}"
+    }
+  },
+  "edgeChains": {
+    "name": "Four chains",
+    "text": "Does this strategy really have an edge? The amber stretch was tuned over and over, so of course it looks good; the red days came afterwards, and only they count. Four chains look at the red part alone and wander among the possible answers, piling up where they stay longest. The more of the hill that lies right of zero, the likelier it is to be skill. The data is simulated.",
+    "captions": {
+      "money": "Total  Amber: tuned  Red: afterwards",
+      "chains": "Answers the chains visited",
+      "none": "No edge",
+      "some": "Edge {share}"
+    }
+  },
   "glowArea": {
     "name": "Glowing trend",
     "text": "Green is the running total of wins and losses, with a head that pulses. Yellow is the recent win rate; the dashed line is the rate needed to break even. The numbers are simulated."
@@ -305,6 +408,28 @@
   "heatField": {
     "name": "Heat field",
     "text": "A few sources of heat pulse on a grid, each at its own pace, turning nearby cells from blue to yellow while a line makes its way from top left to bottom right."
+  },
+  "waterLine": {
+    "name": "High-water line",
+    "text": "Wins and losses add up and move like a water level: the dashed line is zero, with gains above and losses below. The two numbers underneath are the highest point reached and the largest fall from a high. The numbers are simulated.",
+    "captions": {
+      "title": "Running total",
+      "high": "Highest",
+      "drop": "Largest fall"
+    }
+  },
+  "peakBars": {
+    "name": "Peak bars",
+    "text": "Each bar is the loudness of one band of sound, and the small cap holds the peak for a moment before it falls. The sound is simulated; no microphone is used."
+  },
+  "sampleTraces": {
+    "name": "Hand-drawn traces",
+    "text": "Like a pen keeping a record on paper: it moves to the right, black is what it has just drawn, and the faint part is left from the last round. A slight smear trails behind the tip, and the line shakes with the hand.",
+    "captions": {
+      "pulse": "Pulse",
+      "breath": "Breath",
+      "step": "Steps"
+    }
   },
   "typewriter": {
     "name": "Typewriter",
@@ -415,6 +540,18 @@
       "done": "done"
     }
   },
+  "arcGauge": {
+    "name": "Half-round gauge",
+    "text": "Two arcs make up a half circle, and the number in the middle is the share of the left one. What it measures here: how much of the code in the museum’s seven projects is written in Rust.",
+    "captions": {
+      "label": "written in Rust",
+      "rest": "Other"
+    }
+  },
+  "robotParade": {
+    "name": "Robot parade",
+    "text": "Rows of small robots march along, and the farther they get, the bigger the number. The four lanes are the museum’s projects with the most tests; the first of them goes all the way."
+  },
   "housePlan": {
     "name": "Automatic drafting",
     "text": "The cursor draws a two-storey house on its own: walls, doors and windows first, then the dimensions, then six finished sheets."
@@ -462,6 +599,15 @@
     "text": "Over a thousand dots stand for files, gathered by folder, with lines between the related ones. Every few seconds the camera moves in on one folder. The folders are this museum’s own; the dots and lines are random.",
     "captions": {
       "zoom": "ZOOM"
+    }
+  },
+  "halftoneDiff": {
+    "name": "Halftone difference",
+    "text": "Two pictures printed in dots that look the same at first. The bars below measure the gap column by column: wherever the right one has been quietly changed, a black peak shoots up.",
+    "captions": {
+      "left": "Original",
+      "right": "Reprint",
+      "diff": "Gap in each column"
     }
   }
 }
