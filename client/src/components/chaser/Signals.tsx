@@ -17,7 +17,7 @@ export function SignalSphere() {
 /** 往上跑的 0 和 1，拼成一段一段的 CHA 與 SER */
 export function SignalStream() {
   return (
-    <div aria-hidden="true" className="mt-2.5 h-[300px] overflow-hidden px-5" data-decorative>
+    <div aria-hidden="true" className="chaser-column mt-2.5 h-[300px] overflow-hidden px-5" data-decorative>
       <div
         className="chaser-tech chaser-tech-bold chaser-stream text-center text-(--signal)"
         style={{ '--rows': SIGNAL.length } as React.CSSProperties}

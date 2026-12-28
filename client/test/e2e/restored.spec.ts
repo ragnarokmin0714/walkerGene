@@ -1,6 +1,7 @@
 import { AGENTS } from '../../src/content/chaser'
 import { SITE_PHOTOS, SLIDES } from '../../src/content/personal-site'
 import { PHOTOS } from '../../src/content/photos'
+import { SECRET_CODE } from '../../src/lib/secret-code'
 import { LIGHT_THEMES, THEMES } from '../../src/lib/themes'
 import { expect, overflow, test } from './fixtures'
 
@@ -77,6 +78,77 @@ test.describe('Chaser', () => {
       await expect(page.getByRole('img', { name: `特務 ${code} 的畫像` }).filter({ visible: true })).toHaveCount(1)
       await expect(page.locator('dl').filter({ visible: true })).toContainText(duty['zh-TW'])
     }
+  })
+
+  test('特務過一會兒給密碼；按對了出現優惠券，五秒後自己銷毀', async ({ page }) => {
+    await page.clock.install()
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto(CHASER)
+
+    const bubble = page.getByRole('button', { name: '輸入密碼' })
+    const coupon = page.getByRole('dialog', { name: '優惠券序號' })
+
+    await expect(bubble).toBeHidden()
+    // 網頁還在載入程式時撥時鐘沒有用，所以多撥幾次
+    await expect(async () => {
+      await page.clock.runFor(5000)
+      await expect(bubble).toBeVisible({ timeout: 300 })
+    }).toPass({ timeout: 10_000 })
+
+    // 前面多按幾個不相干的鍵也沒關係
+    for (const key of ['x', 'ArrowUp', ...SECRET_CODE]) await page.keyboard.press(key)
+    await expect(coupon).toContainText('5.00')
+    await page.clock.runFor(1300 + 5000)
+    await expect(coupon).toContainText('0.00')
+    await expect(coupon.locator('[data-burnt]')).toHaveCount(1)
+    await page.clock.runFor(600)
+    await expect(coupon).toHaveCount(0)
+
+    await bubble.click()
+    await expect(coupon).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(coupon).toHaveCount(0)
+  })
+
+  test('對話視窗只認得打招呼', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto(CHASER)
+
+    const messages = page.locator('.chaser-chat-body li')
+    const input = page.getByRole('textbox', { name: '寫給 CHASER 的訊息' })
+
+    await page.getByRole('button', { name: '對話視窗' }).click()
+    for (const [text, answer] of [['有手錶嗎', '抱歉'], ['你好啊', '你好，歡迎來到CHASER']]) {
+      await input.fill(text)
+      await input.press('Enter')
+      await expect(messages.last()).toContainText(answer)
+    }
+    await expect(messages).toHaveCount(5)
+  })
+
+  test('會員登入的欄位全部停用，按 Esc 或取消離開', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto(CHASER)
+
+    const door = page.getByRole('dialog', { name: '會員登入' })
+
+    await page.getByRole('button', { name: '會員', exact: true }).click()
+    await expect(door.locator('canvas')).toHaveAttribute('data-state', 'ready')
+    for (const field of await door.locator('input').all()) await expect(field).toBeDisabled()
+    await expect(door.getByRole('button', { name: '登入' })).toBeDisabled()
+    await door.getByRole('button', { name: '取消' }).click()
+    await expect(door).toHaveCount(0)
+  })
+
+  test('購物車指到才展開', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto(CHASER)
+
+    const empty = page.getByText('購物車現在是空的唷！快去商城看看吧！')
+
+    await expect(empty).toBeHidden()
+    await page.getByRole('button', { name: '購物車' }).hover()
+    await expect(empty).toBeVisible()
   })
 })
 

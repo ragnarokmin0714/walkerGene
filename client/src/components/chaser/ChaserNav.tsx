@@ -6,6 +6,7 @@ import { useState } from 'react'
 import { Drawing } from '@/components/media/Drawing'
 import { asset } from '@/lib/base-path'
 import { cn } from '@/lib/utils'
+import { MemberDoor } from './MemberDoor'
 
 /** 選單上的四個項目；英文小字兩種語言都一樣 */
 const ITEMS = [
@@ -45,19 +46,25 @@ function NavItem({ id, icon, caption }: Item) {
   )
 }
 
-/** 會員與購物車；購物車裡什麼都沒有 */
-function NavIcons() {
+/** 會員登入與購物車；購物車裡什麼都沒有 */
+function NavIcons({ onMember }: { onMember: () => void }) {
   const t = useTranslations('chaser')
 
   return (
     <li className="ml-auto flex items-center max-[768px]:ml-0 max-[768px]:pb-5">
-      <span className="chaser-item p-2.5" title={t('member')}>
-        <HatGlasses aria-hidden="true" className="size-[26px]" />
-        <span className="sr-only">{t('member')}</span>
+      <span className="chaser-item">
+        <button aria-label={t('member')} className="block cursor-pointer p-2.5" type="button" onClick={onMember}>
+          <HatGlasses aria-hidden="true" className="size-[26px]" />
+        </button>
       </span>
-      <span className="chaser-item p-2.5" title={t('cart')}>
-        <ShoppingCart aria-hidden="true" className="size-6" fill="currentColor" />
-        <span className="sr-only">{t('cart')}</span>
+      <span className="chaser-item">
+        <button aria-describedby="chaser-cart" aria-label={t('cart')} className="block cursor-pointer p-2.5" type="button">
+          <ShoppingCart aria-hidden="true" className="size-6" fill="currentColor" />
+        </button>
+        <span className="chaser-cart">
+          <span className="block px-7 py-2.5 leading-[1.5]" id="chaser-cart">{t('emptyCart')}</span>
+          <span className="chaser-checkout" title={t('closed')}>{t('checkout')}</span>
+        </span>
         <span
           aria-hidden="true"
           className="absolute top-1 right-1 grid size-5 place-items-center rounded-full bg-(--gold) text-sm leading-none text-black shadow-[0_0_3px_rgb(255_255_255/80%)]"
@@ -73,6 +80,7 @@ function NavIcons() {
 export function ChaserNav() {
   const t = useTranslations('chaser')
   const [open, setOpen] = useState(false)
+  const [door, setDoor] = useState(false)
 
   return (
     <nav
@@ -108,8 +116,9 @@ export function ChaserNav() {
           />
         </li>
         {ITEMS.map((item) => <NavItem key={item.id} {...item} />)}
-        <NavIcons />
+        <NavIcons onMember={() => setDoor(true)} />
       </ul>
+      {door && <MemberDoor onClose={() => setDoor(false)} />}
     </nav>
   )
 }

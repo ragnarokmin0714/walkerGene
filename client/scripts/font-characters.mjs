@@ -50,7 +50,8 @@ export const FONT_SETS = {
   chaserMenu: {
     family: 'Chaser',
     weight: 700,
-    texts: ({ chaser }) => [...pick(chaser.nav, /./), chaser.closed],
+    texts: ({ chaser: { nav, coupon, closed, emptyCart, checkout, door } }) =>
+      [...pick({ nav, coupon }, /./), closed, emptyCart, checkout, door.title],
   },
 }
 

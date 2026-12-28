@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from 'next-intl'
 import { getLocale, getMessages, getTranslations } from 'next-intl/server'
 import { AgentCards, AgentDesk } from '@/components/chaser/AgentDesk'
 import { ChaserNav } from '@/components/chaser/ChaserNav'
+import { Handler } from '@/components/chaser/Handler'
 import { IntroProvider } from '@/components/chaser/intro'
 import { IntroSwitch } from '@/components/chaser/IntroSwitch'
 import { PalmIntro } from '@/components/chaser/PalmIntro'
@@ -18,6 +19,7 @@ import { pageMetadata } from '@/lib/page-metadata'
 import { cn } from '@/lib/utils'
 import type { Metadata } from 'next'
 import './chaser.css'
+import './handler.css'
 import './scan.css'
 
 /** 取代原版的 BankGothic */
@@ -106,6 +108,7 @@ export default async function ChaserPage() {
             </div>
             <PalmIntro font={tech.style.fontFamily} />
           </div>
+          <Handler />
         </main>
         <RestorationFooter />
       </IntroProvider>

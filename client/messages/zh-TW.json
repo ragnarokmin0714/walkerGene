@@ -129,7 +129,33 @@
     "history": "英國軍情六處，又稱為 MI6。1930－1940 年代，在納粹德國侵略歐洲時，它在歐洲、南美洲以及亞洲的部分區域從事諜報任務。其中隸屬於 MI6、負責研發特務工具的單位 CHASER，因為發明了不實用的工具「箱神」而遭到組織放逐。CHASER 離開 MI6 後漂流到了東亞，為了謀生，他們在地下繼續研發特務工具，並且在黑市裡販售。",
     "agent": "特務 {code}",
     "portrait": "特務 {code} 的畫像",
-    "redacted": "已塗銷"
+    "redacted": "已塗銷",
+    "bot": {
+      "label": "Chaser 客服",
+      "avatar": "叫一下特務",
+      "hello": "你好，歡迎來到CHASER。",
+      "puzzled": "抱歉，CHASER不太了解您的意思，可以請您換個說法嗎？",
+      "code": "輸入密碼：上上下下左右左右 B A",
+      "dismiss": "關掉泡泡",
+      "window": "對話視窗",
+      "write": "寫給 CHASER 的訊息",
+      "send": "送出"
+    },
+    "emptyCart": "購物車現在是空的唷！快去商城看看吧！",
+    "checkout": "結帳",
+    "coupon": {
+      "title": "優惠券序號",
+      "offer": "=== 優惠 9 折 ===",
+      "countdown": "此訊息將在 <seconds></seconds> 秒後銷毀"
+    },
+    "door": {
+      "title": "會員登入",
+      "email": "電子郵件",
+      "password": "密碼",
+      "cancel": "取消",
+      "enter": "登入",
+      "closed": "店已經歇業，不收會員了。"
+    }
   },
   "data": {
     "title": "數據室",

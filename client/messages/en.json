@@ -129,7 +129,33 @@
     "history": "Britain’s Military Intelligence, Section 6, also called MI6. In the 1930s and 1940s, while Nazi Germany was invading Europe, it ran spy missions in Europe, South America and parts of Asia. CHASER, the unit of MI6 that developed its gadgets, was cast out for inventing something nobody could use: the “Box God”. After leaving MI6 it drifted to East Asia and, to make a living, went on developing spy tools underground and selling them on the black market.",
     "agent": "Agent {code}",
     "portrait": "Portrait of agent {code}",
-    "redacted": "Redacted"
+    "redacted": "Redacted",
+    "bot": {
+      "label": "Chaser help desk",
+      "avatar": "Call the agent",
+      "hello": "Hello, welcome to CHASER.",
+      "puzzled": "Sorry, CHASER does not quite follow. Could you put it another way?",
+      "code": "Enter the code: up up down down left right left right B A",
+      "dismiss": "Close the bubble",
+      "window": "Chat window",
+      "write": "Your message to CHASER",
+      "send": "Send"
+    },
+    "emptyCart": "Your cart is empty. Go and have a look in the shop!",
+    "checkout": "CHECK OUT",
+    "coupon": {
+      "title": "Coupon code",
+      "offer": "=== 10% off ===",
+      "countdown": "This message will self-destruct in <seconds></seconds> seconds"
+    },
+    "door": {
+      "title": "Member login",
+      "email": "E-mail",
+      "password": "Password",
+      "cancel": "Cancel",
+      "enter": "Log in",
+      "closed": "The shop has closed and takes no members."
+    }
   },
   "data": {
     "title": "Data room",

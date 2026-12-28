@@ -238,9 +238,15 @@
   }
 }
 
+/* 訊號和球一起出現：先往兩邊拉開，再往下張開 */
+.chaser-column {
+  animation: chaser-uncover 1s ease-in-out;
+}
+
 /* 開場還在播的時候先等著，播完或跳過才張開；換一個動畫名稱才會從頭播 */
-.chaser-frame:has(> .chaser-scan) .chaser-sphere > span {
-  animation: chaser-unfold-late 1s ease-in-out 8.5s backwards;
+.chaser-frame:has(> .chaser-scan) {
+  & .chaser-sphere > span { animation: chaser-unfold-late 1s ease-in-out 8.5s backwards; }
+  & .chaser-column { animation: chaser-uncover-late 1s ease-in-out 8.5s backwards; }
 }
 
 @media (width <= 1400px) {
@@ -274,6 +280,18 @@
   0% { opacity: 0.1; width: 0; height: 20%; }
   25% { opacity: 1; width: 100%; height: 20%; }
   100% { height: 100%; }
+}
+
+@keyframes chaser-uncover {
+  0% { opacity: 0.1; clip-path: inset(0 50% 80%); }
+  25% { opacity: 1; clip-path: inset(0 0 80%); }
+  100% { clip-path: inset(0); }
+}
+
+@keyframes chaser-uncover-late {
+  0% { opacity: 0.1; clip-path: inset(0 50% 80%); }
+  25% { opacity: 1; clip-path: inset(0 0 80%); }
+  100% { clip-path: inset(0); }
 }
 
 @keyframes chaser-rise {
