@@ -320,7 +320,10 @@
       "robots": "Robots per lane",
       "reach": "How far the upper gate is",
       "pass": "Score needed",
-      "bulk": "How common big trades are"
+      "bulk": "How common big trades are",
+      "fee": "Cost per trade, %",
+      "keep": "Notes kept",
+      "surprise": "How often big news comes"
     }
   },
   "footer": {

@@ -9,16 +9,17 @@ export const EXHIBIT_GROUPS = {
     'posteriorFan', 'particleFilter', 'jumpFinder', 'crowdLattice', 'fitSurface', 'noiseSpectrum', 'tailCloud',
     'banditLanes', 'flowBuckets', 'capitalTree', 'randomWalker', 'dropHistogram', 'ghostPaths', 'waveletMap', 'lookAlikes',
     'signalSieve', 'formulaTree', 'leadRing', 'forecastRace', 'honestBand', 'edgeChains', 'exitGates', 'payoffMatrix',
+    'pairSweep', 'newsBend',
   ],
   charts: [
     'glowArea', 'candles', 'treeMap', 'followRibbon', 'tideGauge', 'rankTable', 'depthWalls', 'priceLadder',
     'mirrorFlow', 'shareBars', 'runSteps', 'yieldCurve', 'lagBars', 'linkMatrix', 'priceGrid', 'heatField',
-    'waterLine', 'peakBars', 'sampleTraces', 'scoreLadder', 'bubbleTape', 'blockStream',
+    'waterLine', 'peakBars', 'sampleTraces', 'scoreLadder', 'bubbleTape', 'blockStream', 'minuteWall', 'bookHeat', 'longShort',
   ],
   parts: [
     'typewriter', 'rollingNumber', 'pixelNumber', 'ledSign', 'alertStack', 'chargeBar', 'signalGrid', 'tickDial',
     'liveTiles', 'cardLinks', 'appWipe', 'querySteps', 'taskRouter', 'classDiagram', 'branchGraph', 'deployOrder',
-    'terminalFarm', 'arcGauge', 'robotParade',
+    'terminalFarm', 'arcGauge', 'robotParade', 'sortingBowl',
   ],
   gauges: [
     'housePlan', 'houseModel', 'signalScope', 'twoClocks', 'hexRadar', 'wireRing', 'palmScan', 'aerialScan',

@@ -11,6 +11,8 @@ import type { Point } from '../core/types'
 const DESIGN = [640, 640] as const
 const CENTER: Point = [320, 320]
 const RADIUS = 262
+/** 花開滿的時候剛好碰到外面那圈刻度 */
+const REACH = 240
 /** 纖維很多，解析度到這裡就夠細 */
 const MAX_RATIO = 1.5
 /** 打開又縮起來一次幾秒 */
@@ -65,7 +67,7 @@ export default defineSketch<FiberBloomParams>(({ ctx, env, initial, params }) =>
 
       // 大部分的時間停在打開或縮起來，中間很快地變過去
       const open = smooth(clamp(0.5 + 1.1 * Math.sin(time / BREATH * TAU)))
-      const frame: BloomFrame = { time, open, petals: Math.round(petals), reach: 330 }
+      const frame: BloomFrame = { time, open, petals: Math.round(petals), reach: REACH }
       const [left, top] = [(DESIGN[0] - width) / 2, (DESIGN[1] - height) / 2]
 
       ctx.globalCompositeOperation = 'lighter'

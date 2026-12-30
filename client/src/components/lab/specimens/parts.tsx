@@ -1,6 +1,6 @@
 import {
   AppWindow, BatteryCharging, BellRing, Bot, CircleGauge, Database, Gauge, GitBranch, Grid3x3, Hash, Keyboard,
-  LayoutDashboard, LayoutGrid, ListChecks, RectangleEllipsis, Spade, Split, SquareTerminal, Workflow,
+  LayoutDashboard, LayoutGrid, ListChecks, RectangleEllipsis, Soup, Spade, Split, SquareTerminal, Workflow,
 } from 'lucide-react'
 import { AlertStack } from '@/effects/alert-stack'
 import { AppWipe } from '@/effects/app-wipe'
@@ -18,6 +18,7 @@ import { QuerySteps } from '@/effects/query-steps'
 import { RobotParade } from '@/effects/robot-parade'
 import { RollingNumber } from '@/effects/rolling-number'
 import { SignalGrid } from '@/effects/signal-grid'
+import { SortingBowl } from '@/effects/sorting-bowl'
 import { TaskRouter } from '@/effects/task-router'
 import { TerminalFarm } from '@/effects/terminal-farm'
 import { TickDial } from '@/effects/tick-dial'
@@ -213,5 +214,13 @@ export const PARTS = {
       SPEED,
     ],
     params: ({ seed, robots, speed }) => ({ seed, lanes: TESTED, robots, speed }),
+  }),
+  sortingBowl: define({
+    icon: Soup,
+    Effect: SortingBowl,
+    seed: 5,
+    frame: PAPER,
+    sliders: [{ key: 'keep', min: 1, max: 9, step: 1, initial: 5, rebuild: true }, SPEED],
+    params: ({ seed, keep, speed }, { sortingBowl: { captions } }) => ({ seed, keep, speed, labels: captions }),
   }),
 } satisfies Displays

@@ -1,9 +1,10 @@
 import {
-  Activity, ArrowUpDown, Blocks, BrickWall, Calculator, ChartCandlestick, ChartColumnStacked, ChartLine,
-  ChartNoAxesColumnIncreasing, ChartScatter, ChartSpline, Flame, FlipVertical2, GitCompareArrows, LayoutPanelLeft, ListChecks, ListOrdered,
+  Activity, ArrowUpDown, Blocks, BrickWall, Calculator, CalendarClock, ChartArea, ChartCandlestick, ChartColumnStacked, ChartLine,
+  ChartNoAxesColumnIncreasing, ChartScatter, ChartSpline, Flame, FlipVertical2, GitCompareArrows, Layers2, LayoutPanelLeft, ListChecks, ListOrdered,
   Signature, Spline, Table2, TrendingUpDown, WavesLadder,
 } from 'lucide-react'
 import { BlockStream } from '@/effects/block-stream'
+import { BookHeat } from '@/effects/book-heat'
 import { BubbleTape } from '@/effects/bubble-tape'
 import { Candles } from '@/effects/candles'
 import { fill } from '@/effects/core/text'
@@ -13,6 +14,8 @@ import { GlowArea } from '@/effects/glow-area'
 import { HeatField } from '@/effects/heat-field'
 import { LagBars } from '@/effects/lag-bars'
 import { LinkMatrix } from '@/effects/link-matrix'
+import { LongShort } from '@/effects/long-short'
+import { MinuteWall } from '@/effects/minute-wall'
 import { MirrorFlow } from '@/effects/mirror-flow'
 import { PeakBars } from '@/effects/peak-bars'
 import { PriceGrid } from '@/effects/price-grid'
@@ -255,6 +258,29 @@ export const CHARTS = {
     sliders: [SPEED],
     params: ({ speed }, { blockStream: { captions } }) => ({
       ...BLOCKS, speed, title: fill(captions.title, { size: BLOCK_SIZE }),
+    }),
+  }),
+  minuteWall: define({
+    icon: CalendarClock,
+    Effect: MinuteWall,
+    seed: 9,
+    sliders: [{ key: 'surprise', min: 0, max: 0.2, step: 0.01, initial: 0.05, rebuild: true }, SPEED],
+    params: ({ seed, surprise, speed }, { minuteWall: { captions } }) => ({ seed, jumps: surprise, speed, labels: captions }),
+  }),
+  bookHeat: define({
+    icon: Layers2,
+    Effect: BookHeat,
+    seed: 9,
+    sliders: [{ key: 'walls', min: 1, max: 6, step: 1, initial: 3, rebuild: true }, SPEED],
+    params: ({ seed, walls, speed }, { bookHeat: { captions } }) => ({ seed, walls, speed, labels: captions }),
+  }),
+  longShort: define({
+    icon: ChartArea,
+    Effect: LongShort,
+    seed: 9,
+    sliders: [{ key: 'smoothness', min: 0, max: 1, step: 0.05, initial: 0.6, rebuild: true }, SPEED],
+    params: ({ seed, smoothness, speed }, { longShort: { captions } }) => ({
+      seed, smoothness, speed, names: RANKED.slice(0, 8).map(({ name }) => name), labels: captions,
     }),
   }),
 } satisfies Displays

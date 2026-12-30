@@ -1,6 +1,6 @@
 import {
   AudioWaveform, ChartNoAxesColumn, CloudLightning, Copy, Cylinder, DoorOpen, Filter, Footprints, Funnel, Grid3x3, Link2, Magnet,
-  Mountain, Network, Route, Scaling, ScanSearch, Sigma, Signpost, Trophy, Umbrella, Waypoints, Zap,
+  Mountain, Network, Newspaper, Route, Scaling, ScanSearch, Sigma, Signpost, TableProperties, Trophy, Umbrella, Waypoints, Zap,
 } from 'lucide-react'
 import { BanditLanes } from '@/effects/bandit-lanes'
 import { CapitalTree } from '@/effects/capital-tree'
@@ -17,7 +17,9 @@ import { HonestBand } from '@/effects/honest-band'
 import { JumpFinder } from '@/effects/jump-finder'
 import { LeadRing } from '@/effects/lead-ring'
 import { LookAlikes } from '@/effects/look-alikes'
+import { NewsBend } from '@/effects/news-bend'
 import { NoiseSpectrum } from '@/effects/noise-spectrum'
+import { PairSweep } from '@/effects/pair-sweep'
 import { ParticleFilter } from '@/effects/particle-filter'
 import { PayoffMatrix } from '@/effects/payoff-matrix'
 import { PosteriorFan } from '@/effects/posterior-fan'
@@ -300,5 +302,19 @@ export const MODELS = {
     params: ({ seed, sway, speed }, { payoffMatrix: { captions } }) => ({
       seed, sway, speed, names: RANKED.slice(0, 4).map(({ name }) => name), labels: captions,
     }),
+  }),
+  pairSweep: define({
+    icon: TableProperties,
+    Effect: PairSweep,
+    seed: 9,
+    sliders: [{ key: 'fee', min: 0, max: 1, step: 0.05, initial: 0.1, rebuild: true }, SPEED],
+    params: ({ seed, fee, speed }, { pairSweep: { captions } }) => ({ seed, fee, speed, labels: captions }),
+  }),
+  newsBend: define({
+    icon: Newspaper,
+    Effect: NewsBend,
+    seed: 9,
+    sliders: [{ key: 'spread', min: 0.3, max: 2, step: 0.1, initial: 1 }, SPEED],
+    params: ({ seed, spread, speed }, { newsBend: { captions } }) => ({ seed, spread, speed, labels: captions }),
   }),
 } satisfies Displays

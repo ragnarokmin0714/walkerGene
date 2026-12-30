@@ -34,7 +34,7 @@ void main() {
   float k = fiber.w;
   float a = fiber.x * 6.2831853;
   float lobe = pow(abs(cos(a * petals * .5 + time * .05)), .5);
-  float root = mix(.08, .46, open) * mix(.2, 1., mix(.45 + .55 * lobe, lobe, open)) * (.84 + .28 * fiber.z);
+  float root = mix(.08, .44, open) * mix(mix(.2, .58, open), 1., mix(.45 + .55 * lobe, lobe, open)) * (.84 + .28 * fiber.z);
   float span = mix(.74, .68, open) * (.35 + .9 * fiber.y);
   float bend = (fiber.z - .5) * .5 + .14 * sin(time * .6 + a * 3. + fiber.y * 5.);
   float turn = a + bend * k * k + .05 * sin(k * 9. + fiber.y * 40. + time);
@@ -64,7 +64,7 @@ export const createFibers = (random: Random, count: number): Fiber[] =>
 export function placeOf([turnShare, long, curl]: Fiber, k: number, { time, open, petals }: BloomFrame): Point {
   const a = turnShare * TAU
   const lobe = Math.abs(Math.cos(a * petals * 0.5 + time * 0.05)) ** 0.5
-  const root = mix(0.08, 0.46, open) * mix(0.2, 1, mix(0.45 + 0.55 * lobe, lobe, open)) * (0.84 + 0.28 * curl)
+  const root = mix(0.08, 0.44, open) * mix(mix(0.2, 0.58, open), 1, mix(0.45 + 0.55 * lobe, lobe, open)) * (0.84 + 0.28 * curl)
   const bend = (curl - 0.5) * 0.5 + 0.14 * Math.sin(time * 0.6 + a * 3 + long * 5)
   const turn = a + bend * k * k + 0.05 * Math.sin(k * 9 + long * 40 + time)
   const r = root + mix(0.74, 0.68, open) * (0.35 + 0.9 * long) * k

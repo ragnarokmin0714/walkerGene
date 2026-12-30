@@ -346,6 +346,30 @@
       "note": "A gold flash: that row has just added a bet"
     }
   },
+  "pairSweep": {
+    "name": "Every pair",
+    "text": "Hold while the fast line is above the slow one, otherwise stay out. How many days should each line cover? More than four hundred pairs are really tried, and brighter cells did better. The white frame is the winner. Only the stretch at the bottom right came after it was picked, and it is often less pretty. The prices are simulated.",
+    "captions": {
+      "tested": "{count} pairs tried",
+      "fast": "Fast line, days",
+      "slow": "Slow line, days",
+      "winner": "Winner: {fast} and {slow} days",
+      "practice": "When picked",
+      "later": "Afterwards"
+    }
+  },
+  "newsBend": {
+    "name": "News bends the fan",
+    "text": "A forecast is not one line but seventy-two possible paths. Type one sentence and the whole fan turns: up on good news, down on bad news, and wider too. The white line runs through the middle. The numbers are simulated.",
+    "captions": {
+      "now": "NOW",
+      "note": "NEWS",
+      "calm": "Nothing special today",
+      "good": "Free shipping from tomorrow",
+      "bad": "The factory closes for three days",
+      "guess": "Most likely {value}"
+    }
+  },
   "glowArea": {
     "name": "Glowing trend",
     "text": "Green is the running total of wins and losses, with a head that pulses. Yellow is the recent win rate; the dashed line is the rate needed to break even. The numbers are simulated."
@@ -508,6 +532,35 @@
       "title": "1 BLOCK = {size} COMMITS"
     }
   },
+  "minuteWall": {
+    "name": "Minute wall",
+    "text": "One column is a day, read from midnight at the top to midnight at the bottom. The brighter a cell, the wilder that half hour. Early mornings are usually quiet, but on a big day everything after the news lights up. The line below is the price at the end of each day. The data is simulated.",
+    "captions": {
+      "title": "{count} cells, half an hour each",
+      "scale": "Brighter means wilder",
+      "worst": "Day {day} was the wildest: {move}",
+      "price": "Price"
+    }
+  },
+  "bookHeat": {
+    "name": "Order heat map",
+    "text": "Orders still waiting to be filled queue up at a price. The longer the queue, the brighter it glows, like walls of light. The price usually bounces off a wall and takes a bite out of it. When a wall is eaten up, the price runs through. The numbers are simulated.",
+    "captions": {
+      "scale": "Brighter means a longer queue",
+      "held": "Held",
+      "broken": "Eaten",
+      "queue": "Queue now"
+    }
+  },
+  "longShort": {
+    "name": "Long and short river",
+    "text": "How much is staked on each of eight things. Bets on a rise stack above the black line, bets on a fall below it, and thickness is the share. When a view changes, its stream drifts to the other side. Changing often means more trading, and more fees. The data is simulated.",
+    "captions": {
+      "long": "Betting up",
+      "short": "Betting down",
+      "turnover": "Traded per day: {share}"
+    }
+  },
   "typewriter": {
     "name": "Typewriter",
     "text": "Types one character at a time. Pauses after each passage, then starts the next. Scrolls up when the screen is full."
@@ -628,6 +681,16 @@
   "robotParade": {
     "name": "Robot parade",
     "text": "Rows of small robots march along, and the farther they get, the bigger the number. The four lanes are the museum’s projects with the most tests; the first of them goes all the way."
+  },
+  "sortingBowl": {
+    "name": "Sorting bowl",
+    "text": "More than two hundred notes are poured into a bowl. A little fellow reads them one by one and throws the unwanted ones onto a heap below, until only a few golden ones are left.",
+    "captions": {
+      "poured": "{count} notes",
+      "left": "{count} to go",
+      "kept": "{count} kept",
+      "heap": "{count} thrown out"
+    }
   },
   "housePlan": {
     "name": "Automatic drafting",
