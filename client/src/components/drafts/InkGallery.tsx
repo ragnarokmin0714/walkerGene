@@ -6,8 +6,14 @@ import type { DraftPhoto } from '@/lib/draft-photo'
 import { DraftImage } from './DraftImage'
 import { InkSheet, useInk } from './InkSheet'
 
+interface InkGalleryProps {
+  photos: readonly DraftPhoto[]
+  thumbs: readonly DraftPhoto[]
+  stories: readonly string[]
+}
+
 /** 藝廊：一疊褪成灰色的小照片，抽哪一張，大紙上就從墨裡暈開它 */
-export function InkGallery({ photos, thumbs }: { photos: readonly DraftPhoto[], thumbs: readonly DraftPhoto[] }) {
+export function InkGallery({ photos, thumbs, stories }: InkGalleryProps) {
   const t = useTranslations('drafts.white')
   const box = useRef<HTMLElement>(null)
   const ink = useInk()
@@ -39,7 +45,7 @@ export function InkGallery({ photos, thumbs }: { photos: readonly DraftPhoto[], 
         </ul>
         <p className="white-hint">{t('pickHint')}</p>
       </div>
-      <InkSheet photos={photos} {...ink} />
+      <InkSheet photos={photos} stories={stories} {...ink} />
     </section>
   )
 }

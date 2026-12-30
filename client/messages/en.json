@@ -249,6 +249,11 @@
       "welcome": "All eight gaps line up at the top, and the lock is open."
     },
     "white": {
+      "version": "Version",
+      "versions": {
+        "light": "Light",
+        "paper": "Paper"
+      },
       "reveal": "Photo {number} of {total}: {alt}. Press to let the next one bleed through",
       "next": "Press the photo and the next one spreads from there",
       "fog": {

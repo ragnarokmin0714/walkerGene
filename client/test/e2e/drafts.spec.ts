@@ -20,6 +20,19 @@ const painted = (canvas: Locator, area: readonly number[] = [0, 0, 1, 1]) => can
   return count
 }, area)
 
+/** 腳印的墨：又黑又不透明；天色和影子都是半透明的，不會算進去 */
+const inked = (canvas: Locator, area: readonly number[] = [0, 0, 1, 1]) => canvas.evaluate((element, [left, top, right, bottom]) => {
+  const { width, height } = element as HTMLCanvasElement
+  const [x, y] = [Math.floor(left * width), Math.floor(top * height)]
+  const pixels = (element as HTMLCanvasElement).getContext('2d')
+    ?.getImageData(x, y, Math.max(1, Math.ceil(right * width) - x), Math.max(1, Math.ceil(bottom * height) - y)).data ?? []
+  let count = 0
+
+  for (let i = 0; i < pixels.length; i += 4) if (pixels[i] < 90 && pixels[i + 3] > 200) count++
+
+  return count
+}, area)
+
 const picture = (canvas: Locator) => canvas.evaluate((element) => (element as HTMLCanvasElement).toDataURL())
 
 for (const [path, name] of [[RED, '緋紅構成'], [WHITE, '素白行跡']]) {
@@ -137,32 +150,118 @@ test.describe('素白行跡', () => {
     await expect(page.locator('.white-caption')).toContainText(altOf(WHITE_PHOTOS.work[1]))
   })
 
-  test('腳印跟著捲動往下走，不會踩在文字上', async ({ page }) => {
+  test('停用動態時燈一直開著，照片全部看得到', async ({ page }) => {
+    await page.goto(WHITE)
+    await expect(page.locator('.draft-backdrop canvas')).toHaveAttribute('data-state', 'ready')
+    await expect(page.locator('[data-lit="true"]')).not.toHaveCount(0)
+    await expect(page.locator('[data-lit="false"]')).toHaveCount(0)
+  })
+
+  for (const version of ['light', 'paper']) {
+    test(`腳印跟著捲動往下走，不會踩在文字上：${version}`, async ({ page }) => {
+      await page.addInitScript((value) => localStorage.setItem('wg-white', value), version)
+      await page.goto(WHITE)
+
+      const canvas = page.locator('.draft-backdrop canvas')
+
+      await expect(canvas).toHaveAttribute('data-state', 'ready')
+      await expect.poll(() => inked(canvas)).toBeGreaterThan(500)
+
+      const before = await picture(canvas)
+
+      await page.locator('#daily-life').evaluate((element) => element.scrollIntoView({ behavior: 'instant', block: 'center' }))
+      await expect.poll(() => picture(canvas)).not.toBe(before)
+      await expect.poll(() => inked(canvas)).toBeGreaterThan(500)
+
+      const texts = await page.locator('.white-title, .white-hint').evaluateAll((elements) => {
+        const page = document.querySelector('.draft-backdrop canvas')?.getBoundingClientRect() ?? new DOMRect()
+
+        return elements.map((element) => element.getBoundingClientRect())
+          .filter(({ top, bottom }) => top > page.top && bottom < page.bottom)
+          .map(({ left, top, right, bottom }) => [
+            (left - page.left) / page.width, (top - page.top) / page.height, (right - page.left) / page.width, (bottom - page.top) / page.height,
+          ])
+      })
+
+      expect(texts.length).toBeGreaterThan(0)
+      for (const area of texts) expect(await inked(canvas, area)).toBe(0)
+    })
+  }
+
+  test('光從籤頁射出來：照到的照片才亮，捲下去才會繼續走；換頁再關一次燈', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.goto(WHITE)
 
-    const canvas = page.locator('.draft-backdrop canvas')
+    const [big, last] = [page.locator('.white-big'), page.locator('.ink-card').last()]
 
-    await expect(canvas).toHaveAttribute('data-state', 'ready')
-    await expect.poll(() => painted(canvas)).toBeGreaterThan(500)
+    await expect(big).toHaveAttribute('data-lit', 'true')
+    await expect(last).toHaveAttribute('data-lit', 'false')
+    await last.evaluate((element) => element.scrollIntoView({ behavior: 'instant', block: 'center' }))
+    await expect(last).toHaveAttribute('data-lit', 'true')
+    await expect(last.locator('figcaption')).toHaveCSS('opacity', '1')
 
-    const before = await picture(canvas)
+    // 同一個籤頁再按一次，回到最上面從頭走
+    await page.locator('.white-nav [aria-current]').click()
+    await expect(last).toHaveAttribute('data-lit', 'false')
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+    await expect(big).toHaveAttribute('data-lit', 'true')
 
-    await page.locator('#about').evaluate((element) => element.scrollIntoView({ behavior: 'instant', block: 'end' }))
-    await expect.poll(() => picture(canvas)).not.toBe(before)
-    await expect.poll(() => painted(canvas)).toBeGreaterThan(500)
+    await page.locator('.white-nav').getByRole('link', { name: 'Q&A' }).click()
+    await expect(page.locator('.ink-slip[data-lit="false"]').first()).toBeAttached()
+    await expect(page.locator('.ink-slip[data-lit="true"]').first()).toBeAttached()
+  })
 
-    const texts = await page.locator('.white-about :is(h2, li, p)').evaluateAll((elements) => {
-      const page = document.querySelector('.draft-backdrop canvas')?.getBoundingClientRect() ?? new DOMRect()
-
-      return elements.map((element) => element.getBoundingClientRect())
-        .filter(({ top, bottom }) => top > page.top && bottom < page.bottom)
-        .map(({ left, top, right, bottom }) => [
-          (left - page.left) / page.width, (top - page.top) / page.height, (right - page.left) / page.width, (bottom - page.top) / page.height,
-        ])
+  for (const slug of ['', 'gallery/', 'shopping/', 'qa/', 'login/']) {
+    test(`光走得到底，每一樣東西都會亮：/${slug}`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
+      await page.goto(`${WHITE}${slug}`)
+      await expect(page.locator('[data-lit]')).not.toHaveCount(0)
+      await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
+      await expect(page.locator('[data-lit="false"]')).toHaveCount(0, { timeout: 15_000 })
     })
+  }
 
-    expect(texts.length).toBeGreaterThan(4)
-    for (const area of texts) expect(await painted(canvas, area)).toBe(0)
+  test('光還沒照到的東西，用鍵盤走到就先亮起來', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto(WHITE)
+
+    const last = page.locator('.ink-card').last()
+
+    await expect(last).toHaveAttribute('data-lit', 'false')
+    await expect(last).not.toHaveCSS('filter', 'none')
+    await last.getByRole('button').evaluate((element) => element.focus({ preventScroll: true }))
+    await expect(last).toHaveAttribute('data-lit', 'false')
+    await expect(last).toHaveCSS('filter', 'none')
+  })
+
+  test('切到白紙：不關燈，只有腳印在走；換頁和重新整理都記得，也切得回來', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto(WHITE)
+
+    const [light, paper] = ['光路', '白紙'].map((name) => page.getByRole('button', { name, exact: true }))
+    const [last, folds] = [page.locator('.ink-card').last(), page.locator('.white-folds')]
+
+    await expect(light).toHaveAttribute('aria-pressed', 'true')
+    await expect(last).toHaveAttribute('data-lit', 'false')
+    await paper.click()
+    await expect(paper).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('.draft-backdrop [data-effect="foot-prints"]')).toHaveAttribute('data-state', 'ready')
+    await expect.poll(() => inked(page.locator('.draft-backdrop canvas'))).toBeGreaterThan(200)
+    // 光還沒照到的照片也要看得到
+    await expect(last).toHaveCSS('filter', 'none')
+    await expect(last.locator('figcaption')).toBeHidden()
+    await expect(folds).toBeVisible()
+
+    await page.locator('.white-nav').getByRole('link', { name: 'Gallery' }).click()
+    await expect(page.locator('.draft-backdrop [data-effect="foot-prints"]')).toHaveAttribute('data-state', 'ready')
+    await page.reload()
+    await expect(paper).toHaveAttribute('aria-pressed', 'true')
+    await expect(folds).toBeVisible()
+
+    await light.click()
+    await expect(page.locator('.draft-backdrop [data-effect="light-road"]')).toHaveAttribute('data-state', 'ready')
+    await expect(folds).toBeHidden()
+    await expect(page.locator('.white-big')).toHaveAttribute('data-lit', 'true')
   })
 
   test('霧抹得開，字打得散，樹搖得動', async ({ page }) => {

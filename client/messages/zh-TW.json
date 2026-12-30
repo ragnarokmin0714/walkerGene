@@ -249,6 +249,11 @@
       "welcome": "八個缺口都對到正上方，鎖開了。"
     },
     "white": {
+      "version": "版本",
+      "versions": {
+        "light": "光路",
+        "paper": "白紙"
+      },
       "reveal": "第 {number} 張，共 {total} 張：{alt}。按一下，讓墨把下一張暈開",
       "next": "點照片，下一張會從那裡暈開",
       "fog": {

@@ -27,7 +27,7 @@ export default defineConfig({
     { name: 'desktop', use: { viewport: DESKTOP } },
     {
       name: 'phone',
-      testMatch: /(pages|navigation)\.spec\.ts/,
+      testMatch: /(pages|navigation|drafts)\.spec\.ts/,
       use: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true },
     },
     // 要另外安裝瀏覽器，所以平常不跑：ALL_BROWSERS=1 pnpm test:e2e --project=firefox

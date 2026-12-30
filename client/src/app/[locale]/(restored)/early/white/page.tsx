@@ -4,6 +4,7 @@ import { InkCard } from '@/components/drafts/InkCard'
 import { InkStage } from '@/components/drafts/InkStage'
 import { InkWord } from '@/components/drafts/InkWord'
 import { RainScene } from '@/components/drafts/RainScene'
+import { WHITE_STORY } from '@/content/draft-story'
 import { WHITE_DRAFT, WHITE_PHOTOS, WHITE_TEXT } from '@/content/drafts'
 import { draftPhoto } from '@/lib/draft-photo'
 import { pageMetadata } from '@/lib/page-metadata'
@@ -30,19 +31,19 @@ function Ghost() {
 export default async function WhiteDraftPage() {
   const t = await getTranslations('drafts.white')
   const locale = await getLocale()
-  const daily = WHITE_PHOTOS.daily.map((id, i) => draftPhoto(id, locale, i ? 640 : 960))
+  const { work, daily } = WHITE_PHOTOS
 
   return (
     <>
       <section aria-labelledby="new-work" className="white-work">
         <h2 className="white-title" id="new-work" lang="en">New Work</h2>
         <FogLens scene="walker" />
-        <InkStage photos={WHITE_PHOTOS.work.map((id) => draftPhoto(id, locale, 1600))} />
+        <InkStage photos={work.map((id) => draftPhoto(id, locale, 1600))} stories={work.map((id) => WHITE_STORY[id][locale])} />
       </section>
       <section aria-labelledby="daily-life" className="white-daily">
         <h2 className="white-title" id="daily-life" lang="en">Daily Life</h2>
         <Ghost />
-        {daily.map((photo, i) => <InkCard key={photo.id} order={i} photo={photo} />)}
+        {daily.map((id, i) => <InkCard key={id} order={i} photo={draftPhoto(id, locale, i ? 640 : 960)} story={WHITE_STORY[id][locale]} />)}
         <RainScene />
       </section>
       <section aria-label="WALKER GENE" className="white-ink">

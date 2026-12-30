@@ -6,6 +6,7 @@ import { InkPhoto } from '@/effects/ink-photo'
 import type { InkPhotoParams } from '@/effects/ink-photo/types'
 import { clickPoint } from '@/lib/click-point'
 import type { DraftPhoto } from '@/lib/draft-photo'
+import { useWhiteVersion } from '@/lib/preferences'
 import { DraftImage } from './DraftImage'
 
 /** 墨從哪裡暈、現在是第幾張；換的可以是大圖自己，也可以是旁邊的小圖 */
@@ -18,14 +19,17 @@ export function useInk() {
 
 interface InkSheetProps extends ReturnType<typeof useInk> {
   photos: readonly DraftPhoto[]
+  /** 每一張的一句話 */
+  stories: readonly string[]
   /** 沒有人點的時候，每隔幾秒自己換一張 */
   every?: number
 }
 
 /** 一張抽出來一半的大紙：點哪裡，下一張就從哪裡暈開 */
-export function InkSheet({ photos, hit, setHit, index, setIndex, every }: InkSheetProps) {
+export function InkSheet({ photos, stories, hit, setHit, index, setIndex, every }: InkSheetProps) {
   const t = useTranslations('drafts.white')
-  const params = useMemo(() => ({ pictures: photos, hit, onReveal: setIndex, every, delay: 0.3 }), [photos, hit, setIndex, every])
+  const delay = useWhiteVersion() === 'paper' ? 0.3 : undefined
+  const params = useMemo(() => ({ pictures: photos, hit, onReveal: setIndex, every, delay }), [photos, hit, setIndex, every, delay])
   const { alt } = photos[index]
 
   const turn = (event: React.MouseEvent) => {
@@ -47,7 +51,7 @@ export function InkSheet({ photos, hit, setHit, index, setIndex, every }: InkShe
         <span aria-hidden="true"><InkPhoto label="" params={params} /></span>
       </button>
       <p className="white-caption">
-        <span aria-live="polite">{alt}</span>
+        <span aria-live="polite"><b>{stories[index]}</b> <small>{alt}</small></span>
         <span aria-hidden="true">{index + 1}/{photos.length}</span>
       </p>
       <p className="white-hint">{t('next')}</p>

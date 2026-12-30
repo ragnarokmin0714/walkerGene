@@ -6,6 +6,8 @@
 .draft > .draft-backdrop {
   position: absolute;
   inset: 0;
+  /* 頁面比畫面短的時候，不要蓋到下面的頁尾 */
+  overflow: clip;
   pointer-events: none;
 
   & > div {

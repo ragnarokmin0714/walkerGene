@@ -1,7 +1,7 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
-import { MOTION_KEY, THEME_KEY } from './boot-script'
+import { MOTION_KEY, THEME_KEY, WHITE_KEY } from './boot-script'
 import { isDark, THEMES, type Theme } from './themes'
 
 const listeners = new Set<() => void>()
@@ -30,6 +30,11 @@ const readTheme = () => document.documentElement.dataset.theme as Theme
 
 const readMotion = (): boolean => document.documentElement.dataset.motion !== 'off'
 
+/** 〈素白行跡〉的兩個版本：關了燈的光路，和一開始就亮著的白紙 */
+export type WhiteVersion = 'light' | 'paper'
+
+const readWhite = () => document.documentElement.dataset.white as WhiteVersion
+
 export function setTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme
   document.documentElement.classList.toggle('dark', isDark(theme))
@@ -43,7 +48,15 @@ export function setMotion(enabled: boolean) {
   notify()
 }
 
+export function setWhiteVersion(version: WhiteVersion) {
+  document.documentElement.dataset.white = version
+  remember(WHITE_KEY, version)
+  notify()
+}
+
 export const useTheme = (): Theme => useSyncExternalStore(subscribe, readTheme, () => THEMES[0])
 
 /** 是否播放動態效果；訪客沒選過時跟隨系統的「減少動態效果」 */
 export const useMotion = (): boolean => useSyncExternalStore(subscribe, readMotion, () => true)
+
+export const useWhiteVersion = (): WhiteVersion => useSyncExternalStore(subscribe, readWhite, () => 'light')

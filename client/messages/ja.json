@@ -249,6 +249,11 @@
       "welcome": "八つの切れ目が真上にそろい、錠が開きました。"
     },
     "white": {
+      "version": "版",
+      "versions": {
+        "light": "光",
+        "paper": "紙"
+      },
       "reveal": "{total} 枚中 {number} 枚目：{alt}。押すと次の一枚がにじみ出ます",
       "next": "写真を押すと、そこから次の一枚がにじみます",
       "fog": {

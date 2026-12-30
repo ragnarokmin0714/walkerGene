@@ -2,6 +2,7 @@
  * 素白行跡：一層一層的白紙、斜斜的摺痕、籤頁一樣的選單、墨漬與霧。
  * 位置和比例照作品集附件上的圖；手機改成一欄。
  * 這裡是五頁共用的和首頁的；其他頁的樣式跟著各自的頁面。
+ * 整份寫的是白紙那個版本，光路和它不一樣的地方都在 light.css。
  */
 .white {
   --ink: #17181b;
@@ -87,7 +88,7 @@
 
   & a {
     display: block;
-    padding: 0.85rem 2.6rem 0.75rem;
+    padding: 0.85rem clamp(2.05rem, 2.9vw, 2.6rem) 0.75rem;
     background: linear-gradient(#fff, #f0f1f3);
     clip-path: polygon(1.8rem 0, 100% 0, calc(100% - 1.8rem) 100%, 0 100%);
     font: 400 clamp(0.75rem, 1.05vw, 1rem) / 1.2 var(--font-wide), sans-serif;
@@ -176,7 +177,12 @@
   color: #fff;
   font-size: 0.95rem;
   pointer-events: none;
+
+  & small { font-size: 1em; }
 }
+
+/* 光路才有的一句話 */
+.white-caption b, .ink-card figcaption { display: none; }
 
 /* 起霧的圓玻璃：上面一圈亮、下面一圈暗，才像一塊凸起來的玻璃 */
 .fog-lens {
@@ -221,6 +227,8 @@
   }
 }
 
+.ink-card .paper-card { width: 100%; aspect-ratio: 1.45; }
+
 /* 日常：左邊一張大的，右邊三張順著腳印往下排，下雨的長椅墊在後面 */
 .white-daily {
   display: grid;
@@ -231,11 +239,11 @@
 
   & > * { position: relative; }
   & .white-title { grid-area: 1 / 1 / 2 / 12; align-self: start; margin-bottom: 1rem; }
-  & .paper-card { align-self: start; aspect-ratio: 1.45; z-index: 2; }
-  & .paper-card:nth-of-type(1) { grid-area: 2 / 1 / 5 / 11; }
-  & .paper-card:nth-of-type(2) { grid-area: 2 / 12 / 3 / 17; }
-  & .paper-card:nth-of-type(3) { grid-area: 3 / 16 / 4 / 21; margin-top: 0.75rem; }
-  & .paper-card:nth-of-type(4) { grid-area: 4 / 19 / 5 / 24; margin-top: 0.75rem; }
+  & .ink-card { align-self: start; z-index: 2; }
+  & .ink-card:nth-of-type(1) { grid-area: 2 / 1 / 5 / 11; }
+  & .ink-card:nth-of-type(2) { grid-area: 2 / 12 / 3 / 17; }
+  & .ink-card:nth-of-type(3) { grid-area: 3 / 16 / 4 / 21; margin-top: 0.75rem; }
+  & .ink-card:nth-of-type(4) { grid-area: 4 / 19 / 5 / 24; margin-top: 0.75rem; }
   & .rain-scene { grid-area: 3 / 1 / 6 / 19; align-self: end; margin: 3rem 0 0 calc(var(--side) * -1); }
 }
 
@@ -317,10 +325,10 @@
   .white-work .fog-lens { justify-self: end; margin: 2.5rem 4% 0 0; }
   .white-big { grid-area: 2 / 1; }
   .white-big .ink-frame { aspect-ratio: 1.2; }
-  .white-daily .paper-card:nth-of-type(1) { grid-area: 2 / 1 / 3 / 25; }
-  .white-daily .paper-card:nth-of-type(2) { grid-area: 3 / 1 / 4 / 9; margin-top: 1rem; }
-  .white-daily .paper-card:nth-of-type(3) { grid-area: 3 / 9 / 4 / 17; margin: 2.2rem 0 0 0.4rem; }
-  .white-daily .paper-card:nth-of-type(4) { grid-area: 3 / 17 / 4 / 25; margin: 3.4rem 0 0 0.6rem; }
+  .white-daily .ink-card:nth-of-type(1) { grid-area: 2 / 1 / 3 / 25; }
+  .white-daily .ink-card:nth-of-type(2) { grid-area: 3 / 1 / 4 / 9; margin-top: 1rem; }
+  .white-daily .ink-card:nth-of-type(3) { grid-area: 3 / 9 / 4 / 17; margin: 2.2rem 0 0 0.4rem; }
+  .white-daily .ink-card:nth-of-type(4) { grid-area: 3 / 17 / 4 / 25; margin: 3.4rem 0 0 0.6rem; }
   .white-daily .rain-scene { grid-area: 4 / 1 / 5 / 25; margin: 1.5rem calc(var(--side) * -1) 0; }
   .white-ink { grid-template-columns: 1fr; padding: 0; }
   .white-ink .fog-lens { margin-left: 4%; }
