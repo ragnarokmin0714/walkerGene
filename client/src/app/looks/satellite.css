@@ -221,4 +221,7 @@
 
     @media (hover: none) { display: none; }
   }
+
+  /* globals.css 在每一個日文的元素上都設了標題字型，要一個一個換回黑體 */
+  & :lang(ja) { --headline: var(--han-sans); }
 }

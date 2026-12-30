@@ -1,4 +1,3 @@
-import { Fragment } from 'react'
 import subsets from '@/content/font-subsets.json'
 import type { Locale } from '@/i18n/routing'
 import { asset } from '@/lib/base-path'
@@ -8,16 +7,15 @@ interface SubsetFontProps {
   name: keyof typeof subsets
   /** 要載入哪幾種語言；沒有子集的語言（英文）會略過 */
   locales: readonly Locale[]
-  /** 首屏就會用到，提早下載 */
-  preload?: boolean
 }
 
 /**
  * 漢字的字型子集，只載入這一頁的語言需要的那一份。
  * CSS 裡的字型名稱是「名稱 語言」，例如 "Headline ja"。
- * next/font 沒辦法依語言決定要不要預先載入，所以自己寫 @font-face。
+ * next/font 沒辦法依語言決定要載入哪一份，所以自己寫 @font-face。
+ * 不預先下載：預設的論文稿用系統的黑體，換到夜間館、日間館才會用到標題的字型。
  */
-export function SubsetFont({ name, locales, preload = false }: SubsetFontProps) {
+export function SubsetFont({ name, locales }: SubsetFontProps) {
   const { family, weight, files } = subsets[name]
   const available: Readonly<Partial<Record<Locale, { file: string }>>> = files
 
@@ -29,11 +27,6 @@ export function SubsetFont({ name, locales, preload = false }: SubsetFontProps) 
     const url = asset(`/fonts/${font.file}`)
     const face = `@font-face{font-family:"${family} ${locale}";src:url("${url}") format("woff2");font-weight:${weight};font-display:swap}`
 
-    return (
-      <Fragment key={locale}>
-        {preload && <link as="font" crossOrigin="anonymous" href={url} rel="preload" type="font/woff2" />}
-        <style dangerouslySetInnerHTML={{ __html: face }} />
-      </Fragment>
-    )
+    return <style dangerouslySetInnerHTML={{ __html: face }} key={locale} />
   })
 }

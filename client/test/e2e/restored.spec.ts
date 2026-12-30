@@ -19,7 +19,7 @@ test('換外觀只換博物館自己的部分，舊站一點都不變', async ({
   for (const path of [CHASER, PERSONAL, `${PERSONAL}gallery/`, `${PERSONAL}travel/`, '/zh-TW/early/red/', '/zh-TW/early/white/']) {
     await page.goto(path)
 
-    const [night, ...others] = await page.evaluate(([themes, light, names]) => themes.map((theme) => {
+    const [first, ...others] = await page.evaluate(([themes, light, names]) => themes.map((theme) => {
       document.documentElement.dataset.theme = theme
       document.documentElement.classList.toggle('dark', !light.includes(theme))
 
@@ -30,9 +30,9 @@ test('換外觀只換博物館自己的部分，舊站一點都不變', async ({
       })
     }), [THEMES, LIGHT_THEMES, STYLES] as const)
 
-    expect(night.length, path).toBeGreaterThan(50)
+    expect(first.length, path).toBeGreaterThan(50)
     for (const other of others) {
-      expect(other.filter((style, i) => style !== night[i]).slice(0, 3), path).toEqual([])
+      expect(other.filter((style, i) => style !== first[i]).slice(0, 3), path).toEqual([])
     }
   }
 })

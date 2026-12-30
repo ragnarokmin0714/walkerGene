@@ -84,7 +84,8 @@ describe('外觀', () => {
     expect(Object.keys(zh.nav.looks)).toEqual([...THEMES])
   })
 
-  it.each(THEMES.slice(2))('%s 重新指定了夜間館的每一個顏色，展示櫃裡也一樣', (look) => {
+  // 夜間館和日間館就寫在 globals.css 裡，其他外觀各有自己的檔案
+  it.each(THEMES.filter((name) => name !== 'night' && name !== 'day'))('%s 重新指定了夜間館的每一個顏色，展示櫃裡也一樣', (look) => {
     const css = readFileSync(`src/app/looks/${look}.css`, 'utf8')
     const palettes = [...css.matchAll(/^([:[][^{}]+) {\n([^{}]+)^}/gm)]
 

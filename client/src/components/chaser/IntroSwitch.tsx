@@ -24,7 +24,7 @@ export function IntroSwitch() {
         <button
           key={item}
           aria-pressed={item === art}
-          className="h-7 cursor-pointer border border-input px-2.5 text-muted-foreground transition-colors not-first-of-type:border-l-0 hover:text-foreground disabled:cursor-default disabled:opacity-50 aria-pressed:bg-secondary aria-pressed:text-foreground"
+          className="h-7 cursor-pointer border border-input px-2.5 max-sm:px-1.5 text-muted-foreground transition-colors not-first-of-type:border-l-0 hover:text-foreground disabled:cursor-default disabled:opacity-50 aria-pressed:bg-secondary aria-pressed:text-foreground"
           disabled={!motion}
           type="button"
           onClick={() => start(item)}

@@ -14,8 +14,9 @@ export const dynamicParams = false
 export const generateStaticParams = () => routing.locales.map((locale) => ({ locale }))
 
 export const viewport: Viewport = {
-  colorScheme: 'dark light',
-  themeColor: '#0b1114',
+  colorScheme: 'light dark',
+  // 預設外觀（論文稿）的紙色
+  themeColor: '#fafaf8',
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -40,7 +41,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   return (
     <html className={fontVariables} lang={locale} suppressHydrationWarning>
       <head>
-        <SubsetFont locales={[locale]} name="headline" preload />
+        <SubsetFont locales={[locale]} name="headline" />
         <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
       </head>
       <body>

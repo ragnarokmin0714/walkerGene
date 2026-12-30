@@ -217,6 +217,8 @@ test('停用動態時，房子仍然可以拖曳轉動', async ({ page }) => {
 
 test('離開特效室後，動畫迴圈全部停掉', async ({ page }) => {
   await countFrames(page)
+  // 論文稿每一頁都有走動的小人；夜間館沒有背景動畫，才看得出是不是特效室的沒停
+  await page.addInitScript(() => localStorage.setItem('wg-theme', 'night'))
   await page.goto('/zh-TW/lab/')
   await expect(page.getByRole('tabpanel').locator('canvas')).toHaveAttribute('data-state', 'ready')
   await expect.poll(() => framesIn(page)).toBeGreaterThan(3)

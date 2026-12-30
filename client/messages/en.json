@@ -19,6 +19,10 @@
     "languages": "Languages",
     "look": "Look",
     "looks": {
+      "thesis": {
+        "name": "Thesis",
+        "text": "Black print on white paper, a turning wheel, and red as the only accent"
+      },
       "night": {
         "name": "Night museum",
         "text": "Lights off, only the exhibits glow"
@@ -38,10 +42,6 @@
       "board": {
         "name": "Team board",
         "text": "Cream paper, one colour per panel, a ticker along the bottom"
-      },
-      "thesis": {
-        "name": "Thesis",
-        "text": "Black print on white paper, a turning wheel, and red as the only accent"
       }
     },
     "lookNow": "Look: {name}"

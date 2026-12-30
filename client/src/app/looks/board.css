@@ -368,6 +368,9 @@
     background: #cf2aa8;
     color: #fff;
   }
+
+  /* globals.css 在每一個日文的元素上都設了標題字型，要一個一個換回黑體 */
+  & :lang(ja) { --headline: var(--han-sans); }
 }
 
 @keyframes panel-progress {

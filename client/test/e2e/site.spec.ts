@@ -31,14 +31,14 @@ test('從選單換成每一種外觀，重新整理後還記得', async ({ page 
 
 test('外觀選單用鍵盤就能操作', async ({ page }) => {
   await page.goto('/zh-TW/works/')
-  await page.getByRole('button', { name: '外觀：夜間館' }).focus()
+  await page.getByRole('button', { name: '外觀：論文稿' }).focus()
   await page.keyboard.press('Enter')
   await page.keyboard.press('Tab')
-  await expect(page.getByRole('radio', { name: '夜間館' })).toBeFocused()
+  await expect(page.getByRole('radio', { name: '論文稿' })).toBeFocused()
   await page.keyboard.press('ArrowDown')
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'day')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'night')
   await page.keyboard.press('Escape')
-  await expect(page.getByRole('button', { name: '外觀：日間館' })).toBeFocused()
+  await expect(page.getByRole('button', { name: '外觀：夜間館' })).toBeFocused()
 })
 
 for (const [theme, effect, strip] of [
@@ -119,6 +119,7 @@ test('論文稿的入口：球在紙輪的正中央，照樣按得到', async ({
 })
 
 test('夜間館沒有多出來的儀器和背景要畫', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('wg-theme', 'night'))
   await page.goto('/zh-TW/works/')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.locator('.instrument canvas, .backdrop canvas')).toHaveCount(0)
@@ -151,10 +152,26 @@ test('拖動成長圖的滑桿，合計跟著變', async ({ page }) => {
   await expect(total).toHaveText(latest ?? '')
 })
 
+for (const locale of LOCALES) {
+  test(`${locale} 第一次進站只下載論文稿用的那一套字型`, async ({ page }) => {
+    const fonts = new Set<string>()
+
+    page.on('request', (request) => {
+      if (request.resourceType() === 'font') fonts.add(request.url())
+    })
+    await page.goto(`/${locale}/`)
+    await page.evaluate(() => document.fonts.ready)
+    expect(await page.evaluate(() => document.fonts.check('800 1rem "JetBrains Mono"'))).toBe(true)
+    expect([...fonts]).toHaveLength(1)
+  })
+}
+
 for (const [locale, other] of [['zh-TW', 'ja'], ['ja', 'zh-TW']]) {
   test(`${locale} 的標題用館內的字型，不下載另一種語言的`, async ({ page }) => {
     const fonts: string[] = []
 
+    // 論文稿的標題用系統的黑體，夜間館才用得到這套字型
+    await page.addInitScript(() => localStorage.setItem('wg-theme', 'night'))
     page.on('request', (request) => {
       if (request.resourceType() === 'font') fonts.push(request.url())
     })
