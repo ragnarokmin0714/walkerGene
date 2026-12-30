@@ -12,7 +12,7 @@ A museum for one person's work: the software I write, the websites I made when I
 | Data room | Lines, commits and tests counted from Git, and a studio with one room per project |
 | Effects lab | About a hundred animations in five groups, shown one at a time. Change the seed, move the sliders, copy the code |
 
-The site opens in the *Thesis* look, black print on white paper: a turning wheel of small print, numbered sections, and a row of pixel travellers walking along the bottom. The button at the top right switches to five others. *Night museum* and *Day museum* are the building with its lights off and on. *Signal intercept* and *Satellite tracking* borrow the mood of computer screens in spy films, the first from the 1990s and the second from recent years. *Team board* is cream paper covered in colour-coded panels, with a ticker along the bottom.
+The site opens in the *Thesis* look, black print on white paper: a turning wheel of small print, numbered sections, and a row of pixel travellers walking along the bottom. The button at the top right switches to five others. *Night museum* and *Day museum* are the building with its lights off and on. *Signal intercept* and *Satellite tracking* borrow the mood of computer screens in spy films, the first from the 1990s and the second from recent years. *Team board* is cream paper covered in colour-coded panels, with a ticker along the bottom. Its entrance is a wall of eight panels: a star map with one dot for every commit and a timeline to drag back through the weeks, and one panel per work showing what that work does.
 
 ## Getting started
 
@@ -74,7 +74,8 @@ It reads the local repositories listed in `server/jobs/projects.json` and writes
 1. Put its screenshots in `client/media/` and run `pnpm media`.
 2. Add a file in `client/src/content/works/` and list it in `index.ts` there. Text is needed in all three languages, and TypeScript reports any that is missing.
 3. Add the repository's path at the same position in `server/jobs/projects.json` and run the statistics script.
-4. Run `pnpm fonts` and `pnpm test`. If an image, a figure, a translation or a character is missing, a test says which.
+4. For the *Team board* entrance, give it a colour, a place on the star map and a panel: `client/src/content/board.ts`, `client/src/components/board/PanelContent.tsx`, and a caption under `wall` in `messages/`.
+5. Run `pnpm fonts` and `pnpm test`. If an image, a figure, a translation or a character is missing, a test says which.
 
 ## Adding an effect
 
@@ -84,7 +85,7 @@ It reads the local repositories listed in `server/jobs/projects.json` and writes
 4. Write its name, its description and the words drawn in the picture in `messages/exhibits/`, in every language. The name of a new slider goes in `messages/`. Then run `pnpm fonts`. TypeScript or a test reports whatever is missing.
 5. If it was taken from another page, add a case under `scripts/effects/cases/` and run `pnpm effects:compare <name>`.
 
-An effect that belongs to one page only, such as those of the two designs, skips steps 3 to 5.
+An effect that belongs to one page only, such as those of the two designs and of the *Team board* entrance, skips steps 3 to 5.
 
 `core/stage.ts` takes care of size, pixel ratio, pausing and cleaning up, so an engine only draws one frame. When a value eases towards a target, check `view.still`: with animations off, time does not advance and the value has to jump to the target.
 

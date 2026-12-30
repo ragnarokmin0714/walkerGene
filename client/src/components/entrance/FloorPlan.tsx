@@ -13,7 +13,7 @@ export async function FloorPlan() {
   const latestName = WORKS.find((work) => work.slug === latest.slug)?.name ?? latest.slug
 
   return (
-    <section className="wall grid items-center gap-x-16 gap-y-10 pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+    <section className="wall grid items-center gap-x-16 gap-y-10 pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]" data-slot="floor-plan">
       <PlanMap className="mx-auto w-full max-w-[26rem] lg:order-last" />
       <div className="grid gap-6">
         <h2 className="text-4xl">{t('home.planTitle')}</h2>

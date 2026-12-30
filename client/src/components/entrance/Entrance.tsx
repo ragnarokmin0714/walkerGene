@@ -54,10 +54,10 @@ export function Entrance({ works, text, children }: EntranceProps) {
   const wheel = useMemo(() => ({ whole: true, lines: 0, words: works.flatMap(({ name, notes }) => [name, ...notes]) }), [works])
 
   return (
-    <div className="grid lg:min-h-[calc(100svh-9rem-var(--status)-var(--strip))] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+    <div className="grid lg:min-h-[calc(100svh-9rem-var(--status)-var(--strip))] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]" data-slot="entrance">
       <div className="max-lg:contents lg:wall-start lg:flex lg:flex-col lg:justify-center lg:gap-10 lg:py-10 lg:pr-[clamp(1.5rem,3vw,3.5rem)]">
-        <div className="grid gap-5 max-lg:wall max-lg:py-10">{children}</div>
-        <section aria-label={text.collection} className="max-lg:wall max-lg:order-last max-lg:py-10">
+        <div className="grid gap-5 max-lg:wall max-lg:py-10" data-slot="entrance-intro">{children}</div>
+        <section aria-label={text.collection} className="max-lg:wall max-lg:order-last max-lg:py-10" data-slot="entrance-collection">
           <Collection hovered={hovered} playable={text.playable} works={works} onFocusChange={setFocus} />
         </section>
       </div>

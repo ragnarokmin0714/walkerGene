@@ -1,0 +1,324 @@
+/*
+ * 團隊看板的入口：標題排進頁首下面那一列，底下是一整面牆的面板。
+ * 牆在每一種外觀的網頁裡都有，只有這裡把它打開；球和館藏清單換成牆上的面板，所以收起來。
+ */
+[data-slot="board-wall"] { display: none; }
+
+:root[data-theme="board"] {
+  & [data-slot="entrance"] {
+    display: block;
+    min-height: 0;
+
+    & > div { padding: 0; }
+    & [data-slot="globe"],
+    & [data-slot="entrance-collection"] { display: none; }
+  }
+
+  & [data-slot="entrance-intro"] {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.25rem var(--gutter) 0.5rem;
+
+    & h1 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.125rem); line-height: 1.2; }
+    & p { max-width: 46rem; font-size: 0.8125rem; line-height: 1.6; }
+  }
+
+  /* 寬螢幕：標題在左、數字在右，同一列 */
+  @media (width >= 80rem) {
+    &:has([data-slot="entrance"]) .status-figures {
+      justify-content: flex-end;
+      gap: 2.25rem;
+
+      & dd { font-size: 1.375rem; }
+    }
+
+    & [data-slot="entrance-intro"] {
+      height: var(--strip);
+      margin-top: calc(-1 * var(--strip));
+      padding-block: 0.6rem 0;
+      align-content: start;
+      pointer-events: none;
+
+      & > * { width: calc(100% - 33rem); }
+      & h1 { font-size: 1.5rem; }
+      & p { font-size: 0.75rem; line-height: 1.4; }
+    }
+  }
+
+  & [data-slot="board-wall"] {
+    display: block;
+    padding: 0.5rem var(--gutter) 0.75rem;
+
+    & > ul {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+  }
+
+  /* 一塊面板：標題列、內容、說明 */
+  & [data-slot="wall-panel"] {
+    --slot: 0;
+
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-column: span 3;
+    /* 標題列、內容、說明各佔一列，同一排的面板才會對齊 */
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    border: 1px solid var(--line);
+    background: var(--card);
+
+    /* 輪到哪一塊，哪一塊就亮粗框 */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border: 3px solid var(--tone);
+      opacity: 0;
+      pointer-events: none;
+      animation: wall-turn 32s steps(1) calc(var(--slot) * 4s) infinite;
+    }
+
+    &:is(:hover, :focus-within)::after { opacity: 1; animation: none; }
+
+    &[data-panel="map"] { --hall: var(--foreground); --tone: #17140f; grid-column: span 8; }
+    &[data-panel="borrowborne"] { --slot: 1; grid-column: span 4; }
+    &[data-panel="graphicgene"] { --slot: 2; grid-column: span 6; }
+    &[data-panel="chonkgene"] { --slot: 3; grid-column: span 6; }
+    &[data-panel="gamegene"] { --slot: 4; }
+    &[data-panel="reelgene"] { --slot: 5; }
+    &[data-panel="glassblock"] { --slot: 6; }
+    &[data-panel="dotfiles"] { --slot: 7; }
+
+    @media (width < 80rem) {
+      grid-column: span 6;
+
+      &:is([data-panel="map"], [data-panel="chonkgene"]) { grid-column: 1 / -1; }
+      &[data-panel="borrowborne"] { grid-column: span 6; }
+    }
+
+    @media (width < 48rem) {
+      &[data-panel] { grid-column: 1 / -1; }
+    }
+  }
+
+  & .wall-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+    padding: 0.45rem 0.7rem;
+    background:
+      linear-gradient(var(--tone) 0 0) 0 100% / 100% 2px no-repeat,
+      rgb(74 68 40 / 7%);
+    font-size: 0.75rem;
+    line-height: 1.5;
+
+    & > * { flex: none; white-space: nowrap; }
+
+    @supports (animation-timeline: view()) {
+      animation: panel-progress linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+
+    & h2 {
+      font-size: 0.9375rem;
+      text-transform: none;
+
+      & a:hover { color: var(--hall); text-decoration: underline; text-underline-offset: 0.25em; }
+    }
+  }
+
+  & .wall-chip {
+    padding: 0.05rem 0.4rem;
+    border-radius: 2px;
+    background: var(--tone);
+    color: #fff;
+    font-weight: 700;
+  }
+
+  & .wall-bar > .wall-medium {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--muted-foreground);
+    text-overflow: ellipsis;
+
+    @media (width < 24rem) { display: none; }
+  }
+
+  & .wall-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--early);
+    font-weight: 700;
+
+    &::before {
+      content: "";
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background: currentcolor;
+      animation: type-cursor 1.6s steps(1) infinite;
+    }
+  }
+
+  & .wall-figure {
+    margin-left: auto;
+    color: var(--hall);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /*
+   * 高度由面板決定，畫布浮在裡面。畫布的高度要是也算進那一列，
+   * 每次重設大小都會把那一列再撐高一點，越長越高。
+   */
+  & .wall-body {
+    --tall: 25rem;
+
+    /* 四塊並排時，高度跟著寬度走，圖的上下才不會空一截 */
+    @media (width >= 80rem) { --tall: clamp(20rem, 31vw - 4.5rem, 27.5rem); }
+
+    position: relative;
+    min-width: 0;
+    padding: 0.75rem;
+
+    &:has(> canvas) { min-height: calc(var(--tall) + 1.5rem); }
+
+    & > canvas {
+      position: absolute;
+      inset: 0.75rem;
+      width: calc(100% - 1.5rem);
+      height: calc(100% - 1.5rem);
+    }
+  }
+
+  & [data-panel="chonkgene"] .wall-body { display: grid; grid-template-rows: auto 1fr; }
+
+  & [data-panel="borrowborne"] .wall-body { --tall: 27rem; }
+  & [data-panel="graphicgene"] .wall-body { --tall: 21rem; }
+
+  & .wall-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4rem 0.7rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    line-height: 1.55;
+
+    & p + p { flex: none; font-variant-numeric: tabular-nums; }
+  }
+
+  /* 館藏星圖：圖例浮在左上角，手機上排在圖的下面 */
+  & [data-panel="map"] .wall-body { padding: 0; background: radial-gradient(#d3cdae 1px, transparent 1.3px) 0 0 / 15px 15px; }
+
+  & .star-map {
+    height: 100%;
+
+    & canvas { height: 32rem; }
+
+    @media (width >= 48rem) {
+      & .star-legend { position: absolute; top: 0.75rem; left: 0.75rem; width: 11.5rem; background: rgb(248 244 219 / 82%); }
+    }
+
+    @media (width < 48rem) {
+      & canvas { height: 25rem; }
+      & .star-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0.5rem; border-top: 1px solid var(--line); background: var(--card); }
+    }
+  }
+
+  & .star-legend a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.2rem 0.4rem;
+    border-left: 3px solid transparent;
+    font-size: 0.75rem;
+    line-height: 1.5;
+
+    &::before { content: ""; flex: none; width: 0.6rem; height: 0.6rem; border-radius: 2px; background: var(--tone); }
+
+    & span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    & span:last-child { margin-left: auto; color: var(--muted-foreground); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    &:is(:hover, :focus-visible) { border-color: var(--tone); background: #dcd7bd; }
+  }
+
+  /* 提交在做什麼 */
+  & .kind-bars {
+    display: grid;
+    align-content: space-between;
+    gap: 0.3rem;
+    padding-top: 0.75rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
+
+    & > div { display: grid; grid-template-columns: 4.5rem 1fr; align-items: center; }
+
+    & dd {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+
+      & span { flex: 0 1 auto; max-width: calc(100% - 3rem); height: 1.1rem; background: var(--tone); }
+    }
+  }
+}
+
+/* 牆的下半段：門口跑馬燈嵌進牆裡，平面圖也是一塊面板 */
+:root[data-theme="board"] {
+  & [data-slot="door-sign"] { margin-inline: var(--gutter); border: 0; border-radius: 3px; }
+
+  & [data-slot="floor-plan"] {
+    width: calc(100% - 2 * var(--gutter));
+    margin: 0.75rem var(--gutter) 0;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    background: var(--card);
+
+    & h2 { font-size: 1.375rem; }
+    & > :last-child { gap: 0.75rem; }
+
+    & ul {
+      display: grid;
+      gap: 0.75rem;
+      border: 0;
+
+      @media (width >= 40rem) { grid-template-columns: 1fr 1fr; }
+    }
+
+    & li {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--tone);
+      background: var(--background);
+
+      &:hover { outline: 2px solid var(--tone); }
+    }
+
+    & a { height: 100%; padding: 0.7rem 0.9rem; align-content: start; font-size: 0.875rem; line-height: 1.6; }
+
+    & a > :first-child { font-size: 1.125rem; line-height: 1.4; }
+
+    @media (width >= 64rem) {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+      gap: 2.5rem;
+
+      & svg { max-width: 18rem; }
+    }
+  }
+}
+
+@keyframes wall-turn {
+  0% { opacity: 1; }
+  12.5%, 100% { opacity: 0; }
+}

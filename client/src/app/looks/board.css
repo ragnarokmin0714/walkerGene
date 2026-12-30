@@ -87,6 +87,7 @@
 
 :root[data-theme="board"] {
   --strip: 4.75rem;
+  --gutter: calc(max(0px, (100% - 104rem) / 2) + clamp(0.875rem, 1.8vw, 1.75rem));
   --font-barlow: var(--font-jetbrains);
   --font-inter: var(--font-jetbrains);
   --headline: var(--han-sans);
@@ -110,6 +111,12 @@
   & [data-tint="7"] { --hall: var(--rust); --tone: #a3441c; }
 
   & .backdrop { background: var(--background); }
+
+  /* 牆要貼得滿：版心比別的外觀寬，兩側留得少 */
+  & .wall {
+    max-width: none;
+    padding-inline: var(--gutter);
+  }
 
   /* 頁首：青綠色的標題牌，桃紅色的影子錯開四個像素 */
   & [data-slot="site-header"] { border-color: var(--line); }
@@ -154,39 +161,11 @@
   & .status-bar {
     display: block;
     height: var(--strip);
-    padding: 0.7rem calc(max(0px, (100% - 88rem) / 2) + clamp(1.25rem, 4vw, 4rem)) 0;
+    padding: 0.7rem var(--gutter) 0;
     overflow: hidden;
   }
 
   & .status-scroll { display: none; }
-
-  & [data-slot="hall-panel"] {
-    margin-top: -1.5rem;
-
-    /* 等寬字比較寬，要縮小一點，標題才不會折成兩行；寬螢幕的標題旁邊還有圖 */
-    & h1 { font-size: min(9.8vw, 1.6rem + 3vw); }
-
-    @media (width >= 64rem) {
-      & :has(> h1) { padding-block: 1.25rem; }
-      & h1 { font-size: clamp(2rem, 8.9vw - 3.6rem, 4rem); }
-    }
-  }
-
-  /* 星圖的畫布比外框大一圈，字才看得清楚；超出去的星星就裁掉，和看板上一樣 */
-  & .instrument {
-    overflow: hidden;
-
-    @media (width >= 64rem) {
-      width: min(42%, 34rem);
-      height: 17rem;
-    }
-
-    & canvas[data-effect="file-graph"] {
-      width: 144%;
-      height: 144%;
-      margin: -22%;
-    }
-  }
 
   & .status-figures {
     display: flex;

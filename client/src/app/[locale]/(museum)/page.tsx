@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from 'next-intl/server'
+import { BoardWall } from '@/components/board/BoardWall'
 import { Entrance, type EntranceWork } from '@/components/entrance/Entrance'
 import { FloorPlan } from '@/components/entrance/FloorPlan'
 import { WORKS } from '@/content/works'
@@ -40,6 +41,7 @@ export default async function HomePage() {
         <h1 className="text-[clamp(2.5rem,1.4rem+3.6vw,4.75rem)]" data-slot="entrance-title">{t('title')}</h1>
         <p className="max-w-[34rem] text-lg text-muted-foreground">{t('lead')}</p>
       </Entrance>
+      <BoardWall />
       <div className="dark border-y border-line bg-vitrine py-2" data-slot="door-sign">
         <LedSign className="h-16" label={label} params={{ segments, rows: 20 }} />
       </div>

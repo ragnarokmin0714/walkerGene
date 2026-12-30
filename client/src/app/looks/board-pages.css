@@ -3,6 +3,50 @@
  * 顏色、頁首、面板外框和跑馬燈在 board.css。
  */
 :root[data-theme="board"] {
+  /* 標題牆貼著上面那排數字；寬螢幕左半邊是標題，右半邊整塊給儀器 */
+  & .wall:has(> [data-slot="hall-panel"]) { padding-block: 0.5rem 1.25rem; }
+
+  & [data-slot="hall-panel"] {
+    /* 等寬字比較寬，要縮小一點，標題才不會折成兩行 */
+    & h1 { font-size: min(9.8vw, 1.6rem + 3vw); }
+
+    @media (width >= 64rem) {
+      flex-wrap: nowrap;
+      gap: 1.75rem;
+      padding: 0 0 0 1.75rem;
+
+      & > svg { height: 7rem; }
+      & :has(> h1) { padding-block: 1.25rem; }
+      & h1 { font-size: clamp(2rem, 1rem + 2.6vw, 3.5rem); }
+    }
+  }
+
+  /* 星圖的畫布比外框大一圈，字才看得清楚；超出去的星星就裁掉，和看板上一樣 */
+  & .instrument {
+    overflow: hidden;
+    background: radial-gradient(#d3cdae 1px, transparent 1.3px) 0 0 / 15px 15px;
+
+    @media (width >= 64rem) {
+      width: 52%;
+      height: 17rem;
+      border-left: 1px solid var(--line);
+    }
+
+    & canvas[data-effect="file-graph"] {
+      width: 144%;
+      height: 144%;
+      margin: -22%;
+    }
+  }
+
+  /* 作品頁的開頭 */
+  & article.wall {
+    padding-top: 0.25rem;
+
+    & > header { gap: 0.5rem; }
+    & > header h1 { font-size: clamp(2.25rem, 1.4rem + 2.4vw, 3.5rem); }
+  }
+
   /* 數據室的面板照順序換顏色；螢幕裡的 .dark 要用亮的那一組，所以一起指定 */
   & [data-slot="vitrine"]:nth-of-type(6n + 2) { &, & .dark { --hall: var(--early); --tone: #3a8220; } }
   & [data-slot="vitrine"]:nth-of-type(6n + 3) { &, & .dark { --hall: var(--lab); --tone: #9450dc; } }
@@ -28,6 +72,8 @@
   & [data-slot="lab-console"] {
     --vitrine: #f0ecd1;
     --card: #e2ddc2;
+
+    & > :has(> * [data-slot="filter"]) { padding-inline: var(--gutter); }
 
     /* 本來就畫在紙上的特效不必再墊螢幕 */
     & .dark:has(.bg-paper) {
@@ -96,7 +142,35 @@
 
     & [data-slot="shelf-filler"] { display: none; }
     & [data-slot="shelf-ledge"] { border: 0; }
-    & [data-slot="accession"] { color: var(--hall); }
+
+    /* 編號那一行移到最上面，和入口牆上的標題列一樣 */
+    & [data-slot="shelf-item"] {
+      padding-top: 2.1rem;
+
+      & p:has([data-slot="accession"]) {
+        position: absolute;
+        inset: 0 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        padding: 0.4rem 0.7rem;
+        background:
+          linear-gradient(var(--tone) 0 0) 0 100% / 100% 2px no-repeat,
+          rgb(74 68 40 / 7%);
+        font-size: 0.75rem;
+        line-height: 1.5;
+      }
+
+      & p > span { margin: 0; }
+    }
+
+    & [data-slot="accession"] {
+      padding: 0.05rem 0.4rem;
+      border-radius: 2px;
+      background: var(--tone);
+      color: #fff;
+      font-size: inherit;
+    }
   }
 
   /* 滑鼠或鍵盤移到哪一塊，那一塊就亮起外框 */

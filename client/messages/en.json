@@ -66,6 +66,62 @@
       "separator": ". "
     }
   },
+  "wall": {
+    "size": "{count, number} lines",
+    "map": {
+      "title": "Star map",
+      "lead": "one dot is one commit, a big dot is a release",
+      "hint": "Drag the timeline back to any week. Click a cluster to open that work.",
+      "label": "Star map: each of the seven works is a cluster of dots around the museum in the middle, growing day by day; below it is a timeline of commits per week"
+    },
+    "borrowborne": {
+      "caption": "The door opens when the spell compiles.",
+      "label": "A piece of Rust fails to compile, is corrected by following the error message and passes; a door in the wall opens and a small figure walks in",
+      "write": "Write",
+      "compile": "Compile",
+      "open": "Open",
+      "passed": "It compiles. The door is open"
+    },
+    "graphicgene": {
+      "caption": "Pull a handle and the source changes. Try it yourself.",
+      "label": "A curve and four hexagons on an artboard; pulling a handle changes the matching line of the SVG source beside it"
+    },
+    "chonkgene": {
+      "caption": "The pets on the desk, and what each commit was for."
+    },
+    "gamegene": {
+      "caption": "Scan after every hit until one address is left. (Simulated)",
+      "label": "A simulated memory scan: every time the health changes the list is filtered again, from over a million addresses down to one, which is then locked",
+      "value": "Health",
+      "scan": "Scan {step}, equal to {value}",
+      "found": "Found it, only one left",
+      "locked": "Locked: hits no longer hurt"
+    },
+    "reelgene": {
+      "caption": "Cut off, then on again from the same piece.",
+      "label": "Four videos download piece by piece; all stop when the connection drops, go on from the piece where they stopped, and are joined when complete",
+      "online": "Connected",
+      "offline": "Connection lost",
+      "resume": "Going on from piece {piece}",
+      "done": "Joined"
+    },
+    "glassblock": {
+      "caption": "Ads freeze into glass, then fold away.",
+      "label": "A scan runs down a web page; the ads freeze into glass and shrink away, and the article below moves up",
+      "ad": "AD",
+      "count": "{count} blocked"
+    },
+    "dotfiles": {
+      "caption": "Look, install, run again: no change.",
+      "label": "A terminal runs the installer three times: first only showing what it would do, then installing every module, then changing nothing",
+      "wouldRun": "would run",
+      "changed": "installed",
+      "same": "unchanged",
+      "previewed": "Only a look, nothing touched",
+      "installed": "{count} modules installed",
+      "again": "Ran again, {count} changed"
+    }
+  },
   "halls": {
     "works": "Seven works, hung on shelves the way the first site did it.",
     "early": "The personal site and the team project of 2018, both coded by hand, restored as they were and open to visit.",
