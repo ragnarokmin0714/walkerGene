@@ -16,13 +16,16 @@ const DEMO_HOSTS = ['https://ragnarokmin0714.github.io']
 
 const sha256 = (text) => `'sha256-${createHash('sha256').update(text).digest('base64')}'`
 
-const policy = (scriptHashes) => [
+/** 原始頁面對照（public/refs）的字型直接寫在頁面裡 */
+const EMBEDDED_FONT = 'url(data:font/'
+
+const policy = (scriptHashes, fontSources) => [
   'default-src \'self\'',
   `script-src 'self' ${scriptHashes.join(' ')}`,
   // 特效與展架用 style 屬性設定尺寸和角度，屬性沒辦法用雜湊逐一列出
   'style-src \'self\' \'unsafe-inline\'',
   'img-src \'self\' data:',
-  'font-src \'self\'',
+  `font-src ${fontSources}`,
   'media-src \'self\'',
   'connect-src \'self\'',
   `frame-src ${DEMO_HOSTS.join(' ')}`,
@@ -53,7 +56,8 @@ for await (const name of glob('**/*.html', { cwd: OUT })) {
   if (!html.includes('<head>')) throw new Error(`${name} 沒有 <head>，無法寫入 CSP`)
 
   const hashes = [...new Set([...html.matchAll(INLINE_SCRIPT)].map(([, code]) => sha256(code)))]
-  const meta = `<meta http-equiv="Content-Security-Policy" content="${policy(hashes)}">`
+  const fonts = html.includes(EMBEDDED_FONT) ? '\'self\' data:' : '\'self\''
+  const meta = `<meta http-equiv="Content-Security-Policy" content="${policy(hashes, fonts)}">`
 
   await writeFile(file, html.replace('<head>', `<head>${meta}`))
   pages++

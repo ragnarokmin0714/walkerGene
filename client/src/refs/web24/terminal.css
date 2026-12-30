@@ -1,0 +1,109 @@
+/* 橘黑色的終端機：上面一個大畫面，下面十二格圍著中間的主控台 */
+@import '../base.css';
+
+:root {
+  --text: #fff3e2;
+  --dim: #b3a18c;
+  --line: rgb(255 170 80 / 24%);
+  --hot: #ffa63d;
+}
+
+body {
+  background: radial-gradient(circle at 20% 0, #4a2305, #140a03 45%, #0b0603);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+  font-size: clamp(11px, 0.7vw + 6px, 15px);
+}
+
+.terminal { display: grid; max-width: 1080px; margin: auto; padding: 1em; gap: 0.8em; }
+.terminal header { display: grid; align-items: center; gap: 1.1em; grid-template-columns: auto 1fr auto; }
+
+.mark { display: flex; width: 4.6em; height: 4.6em; align-items: end; padding: 1.1em; border-radius: 1.1em; background: linear-gradient(#ffd98a, #ff8a1f); gap: 0.3em; }
+.mark i { flex: 1; height: 45%; border-radius: 0.15em; background: #2b1200; }
+.mark i:nth-child(2) { height: 75%; }
+.mark i:nth-child(3) { height: 100%; }
+
+.terminal h1 { font-weight: 800; font-size: 3em; letter-spacing: -0.03em; line-height: 1; }
+.terminal header p { color: var(--dim); text-align: right; }
+.terminal header b { display: block; color: #ffcb4d; font-size: 1.6em; }
+
+.screen,
+.console,
+#tiles button { border: 1px solid var(--line); border-radius: 0.8em; background: #0d0905; }
+
+.screen { overflow: hidden; }
+
+.bar { display: flex; align-items: center; padding: 0.55em 0.9em; border-bottom: 1px solid var(--line); gap: 1em; }
+.bar span { display: flex; gap: 0.4em; }
+.bar span i { width: 0.7em; height: 0.7em; border-radius: 50%; background: #ff5f57; }
+.bar span i:nth-child(2) { background: #ffbd2e; }
+.bar span i:nth-child(3) { background: #28c840; }
+.bar b { margin: 0 auto; }
+.bar small { color: var(--dim); }
+
+.view { display: grid; padding: 0.8em; aspect-ratio: 1.72; gap: 1em; grid-template-columns: 1fr 15em; }
+#stage { min-width: 0; min-height: 0; }
+.view aside { padding: 1em; border: 1px solid var(--line); border-radius: 0.6em; }
+.view h2 { color: var(--hot); font-weight: 800; font-size: 0.9em; text-transform: uppercase; }
+#about { margin: 0.6em 0 1em; font-weight: 700; font-size: 1.15em; }
+#steps li { padding: 0.6em 0; border-top: 1px solid var(--line); color: var(--dim); }
+
+.wall { display: grid; gap: 0.7em; grid-template-columns: repeat(4, 1fr); }
+#tiles { display: contents; }
+
+#tiles button {
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#tiles div { overflow: hidden; height: 8.6em; padding: 0.4em; pointer-events: none; }
+#tiles .square canvas { height: 13.4em; margin-top: -1.7em; }
+#tiles span { padding: 0.5em 0.8em 0.6em; background: #1a1008; }
+#tiles b { display: block; font-size: 1.1em; }
+#tiles small { display: block; overflow: hidden; color: var(--dim); text-overflow: ellipsis; white-space: nowrap; }
+
+#tiles button:hover,
+#tiles button:focus-visible,
+#tiles .on { border-color: #ffd54a; box-shadow: 0 0 1em rgb(255 190 60 / 45%); outline: 0; }
+
+.console {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  font-family: 'JetBrains Mono', monospace;
+  grid-area: 2 / 2 / span 2 / span 2;
+}
+
+#word { height: 6em; padding: 0.8em 1em 0; }
+.status { display: flex; align-items: center; padding: 0.4em 0.8em; border: 1px solid var(--hot); margin: 0.8em; border-radius: 0.4em; gap: 0.9em; text-transform: uppercase; }
+.status b::before { color: #3ddc84; content: '● '; }
+.status span { color: var(--hot); }
+.status small { white-space: nowrap; }
+#meter { height: 0.5em; flex: 1; border-radius: 1em; background: linear-gradient(var(--hot), var(--hot)) 0 / calc(var(--full, 0) * 100%) no-repeat rgb(255 170 80 / 20%); }
+
+#log { min-height: 8em; flex: 1; padding: 0 0.9em; }
+#log li { display: grid; padding: 0.25em 0; grid-template-columns: 5em 1fr; }
+#log b { color: #3ddc84; }
+#log li:last-child { background: rgb(255 166 61 / 14%); }
+.prompt { min-height: 2.6em; padding: 0.6em 0.9em; font-weight: 700; }
+.prompt::before { color: var(--hot); content: '> '; }
+.prompt::after { background: var(--hot); color: var(--hot); content: '_'; }
+
+.terminal footer { color: var(--dim); font-size: 0.85em; }
+
+@media (width < 720px) {
+  .wall { grid-template-columns: 1fr 1fr; }
+  .console { order: -1; grid-area: auto / 1 / auto / span 2; }
+  .terminal h1 { font-size: 1.7em; }
+  .mark { width: 3.4em; height: 3.4em; padding: 0.8em; }
+  .view { aspect-ratio: auto; grid-template-columns: 1fr; padding: 0.5em; }
+  #stage { aspect-ratio: 1.15; }
+  #steps { display: none; }
+}

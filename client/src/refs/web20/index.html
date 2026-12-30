@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Trading room with a fibre ring</title>
+</head>
+<body>
+<div class="room">
+  <header>
+    <span class="mark" aria-hidden="true">R</span>
+    <h1>Ring // <b>trading room</b></h1>
+    <dl id="figures"></dl>
+    <time id="clock"></time>
+  </header>
+  <div class="tape"><b>Live feed</b><div class="marquee" id="tape"></div></div>
+
+  <main>
+    <div class="side">
+      <div class="pair">
+        <article>
+          <h2>Wallet <i>paper money</i></h2>
+          <p class="label">All-time P&amp;L</p>
+          <strong id="wallet"></strong>
+          <canvas id="matrix" role="img" aria-label="What each bet pays at each price"></canvas>
+        </article>
+        <article>
+          <h2>Shared stars <i>who holds what</i></h2>
+          <canvas id="stars" role="img" aria-label="Stars joined by what they share"></canvas>
+        </article>
+      </div>
+      <article class="ring">
+        <h2>Fibre ring <i>one fibre, one path</i></h2>
+        <canvas id="torus" role="img" aria-label="Thousands of white fibres wound into a ring"></canvas>
+      </article>
+      <article class="river">
+        <h2>Block river <i>five kinds of orders</i></h2>
+        <canvas id="blocks" role="img" aria-label="Columns of stacked blocks moving to the left"></canvas>
+      </article>
+    </div>
+
+    <div class="side">
+      <article class="edge">
+        <h2>Edge oscillator <i>model vs market</i></h2>
+        <canvas id="tide" role="img" aria-label="Two lines and the gap between them"></canvas>
+      </article>
+      <div class="pair">
+      <article class="exits">
+        <h2>Exit simulator <i>three gates</i></h2>
+        <canvas id="exits" role="img" aria-label="Paths that leave through the upper gate, the lower gate or by time"></canvas>
+      </article>
+      <article class="ladder">
+        <h2>Score ladder <i>each decision</i></h2>
+        <canvas id="ladder" role="img" aria-label="Proposals with a score, taken or skipped"></canvas>
+      </article>
+      </div>
+      <article class="metrics">
+        <h2>Price metrics <i>COIN / USD</i></h2>
+        <canvas id="candles" role="img" aria-label="Candles with moving averages"></canvas>
+      </article>
+      <div class="pair">
+        <article class="mix">
+          <h2>Score mix <i>last 90</i></h2>
+          <canvas id="mix" role="img" aria-label="How the scores spread out"></canvas>
+        </article>
+        <article class="mix">
+          <h2>Trade tape <i>every print</i></h2>
+          <canvas id="prints" role="img" aria-label="Trades as bubbles, bigger for bigger trades"></canvas>
+        </article>
+      </div>
+      <article class="log">
+        <h2>Agent log <i>made-up lines</i></h2>
+        <ol id="log"></ol>
+      </article>
+    </div>
+  </main>
+  <footer class="marquee" id="rules"></footer>
+</div>
+<script type="module" src="./page.ts"></script>
+</body>
+</html>

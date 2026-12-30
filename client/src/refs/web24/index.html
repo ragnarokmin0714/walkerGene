@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Twelve tools around one terminal</title>
+</head>
+<body>
+<div class="terminal">
+  <header>
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <h1>Twelve-tool terminal</h1>
+    <p><b>12 tools</b>around one screen</p>
+  </header>
+  <section class="screen">
+    <p class="bar"><span aria-hidden="true"><i></i><i></i><i></i></span><b id="title"></b><small id="note"></small></p>
+    <div class="view"><div id="stage"></div><aside><h2>What it does</h2><p id="about"></p><ol id="steps"></ol></aside></div>
+  </section>
+  <section class="wall">
+    <div id="tiles"></div>
+    <article class="console">
+      <p class="bar"><span aria-hidden="true"><i></i><i></i><i></i></span><b>Terminal</b></p>
+      <canvas id="word" role="img" aria-label="DESK"></canvas>
+      <p class="status"><b>desk</b><span id="now"></span><i id="meter"></i><small id="count"></small></p>
+      <ol id="log"></ol>
+      <p class="prompt" id="prompt"></p>
+    </article>
+  </section>
+  <footer><span>Every model really runs, on made-up prices. Press a tile to put it on the big screen.</span></footer>
+</div>
+<script type="module" src="./page.ts"></script>
+</body>
+</html>

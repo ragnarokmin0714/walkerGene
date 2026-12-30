@@ -8,8 +8,8 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "dev": "next dev -p 3001",
-    "build": "next build && node scripts/csp.mjs",
+    "dev": "pnpm refs && next dev -p 3001",
+    "build": "pnpm refs && next build && node scripts/csp.mjs",
     "preview": "node scripts/serve.mjs",
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint . --fix",
@@ -20,7 +20,8 @@
     "media": "node scripts/media.mjs",
     "photos": "node --disable-warning=ExperimentalWarning scripts/photos.mjs",
     "share": "node scripts/share-image.mjs",
-    "fonts": "node --disable-warning=ExperimentalWarning scripts/font-subsets.mjs"
+    "fonts": "node --disable-warning=ExperimentalWarning scripts/font-subsets.mjs",
+    "refs": "node --disable-warning=ExperimentalWarning scripts/refs.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -54,6 +55,7 @@
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "6.0.3",
+    "vite": "8.4.5",
     "vitest": "^5.1.2"
   }
 }

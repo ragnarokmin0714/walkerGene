@@ -1,0 +1,99 @@
+/* 深藍色的交易室：左邊是纖維環，右邊六塊面板 */
+@import '../base.css';
+
+:root {
+  --text: #e8edf7;
+  --dim: #8792aa;
+  --line: rgb(120 145 190 / 22%);
+  --gold: #ffd54a;
+  --green: #5fe8a0;
+  --red: #ff5470;
+  --blue: #8fd0ea;
+}
+
+body {
+  background: #070b14;
+  color: var(--text);
+  font-size: clamp(10px, 0.6vw + 6px, 13px);
+}
+
+.gold { color: var(--gold); }
+.green { color: var(--green); }
+.red { color: var(--red); }
+.blue { color: var(--blue); }
+
+.room { display: grid; max-width: 1440px; margin: auto; padding: 0.6em; gap: 0.5em; }
+
+.room header { display: grid; align-items: center; gap: 1.4em; grid-template-columns: auto auto 1fr auto; }
+
+.room .mark {
+  display: grid;
+  width: 2.4em;
+  height: 2.4em;
+  border-radius: 0.5em;
+  background: linear-gradient(135deg, #5a8bff, #2b4fb8);
+  font: 800 1.2em Inter, sans-serif;
+  place-content: center;
+}
+
+.room h1 { color: #7fa8ff; font-weight: 800; font-size: 1.5em; letter-spacing: 0.12em; text-transform: uppercase; }
+.room h1 b { color: var(--text); }
+
+#figures { display: flex; justify-content: space-around; gap: 1em; }
+#figures dt { color: var(--dim); font-size: 0.8em; text-transform: uppercase; }
+#figures dd { font-weight: 700; }
+#clock { font-weight: 800; font-size: 1.25em; }
+
+.tape { display: grid; align-items: center; border-block: 1px solid var(--line); gap: 1em; grid-template-columns: auto 1fr; }
+.tape > b { padding: 0.3em 0.9em; background: var(--red); color: #22030a; text-transform: uppercase; }
+
+.room main { display: grid; gap: 0.5em; grid-template-columns: 1fr 1fr; }
+.side { display: flex; min-width: 0; flex-direction: column; gap: 0.5em; }
+.pair { display: grid; gap: 0.5em; grid-template-columns: 1fr 1fr; }
+
+article {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 0.6em 0.8em;
+  border: 1px solid var(--line);
+  background: linear-gradient(#0d1424, #0a0f1b);
+}
+
+article h2 { display: flex; justify-content: space-between; margin-bottom: 0.5em; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+article h2 i { color: var(--dim); font-style: normal; font-weight: 400; letter-spacing: 0; text-transform: none; }
+article canvas { min-height: 0; flex: 1; }
+
+.label { color: var(--dim); font-size: 0.85em; text-transform: uppercase; }
+#wallet { color: var(--green); font-size: 2.1em; line-height: 1.2; }
+#matrix { height: 21em; flex: none; }
+#stars { height: 25em; flex: none; }
+
+.ring { min-height: 44em; flex: 3; }
+.river { min-height: 28em; flex: 2; }
+.edge { height: 17em; }
+.exits,
+.ladder { height: 26em; }
+.metrics { height: 19em; }
+.mix { height: 24em; }
+.log { flex: 1; }
+
+#log li { display: grid; overflow: hidden; padding: 0.2em 0; grid-template-columns: 6.4em 4.8em 1fr; white-space: nowrap; }
+#log i { color: var(--dim); font-style: normal; }
+#log span { white-space: pre; }
+#log li:last-child { background: rgb(143 208 234 / 10%); }
+
+.room footer { padding: 0.5em 0; border-top: 1px solid var(--line); color: var(--dim); }
+
+@media (width < 900px) {
+  .room main { grid-template-columns: 1fr; }
+  .room header { grid-template-columns: auto 1fr auto; }
+  #figures { flex-wrap: wrap; grid-column: 1 / -1; order: 5; }
+  .ring { min-height: 0; height: auto; }
+  .ring canvas { aspect-ratio: 1.1; flex: none; height: auto; }
+}
+
+@media (width < 520px) {
+  .pair { grid-template-columns: 1fr; }
+  .room h1 { font-size: 1.1em; }
+}

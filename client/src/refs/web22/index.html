@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Five helpers and one bowl</title>
+</head>
+<body>
+<div class="sorter">
+  <header><h1><i aria-hidden="true"></i>Morning bowl</h1><p>5 helpers · one pile of notes</p></header>
+  <div class="window">
+    <div class="bar"><span aria-hidden="true"><i></i><i></i><i></i></span><code>- reading everything &nbsp;+ reading five things</code><b>live</b></div>
+    <aside>
+      <h2>Team</h2>
+      <ol id="team"></ol>
+      <div class="runs"><small>Runs at</small><strong>7:00</strong><small>5 left to read</small><p id="lamps" aria-hidden="true"></p></div>
+      <p class="promise">Nothing goes out without your OK.</p>
+    </aside>
+    <main>
+      <canvas id="bowl" role="img" aria-label="Notes pour into a bowl; most are thrown out, five stay"></canvas>
+      <ol id="said"></ol>
+      <div class="ask"><b id="who"></b><p id="ask"></p></div>
+    </main>
+  </div>
+  <ol id="cards"></ol>
+  <footer><b>Stop reading the whole pile.</b><span>Five notes are enough.</span></footer>
+</div>
+<script type="module" src="./page.ts"></script>
+</body>
+</html>

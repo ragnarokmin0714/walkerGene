@@ -7,6 +7,11 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 
+# built from client/src/refs by `pnpm refs`
+client/public/refs/index.html
+client/public/refs/web1[2-9]/
+client/public/refs/web2[0-9]/
+
 # tests
 test-results/
 playwright-report/

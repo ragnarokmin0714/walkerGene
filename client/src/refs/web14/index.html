@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Paper bench: from papers to experiments</title>
+</head>
+<body>
+<div class="paper">
+  <header>
+    <div>
+      <h1>Paper bench</h1>
+      <p>Research papers &gt; reproducible experiments</p>
+    </div>
+    <dl>
+      <div><dt>Papers</dt><dd>64</dd></div>
+      <div><dt>Readers</dt><dd>12</dd></div>
+      <div><dt>Methods</dt><dd>11</dd></div>
+      <div><dt>Ref. scenes</dt><dd>28</dd></div>
+      <div><dt>Further review</dt><dd>4</dd></div>
+    </dl>
+  </header>
+
+  <canvas id="wheel" role="img" aria-label="A printed wheel turns slowly; travellers walk along the lines outside it"></canvas>
+
+  <section>
+    <article>
+      <h2>Investigation feed</h2>
+      <ol id="feed"></ol>
+    </article>
+    <article>
+      <h2>Advection / particle solver</h2>
+      <canvas id="dashes" role="img" aria-label="Short dashes drift, line up and go back"></canvas>
+    </article>
+    <article>
+      <h2>Method workspace</h2>
+      <canvas id="code" role="img" aria-label="Lines of code being typed"></canvas>
+    </article>
+    <article>
+      <h2>Shared scene / difference field</h2>
+      <canvas id="halftone" role="img" aria-label="Two halftone pictures and how far apart they are"></canvas>
+    </article>
+    <article>
+      <h2>Source / extraction routes</h2>
+      <table id="routes">
+        <thead><tr><th>Paper</th><th>Extract</th><th>Code</th><th>Check</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p>Pages &gt; equations &gt; runnable source</p>
+    </article>
+    <article>
+      <h2>Validation / sample buffer</h2>
+      <canvas id="traces" role="img" aria-label="Three hand-drawn traces"></canvas>
+    </article>
+    <article>
+      <h2>12 readers / dispatch</h2>
+      <ol id="readers"></ol>
+      <p>Independent jobs / shared event bus</p>
+    </article>
+    <article>
+      <h2>Method / reference index</h2>
+      <ol id="index"></ol>
+      <p>24 comparisons / made-up results</p>
+    </article>
+  </section>
+</div>
+<script type="module" src="./page.ts"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+/* 單檔頁面共用的底：字型、畫布和跑馬燈。Inter 與 JetBrains Mono 都是 SIL Open Font License 1.1 */
+
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  src: url('./fonts/inter.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 100 800;
+  src: url('./fonts/jetbrains-mono.woff2') format('woff2');
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+h1,
+h2,
+h3 {
+  font: inherit;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+.unsupported {
+  display: grid;
+  height: 100%;
+  place-content: center;
+  padding: 1rem;
+  text-align: center;
+  opacity: 0.75;
+}
+
+.marquee {
+  display: flex;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee .run {
+  display: flex;
+  flex: none;
+  gap: 2em;
+  padding-right: 2em;
+  animation: run var(--lap, 40s) linear infinite;
+}
+
+@keyframes run {
+  to {
+    translate: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

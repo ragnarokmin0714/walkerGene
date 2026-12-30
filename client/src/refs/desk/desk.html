@@ -1,0 +1,93 @@
+<div class="desk">
+  <header>
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <h1>Signal desk <b data-id></b></h1>
+      <p class="hot"><span data-name></span> / 12h replay</p>
+    </div>
+    <div class="price">
+      <small>COIN / USD</small>
+      <strong data-price></strong>
+    </div>
+    <canvas data-fx="twist" role="img" aria-label="Twisted strands"></canvas>
+    <div class="total">
+      <strong data-total></strong>
+      <small data-size></small>
+    </div>
+  </header>
+
+  <div class="tape">
+    <b>Tape / 1m</b>
+    <div class="marquee" id="tape"></div>
+    <time data-clock></time>
+  </div>
+
+  <section class="row top">
+    <article class="panel wide">
+      <h2>Price <i>1m / 60 bars</i></h2>
+      <svg id="candles" viewBox="0 0 260 104" preserveAspectRatio="none" role="img" aria-label="Candles of the last 60 minutes"></svg>
+      <p class="foot"><span data-ref></span><span data-move></span></p>
+    </article>
+    <article class="panel call">
+      <h2>Model call <i>60s</i></h2>
+      <p class="answer"><strong data-call></strong><b data-sure></b></p>
+      <div class="pulse" aria-hidden="true"></div>
+      <dl>
+        <div><dt>P / up</dt><dd data-up></dd></div>
+        <div><dt>P / down</dt><dd data-down></dd></div>
+        <div><dt>Gate</dt><dd class="hot">52.0%</dd></div>
+      </dl>
+    </article>
+    <article class="panel">
+      <h2>Taker flow <i>60m</i></h2>
+      <canvas data-fx="flow" role="img" aria-label="Buying above the line, selling below it"></canvas>
+    </article>
+  </section>
+
+  <section class="stage">
+    <ol class="tiles left"></ol>
+    <div class="core">
+      <h2><span data-method></span><i data-progress></i></h2>
+      <canvas data-fx="core" role="img" aria-label="The centre piece, with ten probes around it"></canvas>
+      <p class="corner a"><small>Entry</small><span data-entry></span></p>
+      <p class="corner b"><small>Exit</small><span data-exit></span></p>
+      <p class="corner c"><small>High</small><span data-high></span></p>
+      <p class="corner d"><small>Low</small><span data-low></span></p>
+      <canvas data-fx="robots" role="img" aria-label="Small robots walking"></canvas>
+    </div>
+    <ol class="tiles right"></ol>
+    <svg class="wires" aria-hidden="true"></svg>
+  </section>
+
+  <section class="row bottom">
+    <article class="panel">
+      <h2>Cumulative P&amp;L <i>USD</i></h2>
+      <svg id="total" viewBox="0 0 200 100" preserveAspectRatio="none" role="img" aria-label="Total over twelve hours"></svg>
+      <p class="hours"><span>00h</span><span>03h</span><span>06h</span><span>09h</span><span>12h</span></p>
+      <dl>
+        <div><dt>High water</dt><dd class="up" data-peak></dd></div>
+        <div><dt>Max drawdown</dt><dd class="down" data-drop></dd></div>
+      </dl>
+    </article>
+    <article class="panel">
+      <h2>Session <i data-minutes></i></h2>
+      <canvas data-fx="gauge" role="img" aria-label="Share of trades won"></canvas>
+    </article>
+    <article class="panel">
+      <h2>Trade log <i>60s</i></h2>
+      <table>
+        <thead><tr><th>Open</th><th>Call</th><th>Gross</th><th>Total</th></tr></thead>
+        <tbody id="log"></tbody>
+      </table>
+    </article>
+  </section>
+
+  <section class="row strip"></section>
+
+  <footer>
+    <span class="hot">COINUSD</span>
+    <span>12h replay</span>
+    <div class="charge" role="img" aria-label="How much of the day has passed"></div>
+    <small>All numbers are made up</small>
+  </footer>
+</div>

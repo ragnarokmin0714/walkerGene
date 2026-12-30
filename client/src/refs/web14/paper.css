@@ -1,0 +1,146 @@
+/* 白紙上的論文實驗室：黑色等寬字、一個大輪子、八格小圖 */
+@import '../base.css';
+
+:root {
+  --ink: #141414;
+  --dim: #6b6b68;
+  --line: #d9d9d4;
+}
+
+body {
+  background: #fafaf8;
+  color: var(--ink);
+  font-size: clamp(10px, 0.9vw + 5px, 13px);
+}
+
+.paper {
+  display: grid;
+  gap: 1em;
+  max-width: 1240px;
+  margin: auto;
+  padding: 1em;
+}
+
+.paper header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  gap: 3em;
+  padding-bottom: 0.7em;
+  border-bottom: 2px solid var(--ink);
+}
+
+.paper h1 {
+  font-weight: 800;
+  font-size: 1.9em;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.paper header p,
+.paper dt,
+article > p { color: var(--dim); text-transform: uppercase; }
+
+.paper dl {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.paper dl > div { text-align: center; }
+.paper dt { font-size: 0.85em; }
+.paper dd { font-weight: 800; font-size: 1.35em; }
+
+#wheel { aspect-ratio: 1.08; max-height: 78vh; }
+
+.paper section {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8em;
+}
+
+article {
+  display: flex;
+  min-width: 0;
+  min-height: 17.5em;
+  flex-direction: column;
+  padding: 0.8em 0.9em;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+article h2 {
+  margin-bottom: 0.7em;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+article canvas { height: 0; min-height: 0; flex: 1; }
+article > p { margin-top: auto; font-size: 0.8em; }
+
+#feed { overflow: hidden; }
+
+#feed li {
+  display: grid;
+  grid-template-columns: 2.6em 3.6em 1fr;
+  line-height: 1.55;
+  white-space: nowrap;
+}
+
+#feed i { color: var(--dim); font-style: normal; }
+#feed span { overflow: hidden; text-overflow: ellipsis; }
+#feed li:last-child { font-weight: 800; }
+
+#routes { width: 100%; border-collapse: collapse; }
+
+#routes th {
+  color: var(--dim);
+  font-weight: 400;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+#routes td { padding: 0.3em 0.35em; background: linear-gradient(var(--line), var(--line)) 0 80% / 96% 1px no-repeat; }
+#routes .on { background: var(--ink); color: #fff; }
+#routes .done { background: #e2e2dd; }
+
+#readers {
+  display: grid;
+  gap: 0.55em 1.2em;
+  grid-template-columns: 1fr 1fr;
+}
+
+#readers li {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.8em 3.8em 1fr;
+}
+
+#readers i {
+  height: 0.9em;
+  background: linear-gradient(var(--ink), var(--ink)) 0 / calc(var(--full, 0) * 100%) 100% no-repeat #e2e2dd;
+  transition: background-size 0.8s;
+}
+
+#index { display: grid; gap: 0.18em; }
+
+#index li {
+  display: grid;
+  align-items: center;
+  gap: 0.25em;
+  grid-template-columns: 2.4em repeat(14, 1fr) 4.2em;
+}
+
+#index i { height: 0.72em; background: var(--ink); }
+#index span { color: var(--dim); text-align: right; }
+#index .on { background: #dcdcd6; }
+
+@media (width < 900px) {
+  .paper section { grid-template-columns: 1fr 1fr; }
+}
+
+@media (width < 620px) {
+  .paper header { grid-template-columns: 1fr; gap: 0.8em; }
+  .paper section { grid-template-columns: 1fr; }
+  .paper dl { grid-template-columns: repeat(3, 1fr); gap: 0.6em; }
+  article { min-height: 16em; }
+}
