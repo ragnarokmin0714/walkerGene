@@ -50,11 +50,17 @@ export const FOOT_PATH = {
   narrow: [[0.8, 0.06], [0.2, 0.1], [0.06, 0.2], [0.5, 0.3], [0.95, 0.36], [0.9, 0.5], [0.1, 0.56], [0.05, 0.7], [0.9, 0.76], [0.94, 0.9]],
 } as const
 
-/** 兩張設計稿用同一個標誌 */
-const LOGO_KEPT: Localized = {
-  'zh-TW': '左上角的標誌是當年自己畫的原圖，六角形、潑墨和字各照設計稿上的顏色換過。',
+/** 兩張設計稿用同一個標誌，顏色各自照圖上的換；素白的那張圖上看不到六角形 */
+const RED_LOGO: Localized = {
+  'zh-TW': '左上角的標誌是當年自己畫的原圖，六角形、潑墨和字照設計稿上的顏色換過。',
   en: 'The logo is the original artwork, with its hexagons, ink and letters recoloured to match the design.',
   ja: '左上のロゴは当時自分で描いた原画です。六角形、墨、文字の色はデザイン画に合わせています。',
+}
+
+const WHITE_LOGO: Localized = {
+  'zh-TW': '左上角的標誌是當年自己畫的原圖，照設計稿拿掉六角形，只留潑墨和字，顏色也照圖上的換過。',
+  en: 'The logo is the original artwork; as in the design, the hexagons are gone and only the ink and the letters remain, recoloured to match.',
+  ja: '左上のロゴは当時自分で描いた原画です。デザイン画のとおり六角形を外して墨と文字だけにし、色も合わせています。',
 }
 
 export const RED_DRAFT: Restoration = {
@@ -66,9 +72,9 @@ export const RED_DRAFT: Restoration = {
     ja: '作品集の付録に残っていた、作られなかったトップページのデザイン。2026 年に絵のとおりウェブページにしました。割れる写真、書ける黒板、スクロールで回る計器。',
   },
   kept: {
-    'zh-TW': ['暗紅色的底、黑色的歪框、粗白邊，和每一塊的位置。', '剪紙字的標題、白色的科技線條、木框黑板、下面的梯形說明。', LOGO_KEPT['zh-TW']],
-    en: ['The dark red ground, the crooked black frames with thick white edges, and where each block sits.', 'The cut-out headings, white technical line work, wooden blackboard and trapezoid text panel.', LOGO_KEPT.en],
-    ja: ['暗い赤の地、ゆがんだ黒い枠と太い白縁、それぞれの配置。', '切り紙の見出し、白いテクニカルな線画、木枠の黒板、下の台形の説明。', LOGO_KEPT.ja],
+    'zh-TW': ['暗紅色的底、黑色的歪框、粗白邊，和每一塊的位置。', '剪紙字的標題、白色的科技線條、木框黑板、下面的梯形說明。', RED_LOGO['zh-TW']],
+    en: ['The dark red ground, the crooked black frames with thick white edges, and where each block sits.', 'The cut-out headings, white technical line work, wooden blackboard and trapezoid text panel.', RED_LOGO.en],
+    ja: ['暗い赤の地、ゆがんだ黒い枠と太い白縁、それぞれの配置。', '切り紙の見出し、白いテクニカルな線画、木枠の黒板、下の台形の説明。', RED_LOGO.ja],
   },
   changed: {
     'zh-TW': [
@@ -104,9 +110,9 @@ export const WHITE_DRAFT: Restoration = {
     ja: '「緋の構成」と同じときに描いた、もう一枚のトップページのデザイン。2026 年にウェブページにしました。スクロールで進む足あと、墨からにじむ写真、ぬぐえる霧、傘にはじかれる雨。',
   },
   kept: {
-    'zh-TW': ['一層一層的白紙、斜斜的摺痕、籤頁一樣的選單，和每一塊的位置。', '霧裡的人影、長椅和傘、枯樹、墨漬，還有一路往下走的腳印。', LOGO_KEPT['zh-TW']],
-    en: ['The layers of white paper, slanted folds, tab-like menu, and where each block sits.', 'The figures in the fog, the bench and umbrella, the bare tree, the ink blot, and the footprints walking down the page.', LOGO_KEPT.en],
-    ja: ['重なる白い紙、斜めの折り目、見出し札のようなメニュー、それぞれの配置。', '霧の中の人影、ベンチと傘、枯れ木、墨のしみ、下へ続く足あと。', LOGO_KEPT.ja],
+    'zh-TW': ['一層一層的白紙、斜斜的摺痕、籤頁一樣的選單，和每一塊的位置。', '霧裡的人影、長椅和傘、枯樹、墨漬，還有一路往下走的腳印。', WHITE_LOGO['zh-TW']],
+    en: ['The layers of white paper, slanted folds, tab-like menu, and where each block sits.', 'The figures in the fog, the bench and umbrella, the bare tree, the ink blot, and the footprints walking down the page.', WHITE_LOGO.en],
+    ja: ['重なる白い紙、斜めの折り目、見出し札のようなメニュー、それぞれの配置。', '霧の中の人影、ベンチと傘、枯れ木、墨のしみ、下へ続く足あと。', WHITE_LOGO.ja],
   },
   changed: {
     'zh-TW': [
