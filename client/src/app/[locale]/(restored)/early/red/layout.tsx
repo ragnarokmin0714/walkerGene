@@ -12,6 +12,7 @@ import { HudField } from '@/effects/hud-field'
 import { cn } from '@/lib/utils'
 import { draftBody } from '../draft-font'
 import '../drafts.css'
+import './nav.css'
 import './red.css'
 
 /** 圖上標題那種又重又歪的字 */

@@ -2,8 +2,8 @@
 .red-login { display: grid; }
 
 .red-login-title {
-  --out: 3% 0, 100% 14%, 94% 100%, 0 88%;
-  --in: 7% 12%, 95% 23%, 90% 87%, 4% 76%;
+  --out: 0.32em 0, 100% 0.26em, calc(100% - 0.4em) 100%, 0 calc(100% - 0.16em);
+  --in: 0.56em 0.2em, calc(100% - 0.3em) 0.44em, calc(100% - 0.6em) calc(100% - 0.2em), 0.29em calc(100% - 0.34em);
 
   justify-self: end;
   z-index: 2;
@@ -11,7 +11,7 @@
   margin: 0 2% -3.5rem 0;
   font-size: clamp(2.2rem, 6vw, 5.5rem);
 
-  & > * { padding: 0.7em 1em; }
+  & > * { padding: 0.56em 1.1em 0.5em 0.9em; }
 }
 
 .dial-login {

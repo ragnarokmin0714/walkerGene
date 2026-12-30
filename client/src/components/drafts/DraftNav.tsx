@@ -26,7 +26,7 @@ export function DraftNav({ look }: { look: DraftLook }) {
         {ITEMS.map(({ label, page }) => (
           <li key={label} data-lock={label.toUpperCase()}>
             <Link aria-current={current === page ? 'page' : undefined} href={page ? `/early/${look}/${page}` : `/early/${look}`}>
-              <span>{label}</span>
+              <span><span>{label}</span></span>
             </Link>
           </li>
         ))}

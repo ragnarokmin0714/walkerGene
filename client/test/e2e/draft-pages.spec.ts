@@ -3,14 +3,58 @@ import { DRAFT_QUESTIONS } from '../../src/content/draft-questions'
 import { PHOTOS } from '../../src/content/photos'
 import { accession, WORKS } from '../../src/content/works'
 import { expect, test } from './fixtures'
+import type { Page } from '@playwright/test'
 
 const RED = '/zh-TW/early/red'
 const WHITE = '/zh-TW/early/white'
 const altOf = (id: keyof typeof PHOTOS) => PHOTOS[id].alt['zh-TW']
 
+/** 標籤和標題的黑塊離白框的邊最近有多近（px）；負的就是戳出去了 */
+const whiteEdges = (page: Page) => page.evaluate(() => {
+  const corners = (element: HTMLElement) => {
+    const size = [element.offsetWidth, element.offsetHeight]
+    const parts = getComputedStyle(element).clipPath.match(/calc\([^)]*\)|[\d.]+(?:%|px)/g) ?? []
+    const values = parts.map((part, i) => {
+      const [, percent = '0'] = /([\d.]+)%/.exec(part) ?? []
+      const [, sign = '', length = '0'] = /(- ?|\+ ?)?([\d.]+)px/.exec(part) ?? []
+
+      return size[i % 2] * Number(percent) / 100 + Number(length) * (sign.startsWith('-') ? -1 : 1)
+    })
+
+    return [0, 2, 4, 6].map((i) => [values[i], values[i + 1]])
+  }
+
+  return [...document.querySelectorAll<HTMLElement>('.red-nav a, .red-shard:is(h1, h2, [class*="-title"])')].map((frame) => {
+    const outer = corners(frame)
+    const inner = corners(frame.firstElementChild as HTMLElement)
+    const gaps = outer.flatMap(([x, y], i) => {
+      const [nextX, nextY] = outer[(i + 1) % 4]
+      const [dx, dy] = [nextX - x, nextY - y]
+
+      return inner.map(([px, py]) => (dx * (py - y) - dy * (px - x)) / Math.hypot(dx, dy))
+    })
+
+    return { label: frame.textContent, gap: Math.min(...gaps) }
+  })
+})
+
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
 })
+
+for (const slug of ['', 'gallery/', 'shopping/', 'qa/', 'login/']) {
+  test(`緋紅構成 /${slug}：標籤和標題的黑塊都在白框裡，不會戳出去`, async ({ page }) => {
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto(`${RED}/${slug}`)
+
+      const edges = await whiteEdges(page)
+
+      expect(edges.length).toBeGreaterThan(5)
+      for (const { label, gap } of edges) expect(gap, `${width}px 的 ${label}`).toBeGreaterThan(1)
+    }
+  })
+}
 
 test.describe('緋紅構成的分頁', () => {
   test('藝廊：挑哪一張，敲碎之後露出的就是哪一張', async ({ page }) => {
