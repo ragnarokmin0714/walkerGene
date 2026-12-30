@@ -159,7 +159,7 @@
   },
   "drafts": {
     "menu": "首頁提案的選單",
-    "neverOpened": "商店從來沒有開過。",
+    "home": "WalkerGene，回到這個作品的首頁",
     "red": {
       "smash": "敲碎它",
       "smashHint": "露出下一張",
@@ -173,7 +173,24 @@
       },
       "wipe": "全部擦掉",
       "pickUp": "拿一支粉筆，在黑板上畫。",
-      "putBack": "再按一次就放回去。"
+      "putBack": "再按一次就放回去。",
+      "pick": "第 {number} 張，共 {total} 張：{alt}。按一下，敲碎現在這一張，換成它",
+      "pickHint": "挑一張，現在這一張就會碎開。",
+      "shutterUp": "拉起鐵捲門",
+      "shutterDown": "放下鐵捲門",
+      "shutterHint": "按一下，或抓著上下推。",
+      "shelf": "架上的作品",
+      "notForSale": "非賣品",
+      "shopNote": "商店從來沒有開過，架上的東西只能看。",
+      "questions": "黑板上的問題",
+      "chooseQuestion": "選一題，粉筆會把答案寫在這裡。",
+      "dial": "八圈的密碼轉盤，每一圈的缺口停在哪裡由代號決定",
+      "name": "名字",
+      "code": "代號",
+      "unlock": "開鎖",
+      "loginHint": "隨便打都可以。差一個字，八圈的位置就全部不一樣。",
+      "loginSafe": "這是展品：不會送出，也不會存下來。別輸入真正在用的密碼。",
+      "welcome": "八個缺口都對到正上方，鎖開了。"
     },
     "white": {
       "reveal": "第 {number} 張，共 {total} 張：{alt}。按一下，讓墨把下一張暈開",
@@ -188,7 +205,23 @@
       "letters": "墨滴聚成 WALKER GENE 這幾個字",
       "lettersHint": "點一下，把字打散。",
       "again": "{alt}。按一下，讓它再從墨裡暈開一次",
-      "shake": "搖一搖樹"
+      "shake": "搖一搖樹",
+      "pick": "第 {number} 張，共 {total} 張：{alt}。按一下，讓墨把它暈開",
+      "pickHint": "抽一張出來，墨會把它的顏色暈回來。",
+      "pack": "裝進信封",
+      "unpack": "拿出來",
+      "receipt": "收據",
+      "receiptEmpty": "還沒有裝任何東西。",
+      "item": "0 元",
+      "total": "合計",
+      "count": "{count} 件",
+      "receiptNote": "商店從來沒有開過，所以不收錢。點名稱可以到展區看。",
+      "slipHint": "點一張紙條，墨會從那裡暈開。",
+      "sign": "落款",
+      "signName": "名字",
+      "signHint": "最多 12 個字。不會送出，也不會存下來。",
+      "signed": "墨聚成了「{name}」。按一下可以打散。",
+      "signature": "墨滴聚成「{name}」"
     }
   },
   "data": {

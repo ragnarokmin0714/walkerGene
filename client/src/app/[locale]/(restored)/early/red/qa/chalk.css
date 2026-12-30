@@ -1,0 +1,76 @@
+/* 黑板上的問與答；粉筆溝和木框在 board.css */
+.red-questions {
+  max-width: 78rem;
+  padding-top: clamp(3.5rem, 6vw, 5.5rem);
+
+  & .red-daily-title { top: 0.5rem; }
+  & .red-daily-title > * { padding-inline: 1.6em; }
+  & .board-slate { grid-template-columns: 5fr 6fr; padding-top: clamp(3rem, 6vw, 5rem); }
+}
+
+.chalk-questions {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+
+  & button {
+    width: 100%;
+    padding: 0.6rem 0.5rem;
+    border-bottom: 2px dashed rgb(246 244 232 / 45%);
+    color: #f6f4e8;
+    cursor: pointer;
+    filter: url("#chalk-grain");
+    font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+    font-weight: 600;
+    text-align: left;
+    transition: translate 0.2s;
+  }
+
+  & button::before {
+    display: inline-block;
+    width: 1.5em;
+    color: #ffe45c;
+    content: '?';
+  }
+
+  & button:hover { translate: 0.4rem 0; }
+
+  & [aria-expanded="true"] {
+    border-bottom: 3px solid #ffe45c;
+    color: #ffe45c;
+
+    &::before { content: '→'; }
+  }
+}
+
+.chalk-answers {
+  display: grid;
+  align-content: start;
+  padding: 0.5rem 0 1rem clamp(0rem, 2vw, 2rem);
+  color: #f6f4e8;
+  filter: url("#chalk-grain");
+  font-size: clamp(1.15rem, 1.75vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.95;
+
+  & p { grid-area: 1 / 1; }
+  & p:not([data-shown]) { visibility: hidden; }
+
+  /* 一行一行寫出來：同一條底色依序經過每一行，露到哪裡就寫到哪裡 */
+  & span {
+    background: linear-gradient(#f6f4e8 0 0) no-repeat 0 0 / 100% 100%;
+    background-clip: text;
+  }
+}
+
+[data-motion="on"] .chalk-answers [data-shown] span { animation: chalk-write 3.2s linear; }
+
+@keyframes chalk-write {
+  from { background-size: 0 100%; color: transparent; }
+  99% { background-size: 100% 100%; color: transparent; }
+}
+
+@media (width < 48rem) {
+  .red-questions .board-slate { grid-template-columns: 1fr; padding-top: 3.5rem; }
+  .chalk-answers { padding: 1rem 0; }
+}

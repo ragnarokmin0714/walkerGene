@@ -62,7 +62,7 @@ for (const theme of THEMES) {
 for (const path of PAGE_PATHS.filter((page) => /^\/early\/./.test(page))) {
   test(`${path} 沒有無障礙問題`, async ({ page }) => {
     await open(page, path, THEMES[0])
-    // 舊站的顏色照原樣留著，對比不夠也不改；博物館自己加的上下兩條照樣要檢查。照設計圖新做的兩頁沒有這個理由
+    // 舊站的顏色照原樣留著，對比不夠也不改；博物館自己加的上下兩條照樣要檢查。照設計圖新做的兩個作品沒有這個理由
     const ignored = /red|white/.test(path) ? [] : ['color-contrast', 'link-in-text-block']
 
     expect(await problems(new AxeBuilder({ page }).disableRules(ignored))).toEqual([])

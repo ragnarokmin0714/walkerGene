@@ -1,3 +1,4 @@
+import { DRAFT_PAGES } from '../content/draft-pages'
 import { WORKS } from '../content/works'
 import { HALLS } from './halls'
 
@@ -10,7 +11,6 @@ export const PAGE_PATHS: readonly string[] = [
   '/early/walkergene/gallery/',
   '/early/walkergene/travel/',
   '/early/walkergene/login/',
-  '/early/red/',
-  '/early/white/',
+  ...['red', 'white'].flatMap((look) => ['', ...DRAFT_PAGES].map((page) => `/early/${look}/${page && `${page}/`}`)),
   '/early/chaser/',
 ]

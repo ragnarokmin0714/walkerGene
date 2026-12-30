@@ -1,6 +1,7 @@
 /*
- * 首頁提案・紅版：暗紅色的底、歪斜的黑色碎片、粗白邊、白色的科技線條。
- * 位置和比例照作品集附件上的圖；手機改成一欄。黑板在 board.css。
+ * 緋紅構成：暗紅色的底、歪斜的黑色碎片、粗白邊、白色的科技線條。
+ * 位置和比例照作品集附件上的圖；手機改成一欄。
+ * 這裡是五頁共用的和首頁的；黑板在 board.css，其他頁的樣式跟著各自的頁面。
  */
 .red {
   --red: #8f2323;
@@ -68,7 +69,7 @@
 
 [data-motion="on"] [data-reveal]:not([data-shown]) .cut-letters i { opacity: 0; }
 
-[data-motion="on"] :is([data-shown], .red-work) .cut-letters i {
+[data-motion="on"] :is([data-shown], .red-work, .red-page) .cut-letters i {
   animation: cut-slam 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) calc(var(--i) * 55ms + 0.1s) backwards;
 }
 
@@ -101,13 +102,12 @@
     &:hover { transform: translateY(-4px) rotate(-2deg); }
   }
 
-  & :is(a, button) {
+  & a {
     display: block;
     padding: 0.55rem 0.7rem;
     background: var(--paper);
     clip-path: polygon(12% 14%, 100% 0, 91% 86%, 0 100%);
     color: #fff;
-    cursor: pointer;
     font: 400 clamp(0.8rem, 1.75vw, 1.5rem) / 1 var(--font-poster), sans-serif;
     text-transform: uppercase;
   }
@@ -120,27 +120,18 @@
     rotate: -2deg;
   }
 
-  & li:nth-child(even) :is(a, button) { clip-path: polygon(8% 0, 98% 12%, 92% 100%, 0 90%); }
-  & li:last-child span, & :is(a, button):hover { color: var(--blood); }
-  & [data-refused] { animation: red-refuse 0.45s; }
+  & li:nth-child(even) a { clip-path: polygon(8% 0, 98% 12%, 92% 100%, 0 90%); }
+  & li:last-child span, & a:hover { color: var(--blood); }
+
+  /* 現在這一頁：整片翻成黃色 */
+  & li [aria-current] span { background: var(--sun); color: #1d1300; }
 }
 
-@keyframes red-refuse {
-  20%, 60% { translate: -9px 0; rotate: -3deg; }
-  40%, 80% { translate: 9px 0; rotate: 3deg; }
-}
-
-.red-closed {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  padding: 0.3rem 0.8rem;
-  background: var(--sun);
-  color: #1d1300;
-  font-size: 0.95rem;
-  rotate: 1.5deg;
-
-  &:not([data-shown]) { visibility: hidden; }
+/* 藝廊以外的分頁 */
+.red-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
 }
 
 /* 最新作品：左邊三成八放標題和槌子，右邊一整片白 */
@@ -357,8 +348,7 @@
 @media (width < 48rem) {
   .red-head { flex-direction: column; align-items: stretch; margin-bottom: -1.5rem; }
   .red-nav ul { justify-content: center; }
-  .red-nav :is(a, button) { font-size: 1.05rem; }
-  .red-closed { right: 50%; translate: 50%; white-space: nowrap; }
+  .red-nav a { font-size: 1.05rem; }
   .red-work { grid-template: auto auto auto / 1fr; }
   .red-work-title { margin-right: 12%; font-size: clamp(1.6rem, 9.2vw, 2.4rem); }
   .red-window { --out: 2% 4%, 100% 0, 97% 97%, 0 100%; grid-area: 2 / 1; margin: 0; padding: 9% 7%; }

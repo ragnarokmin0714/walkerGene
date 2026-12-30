@@ -1,0 +1,79 @@
+/* 一疊紙條；墨從按下去的地方暈開，蓋滿整張 */
+.ink-slips {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 58rem);
+
+  & ul { display: grid; gap: 0.9rem; }
+}
+
+.ink-slip {
+  --bleed: 3.5rem;
+
+  position: relative;
+  overflow: clip;
+  background: linear-gradient(#fff, #f6f7f8);
+  box-shadow: 0 0.2rem 0.7rem rgb(0 0 0 / 28%);
+
+  &:nth-child(odd) { margin-right: clamp(0rem, 6vw, 6rem); }
+  &:nth-child(even) { margin-left: clamp(0rem, 6vw, 6rem); }
+
+  & > button {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 1.1rem 1.5rem;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-align: left;
+    transition: color 0.3s, translate 0.2s;
+
+    &:hover { translate: 0.4rem 0; }
+    &:focus-visible { outline: 3px solid currentcolor; outline-offset: -6px; }
+  }
+
+  /* 高度從 0 長到剛好放得下 */
+  & > div {
+    position: relative;
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.45s;
+  }
+
+  & p {
+    overflow: hidden;
+    padding: 0 1.5rem;
+    line-height: 1.85;
+    font-size: 1.05rem;
+    opacity: 0;
+    transition: opacity 0.2s, padding 0.45s;
+  }
+
+  &[data-open] {
+    color: #fff;
+
+    & > div { grid-template-rows: 1fr; }
+    & p { padding-bottom: 1.4rem; opacity: 1; transition: opacity 0.5s 0.3s, padding 0.45s; }
+    & .ink-spread i { clip-path: circle(140% at var(--from)); visibility: visible; transition: clip-path 1.1s cubic-bezier(0.2, 0.6, 0.3, 1); }
+  }
+}
+
+/* 墨比紙條大一圈，毛邊才不會露出底下的紙 */
+.ink-spread {
+  --from: calc(var(--bleed) + (100% - var(--bleed) * 2) * var(--x)) calc(var(--bleed) + var(--y));
+
+  position: absolute;
+  inset: calc(var(--bleed) * -1);
+  filter: url("#ink-edge");
+  pointer-events: none;
+
+  & i {
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    clip-path: circle(0% at var(--from));
+    transition: clip-path 0.5s ease-in, visibility 0s 0.5s;
+    visibility: hidden;
+  }
+}

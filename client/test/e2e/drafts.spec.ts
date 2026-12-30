@@ -22,22 +22,23 @@ const painted = (canvas: Locator, area: readonly number[] = [0, 0, 1, 1]) => can
 
 const picture = (canvas: Locator) => canvas.evaluate((element) => (element as HTMLCanvasElement).toDataURL())
 
-for (const [path, color] of [[RED, '紅'], [WHITE, '白']]) {
-  test(`${color}版：商店沒有開過，其他選項通往當年的網站`, async ({ page }) => {
+for (const [path, name] of [[RED, '緋紅構成'], [WHITE, '素白行跡']]) {
+  test(`${name}：選單通往自己的四個分頁，現在這一頁會標出來`, async ({ page }) => {
     await page.goto(path)
 
     const menu = page.getByRole('navigation', { name: '首頁提案的選單' })
 
-    const shop = menu.getByRole('button', { name: 'Shopping' })
+    for (const [label, slug] of [['Gallery', 'gallery/'], ['Shopping', 'shopping/'], ['Q&A', 'qa/'], ['Login', 'login/'], ['Home', '']]) {
+      const link = menu.getByRole('link', { name: label })
 
-    await shop.press('Enter')
-    await expect(menu.getByRole('status')).toHaveText('商店從來沒有開過。')
-    await expect(shop).toBeFocused()
-    await menu.getByRole('link', { name: 'Gallery' }).click()
-    await expect(page).toHaveURL('/zh-TW/early/walkergene/gallery/')
+      await link.click()
+      await expect(page).toHaveURL(`${path}${slug}`)
+      await expect(link).toHaveAttribute('aria-current', 'page')
+      await expect(menu.locator('[aria-current]')).toHaveCount(1)
+    }
   })
 
-  test(`${color}版：停用動態時畫面停著不動`, async ({ page }) => {
+  test(`${name}：停用動態時畫面停著不動`, async ({ page }) => {
     await countFrames(page)
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto(path)
@@ -47,7 +48,7 @@ for (const [path, color] of [[RED, '紅'], [WHITE, '白']]) {
   })
 }
 
-test.describe('紅版', () => {
+test.describe('緋紅構成', () => {
   test.beforeEach(async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto(RED)
@@ -101,7 +102,7 @@ test.describe('紅版', () => {
   })
 })
 
-test.describe('白版', () => {
+test.describe('素白行跡', () => {
   test.beforeEach(async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
   })

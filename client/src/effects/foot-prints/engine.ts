@@ -121,7 +121,7 @@ export default defineSketch<FootPrintsParams>(({ ctx, initial, params, redraw })
       if (key !== laid) {
         laid = key
         dry = avoid ? pageBoxes(ctx.canvas, avoid) : []
-        steps = layTrail(width < 768 && narrow || path, width, total, length * 1.25).filter((step) => !isDry(step, length * 0.5))
+        steps = layTrail(width < 768 && narrow || path, width, total, length * 1.25).filter((step) => !isDry(step, length * 0.65))
         pressed = steps.map(({ y }) => Number(y < top + height * FRONT))
       }
       ctx.translate(0, -top)

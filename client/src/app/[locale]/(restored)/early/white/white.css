@@ -1,6 +1,7 @@
 /*
- * 首頁提案・白版：一層一層的白紙、斜斜的摺痕、籤頁一樣的選單、墨漬與霧。
+ * 素白行跡：一層一層的白紙、斜斜的摺痕、籤頁一樣的選單、墨漬與霧。
  * 位置和比例照作品集附件上的圖；手機改成一欄。
+ * 這裡是五頁共用的和首頁的；其他頁的樣式跟著各自的頁面。
  */
 .white {
   --ink: #17181b;
@@ -84,34 +85,31 @@
     &:hover, &:focus-within { translate: 0 6px; }
   }
 
-  & :is(a, button) {
+  & a {
     display: block;
     padding: 0.85rem 2.6rem 0.75rem;
     background: linear-gradient(#fff, #f0f1f3);
     clip-path: polygon(1.8rem 0, 100% 0, calc(100% - 1.8rem) 100%, 0 100%);
-    cursor: pointer;
     font: 400 clamp(0.75rem, 1.05vw, 1rem) / 1.2 var(--font-wide), sans-serif;
   }
 
-  & :is(a, button):focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }
-  & [data-refused] { animation: white-refuse 0.6s; transform-origin: 50% 0; }
+  & a:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }
+
+  /* 現在這一頁：抽出來一截，沾滿了墨 */
+  & li:has([aria-current]) { translate: 0 8px; }
+  & [aria-current] { background: var(--ink); color: #fff; }
+  & [aria-current]:focus-visible { outline-color: #fff; }
 }
 
-/* 沒有開的那一片翻起來看一下，背面是空的 */
-@keyframes white-refuse {
-  45% { transform: perspective(300px) rotateX(74deg); background: #c9ccd1; }
-}
-
-.white-closed {
-  position: absolute;
-  top: calc(100% + 0.6rem);
-  right: 0;
-  padding: 0.3rem 0.9rem;
-  background: var(--ink);
-  color: #fff;
-  font-size: 0.95rem;
-
-  &:not([data-shown]) { visibility: hidden; }
+/* 藝廊以外的分頁 */
+.white-page {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  width: 100%;
+  max-width: 88rem;
+  min-height: 60svh;
+  align-content: start;
+  margin-inline: auto;
 }
 
 /* 白邊的照片，浮在紙上 */
@@ -313,8 +311,7 @@
   .white > .white-folds i:nth-child(4) { display: none; }
   .white-head { flex-direction: column; align-items: center; }
   .white-nav ul { justify-content: center; row-gap: 0.5rem; }
-  .white-nav :is(a, button) { padding: 0.8rem 1.9rem 0.7rem; clip-path: polygon(1.2rem 0, 100% 0, calc(100% - 1.2rem) 100%, 0 100%); font-size: 0.8rem; }
-  .white-closed { right: 50%; translate: 50%; white-space: nowrap; }
+  .white-nav a { padding: 0.8rem 1.9rem 0.7rem; clip-path: polygon(1.2rem 0, 100% 0, calc(100% - 1.2rem) 100%, 0 100%); font-size: 0.8rem; }
   .white-work { grid-template: auto auto auto / 1fr; gap: 1rem; }
   .white-work .white-title { justify-self: start; margin: 0; padding-left: 0; }
   .white-work .fog-lens { justify-self: end; margin: 2.5rem 4% 0 0; }

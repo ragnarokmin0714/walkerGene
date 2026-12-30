@@ -69,6 +69,22 @@
       1600
     ]
   },
+  "draft-logo-red": {
+    "width": 960,
+    "height": 694,
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "draft-logo-white": {
+    "width": 960,
+    "height": 694,
+    "widths": [
+      480,
+      960
+    ]
+  },
   "draft-red": {
     "width": 1280,
     "height": 800,

@@ -1,4 +1,4 @@
-/* 兩張首頁提案共用的：貼在畫面上的背景畫布，和墨漬標誌 */
+/* 兩個首頁提案共用的：貼在畫面上的背景畫布、墨漬標誌，和填字的格子 */
 .draft, .draft > * { position: relative; }
 .draft { font-family: var(--font-draft), var(--han-sans), sans-serif; }
 
@@ -15,28 +15,12 @@
   }
 }
 
+/* 貼著左上角，墨點可以潑到留白裡 */
 .draft-logo {
-  position: relative;
-  display: grid;
   flex: none;
-  align-content: center;
-  width: clamp(7rem, 13vw, 11rem);
-  aspect-ratio: 5 / 3;
-  justify-content: center;
-  color: #fff;
-  font: 700 clamp(1.1rem, 2vw, 1.7rem) / 1.05 var(--font-draft), sans-serif;
-  letter-spacing: 0.02em;
-
-  & svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    fill: #0d0b0b;
-  }
-
-  & span { position: relative; }
-  & span:last-child { padding-left: 0.9em; }
-  & b { font-weight: inherit; color: #ffd93b; }
-  & span:last-child b { color: #58c7f3; }
+  width: clamp(8.5rem, 17vw, 14rem);
+  margin: -0.6rem 0 -0.75rem calc(var(--side) * -0.6);
+  /* 圖片載不出來時看到的字 */
+  font: 700 1.5rem / 1.1 var(--font-draft), sans-serif;
+  letter-spacing: 0;
 }

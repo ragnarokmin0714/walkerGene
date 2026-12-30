@@ -99,7 +99,8 @@ export default defineSketch<InkLettersParams>(({ ctx, initial, params, redraw })
   return {
     settle: 0,
     dispose: () => listeners.abort(),
-    update: ({ hit }, previous) => {
+    update: ({ hit, words }, previous) => {
+      if (words.join(' ') !== previous.words.join(' ')) redraw()
       if (hit === previous.hit || !hit) return
 
       const [x, y] = hit.at ?? [0.5, 0.5]
@@ -107,7 +108,7 @@ export default defineSketch<InkLettersParams>(({ ctx, initial, params, redraw })
       scatter([x * canvas.clientWidth, y * canvas.clientHeight], canvas.clientWidth * 0.22)
     },
     frame: ({ width, height, still }, dt) => {
-      const key = `${width}x${height}`
+      const key = `${width}x${height}:${params().words.join(' ')}`
 
       if (!isFontReady) return
       if (key !== laid) {

@@ -5,7 +5,7 @@ const TILTS = [[-5, 2], [4, -3], [-2, 4], [6, 0], [-6, -2], [3, 3], [-3, -4]] as
 
 interface CutLettersProps {
   children: string
-  as?: 'h2' | 'span'
+  as?: 'h1' | 'h2' | 'span'
   className?: string
 }
 

@@ -41,9 +41,9 @@ export default defineShader<InkPhotoParams>(({ pictures, delay = 0, seed = 4 }, 
   let lastHit: InkPhotoParams['hit']
   let touched = false
 
-  const next = (time: number, at = anywhere(), onReveal?: (index: number) => void) => {
+  const next = (time: number, { at = anywhere(), to = (current + 1) % images.length }: { at?: Point, to?: number }, onReveal?: (index: number) => void) => {
     previous = current
-    current = (current + 1) % images.length
+    current = to
     origin = at
     start = time
     onReveal?.(current)
@@ -79,9 +79,9 @@ export default defineShader<InkPhotoParams>(({ pictures, delay = 0, seed = 4 }, 
         if (hit !== lastHit) {
           lastHit = hit
           touched = true
-          if (hit) next(time, hit.at ? [hit.at[0], 1 - hit.at[1]] : undefined, onReveal)
+          if (hit) next(time, { at: hit.at && [hit.at[0], 1 - hit.at[1]], to: hit.to }, onReveal)
         }
-        if (every && !touched && !view.still && time - start > every) next(time, undefined, onReveal)
+        if (every && !touched && !view.still && time - start > every) next(time, {}, onReveal)
 
         gl.uniform1i(uniforms.before, previous ?? current)
         gl.uniform1i(uniforms.after, current)

@@ -1,0 +1,97 @@
+/* 密碼轉盤和登入單 */
+.red-login { display: grid; }
+
+.red-login-title {
+  --out: 3% 0, 100% 14%, 94% 100%, 0 88%;
+  --in: 7% 12%, 95% 23%, 90% 87%, 4% 76%;
+
+  justify-self: end;
+  z-index: 2;
+  width: fit-content;
+  margin: 0 2% -3.5rem 0;
+  font-size: clamp(2.2rem, 6vw, 5.5rem);
+
+  & > * { padding: 0.7em 1em; }
+}
+
+.dial-login {
+  display: grid;
+  grid-template-columns: 58fr 42fr;
+  align-items: center;
+}
+
+.dial-window {
+  --out: 5% 2%, 97% 0, 100% 95%, 0 100%;
+  --in: 8% 5%, 94% 3.5%, 96.5% 92%, 3.5% 96%;
+
+  & > div { aspect-ratio: 1.08; padding: 7% 9%; }
+}
+
+.dial-form {
+  --out: 0 6%, 96% 0, 100% 100%, 6% 94%;
+  --in: 5% 11%, 92% 5%, 95% 94%, 10% 89%;
+
+  z-index: 1;
+  margin: 4rem 0 0 -9%;
+
+  & > div {
+    display: grid;
+    gap: 0.5rem;
+    padding: 4.5rem 14% 4.5rem 19%;
+  }
+
+  & label { font-size: 1.05rem; font-weight: 700; color: var(--sun); }
+
+  & input {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 0.6rem;
+    padding: 0.55rem 0.8rem;
+    border: 3px solid var(--paper);
+    background: #000;
+    color: #fff;
+    font: 700 1.25rem / 1.4 var(--font-jetbrains), var(--han-sans), monospace;
+    letter-spacing: 0.06em;
+  }
+
+  & input:focus-visible { border-color: var(--sun); outline: 3px solid var(--sun); outline-offset: 2px; }
+  & p { font-size: 0.95rem; line-height: 1.6; }
+
+  & button {
+    justify-self: start;
+    margin: 0.6rem 0;
+    padding: 0.7rem 2.4rem;
+    background: var(--sun);
+    clip-path: polygon(5% 0, 100% 8%, 95% 100%, 0 90%);
+    color: #1d1300;
+    cursor: pointer;
+    font-size: 1.3rem;
+    font-weight: 700;
+    transition: rotate 0.15s;
+
+    &:hover { rotate: -3deg; }
+  }
+}
+
+.dial-welcome {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  min-height: clamp(7rem, 14vw, 12rem);
+  padding-top: 1.5rem;
+  text-align: center;
+
+  & .cut-letters {
+    color: var(--sun);
+    font-family: var(--font-poster), var(--han-sans), sans-serif;
+    font-size: clamp(2.4rem, 8vw, 7rem);
+  }
+
+  & p { padding: 0.3rem 1rem; background: var(--coal); font-size: 1.05rem; }
+}
+
+@media (width < 48rem) {
+  .dial-login { grid-template-columns: 1fr; }
+  .dial-form { width: 94%; margin: -1.5rem 0 0 auto; }
+}

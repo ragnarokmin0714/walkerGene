@@ -2,8 +2,8 @@ import type { PictureSource } from '../core/picture'
 
 export interface InkPhotoParams {
   pictures: readonly PictureSource[]
-  /** 換一個新的物件就換下一張；at 是墨從哪裡開始暈（0 到 1，左上角是 0,0） */
-  hit?: { at?: readonly [number, number] }
+  /** 換一個新的物件就換一張；at 是墨從哪裡開始暈（0 到 1，左上角是 0,0），to 是換到第幾張，沒給就是下一張 */
+  hit?: { at?: readonly [number, number], to?: number }
   /** 暈開的是第幾張 */
   onReveal?: (index: number) => void
   /** 晚幾秒開始，讓幾張照片輪流出現 */

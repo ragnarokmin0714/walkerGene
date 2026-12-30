@@ -52,22 +52,22 @@ export const EARLY_WORKS: readonly EarlyWork[] = [
     medium: ['Canvas', 'WebGL', 'CSS'],
     text: {
       'zh-TW': [
-        '作品集的附件裡還留著兩張首頁設計，一張紅、一張白，當年只畫成圖。',
-        '2026 年照著圖把兩張都做成真的網頁，各配上自己才有的特效：紅的敲得碎、寫得上去；白的會下雨、會起霧，腳印跟著你往下走。',
+        '作品集的附件裡還留著兩張首頁設計，〈緋紅構成〉與〈素白行跡〉，當年只畫成圖。',
+        '2026 年照著圖把兩張都做成真的網頁，各配上自己才有的特效，再順著各自的風格補上藝廊、商店、問與答和登入。一個敲得碎、寫得上去；一個會下雨、會起霧，腳印跟著你往下走。',
       ],
       en: [
-        'Two more home page designs sat in the appendix of a portfolio, one red and one white. Back then they were only pictures.',
-        'In 2026 both were built from those pictures, each with effects of its own. The red one can be smashed and written on. The white one rains and fogs over, and footprints walk down with you.',
+        'Two more home page designs sat in the appendix of a portfolio: Crimson Construction and White Traces. Back then they were only pictures.',
+        'In 2026 both were built from those pictures with effects of their own, then given a gallery, a shop, a Q&A and a login page in the same style. One can be smashed and written on. The other rains and fogs over, and footprints walk down with you.',
       ],
       ja: [
-        '作品集の付録に、赤と白、二枚のトップページのデザインが残っていました。当時は絵だけでした。',
-        '2026 年、その絵のとおりに二枚ともウェブページにして、それぞれにしかない動きをつけました。赤は割れて、書ける。白は雨が降り、霧がかかり、足あとが一緒に下りていきます。',
+        '作品集の付録に、「緋の構成」と「白の足跡」、二枚のトップページのデザインが残っていました。当時は絵だけでした。',
+        '2026 年、その絵のとおりに二枚ともウェブページにして、それぞれにしかない動きをつけ、同じ作風でギャラリー、ショップ、Q&A、ログインを足しました。片方は割れて、書ける。もう片方は雨が降り、霧がかかり、足あとが一緒に下りていきます。',
       ],
     },
     relic: 'drafts',
     doors: [
-      { href: '/early/red', text: { 'zh-TW': '打開紅版', en: 'Open the red one', ja: '赤い案を開く' } },
-      { href: '/early/white', text: { 'zh-TW': '打開白版', en: 'Open the white one', ja: '白い案を開く' } },
+      { href: '/early/red', text: { 'zh-TW': '瀏覽〈緋紅構成〉', en: 'View Crimson Construction', ja: '「緋の構成」を見る' } },
+      { href: '/early/white', text: { 'zh-TW': '瀏覽〈素白行跡〉', en: 'View White Traces', ja: '「白の足跡」を見る' } },
     ],
   },
   {

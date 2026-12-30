@@ -24,17 +24,18 @@ export default defineSketch<SmashGlassParams>(({ ctx, initial, params, redraw })
   let pending: SmashGlassParams['hit'] | null = null
   let size: Point = [0, 0]
 
-  const smash = (point: Point) => {
+  const smash = (point: Point, to = (current + 1) % images.length) => {
     if (images.length < 2 || joining) return
 
     if (!still) falling = [...falling.slice(-2), breakPane(images[current], size, point, random)]
-    current = (current + 1) % images.length
+    current = to
     idle = 0
     params().onReveal?.(current)
     redraw()
   }
 
-  const smashAt = ([x, y]: Point = [random.range(0.25, 0.75), random.range(0.25, 0.75)]) => smash([size[0] * x, size[1] * y])
+  const smashAt = ([x, y]: Point = [random.range(0.25, 0.75), random.range(0.25, 0.75)], to?: number) =>
+    smash([size[0] * x, size[1] * y], to)
 
   Promise.all(initial.pictures.map(loadPicture)).then((loaded) => {
     images.push(...loaded)
@@ -47,7 +48,7 @@ export default defineSketch<SmashGlassParams>(({ ctx, initial, params, redraw })
       if (!hit || hit === previous.hit) return
 
       touched = true
-      if (images.length && !joining) smashAt(hit.at)
+      if (images.length && !joining) smashAt(hit.at, hit.to)
       else pending = hit
     },
     frame: (view, dt) => {
@@ -72,10 +73,10 @@ export default defineSketch<SmashGlassParams>(({ ctx, initial, params, redraw })
       }
 
       if (pending) {
-        const { at } = pending
+        const { at, to } = pending
 
         pending = null
-        smashAt(at)
+        smashAt(at, to)
       }
       idle += dt
       if (!touched && !still && idle > RESTLESS) smashAt()

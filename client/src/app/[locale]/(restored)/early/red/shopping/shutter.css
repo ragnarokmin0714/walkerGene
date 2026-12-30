@@ -1,0 +1,177 @@
+/* 鐵捲門：0 是關著，1 是全部捲上去。註冊成數字，瀏覽器才會一格一格補中間的值 */
+@property --open {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.red-shop { display: grid; gap: 1.25rem; padding-top: clamp(1rem, 2vw, 2rem); }
+
+.red-shop-title {
+  --out: 3% 10%, 100% 0, 93% 92%, 0 100%;
+  --in: 7% 22%, 95% 12%, 89% 80%, 4% 86%;
+
+  z-index: 4;
+  width: fit-content;
+  margin: 0 0 -3.2rem -1%;
+  font-size: clamp(1.7rem, 5vw, 4.6rem);
+  pointer-events: none;
+
+  & > * { padding: 0.8em 0.9em; }
+}
+
+.shutter {
+  --bar: 5.4rem;
+
+  position: relative;
+  min-width: 0;
+  overflow: clip;
+  border: solid #17181b;
+  border-width: 0 clamp(0.5rem, 1.4vw, 1.2rem);
+  outline: 4px solid var(--paper);
+  background: radial-gradient(60% 40% at 50% 12%, rgb(255 217 120 / 34%), transparent), #1b1211;
+  transition: --open 1.2s cubic-bezier(0.4, 0, 0.3, 1);
+
+  &[data-pulling] { transition: none; }
+}
+
+/* 門後面的店 */
+.shutter-room { padding: calc(var(--bar) + 4rem) clamp(0.75rem, 3vw, 2.5rem) 2.5rem; }
+
+.shop-shelf {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2.5rem clamp(0.75rem, 2vw, 1.75rem);
+
+  & li {
+    position: relative;
+    grid-column: span 4;
+    padding-bottom: 1rem;
+    border-bottom: 0.7rem solid #6b3d22;
+  }
+
+  & li:nth-child(n + 4) { grid-column: span 3; }
+
+  & a { display: grid; gap: 0.35rem; }
+  & a:hover strong { color: var(--sun); }
+  & strong { font: 400 1.25rem / 1.2 var(--font-poster), sans-serif; }
+  & small { font-size: 0.95rem; line-height: 1.6; }
+
+  & .red-shard {
+    --out: 3% 5%, 100% 0, 97% 95%, 0 100%;
+    --in: 6% 11%, 96% 6%, 93% 89%, 4% 93%;
+
+    aspect-ratio: 1.5;
+  }
+
+  & li:nth-child(even) .red-shard {
+    --out: 0 0, 97% 6%, 100% 100%, 4% 94%;
+    --in: 4% 7%, 93% 12%, 96% 93%, 7% 88%;
+  }
+
+  & .red-shard > span { position: relative; }
+  & img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+
+  /* 用繩子吊著的標籤 */
+  & em {
+    position: absolute;
+    top: -0.8rem;
+    right: 4%;
+    padding: 0.2rem 0.7rem;
+    background: var(--sun);
+    color: #1d1300;
+    font-size: 0.875rem;
+    font-style: normal;
+    font-weight: 700;
+    rotate: 6deg;
+    transform-origin: 90% 0;
+  }
+
+  & li:hover em { animation: tag-swing 0.9s ease-in-out; }
+}
+
+@keyframes tag-swing {
+  25% { rotate: -9deg; }
+  55% { rotate: 15deg; }
+  80% { rotate: 1deg; }
+}
+
+.shutter-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  overflow: clip;
+  background: repeating-linear-gradient(#8d9299 0, #6c7178 0.35rem, #565b62 1.3rem, #33363b 1.55rem, #1c1e21 1.7rem);
+  translate: 0 calc(var(--open) * (var(--bar) + 2.6rem - 100%));
+
+  /* 噴漆：溝裡噴不到 */
+  & p {
+    display: grid;
+    justify-items: center;
+    color: var(--red);
+    font: 400 clamp(3rem, 15vw, 13rem) / 0.95 var(--font-poster), sans-serif;
+    mask: repeating-linear-gradient(#000 0 1.3rem, rgb(0 0 0 / 35%) 1.45rem 1.7rem);
+    rotate: -5deg;
+    user-select: none;
+  }
+
+  & span:last-child { margin-left: 0.6em; }
+}
+
+/* 門的下緣，也是把手 */
+.shutter-handle {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 0 1rem;
+  height: var(--bar);
+  padding: 0 clamp(0.75rem, 3vw, 2rem);
+  border-top: 3px solid var(--sun);
+  background: var(--coal);
+  cursor: grab;
+  text-align: left;
+  touch-action: none;
+
+  &:active { cursor: grabbing; }
+  &:hover strong { color: var(--sun); }
+  &:focus-visible { outline-offset: -6px; }
+  & svg { width: 2rem; height: 2rem; color: var(--sun); }
+  & strong { font-size: 1.3rem; }
+  & small { font-size: 1rem; text-align: right; }
+}
+
+/* 上面那一捲：捲得愈多愈粗 */
+.shutter-roll {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: calc(1.2rem + var(--open) * 1.4rem);
+  background:
+    linear-gradient(rgb(0 0 0 / 55%), rgb(255 255 255 / 30%) 38%, rgb(0 0 0 / 72%)),
+    repeating-linear-gradient(#7b8087 0 0.5rem, #4a4e54 0.55rem 0.7rem) 0 calc(var(--open) * -40rem);
+  box-shadow: 0 0.6rem 1rem rgb(0 0 0 / 55%);
+}
+
+.shop-note { text-align: right; font-size: 1.05rem; }
+
+@media (width < 48rem) {
+  .red-shop-title { margin-bottom: -2rem; }
+  .shutter { --bar: 6rem; }
+  .shutter-handle { grid-template-columns: auto 1fr; align-content: center; }
+  .shutter-handle small { grid-column: 2; text-align: left; }
+  .shutter-room { padding-top: calc(var(--bar) + 4.5rem); }
+
+  /* 排成一列用手指滑：疊成好幾層的話，門會比畫面高，把手就看不到了 */
+  .shop-shelf {
+    display: flex;
+    overflow-x: auto;
+    padding-top: 1rem;
+    scroll-snap-type: x proximity;
+
+    & li { flex: 0 0 76%; scroll-snap-align: start; }
+  }
+}

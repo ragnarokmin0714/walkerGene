@@ -159,7 +159,7 @@
   },
   "drafts": {
     "menu": "Menu of the draft",
-    "neverOpened": "The shop never opened.",
+    "home": "WalkerGene, back to the home page of this work",
     "red": {
       "smash": "Smash it",
       "smashHint": "and see the next one",
@@ -173,7 +173,24 @@
       },
       "wipe": "Wipe it all",
       "pickUp": "Pick up a piece of chalk and draw on the board.",
-      "putBack": "Press again to put it back."
+      "putBack": "Press again to put it back.",
+      "pick": "Photo {number} of {total}: {alt}. Press to smash the one on show and reveal it",
+      "pickHint": "Pick a photo and the one on show shatters.",
+      "shutterUp": "Raise the shutter",
+      "shutterDown": "Lower the shutter",
+      "shutterHint": "Press, or grab it and drag.",
+      "shelf": "Works on the shelves",
+      "notForSale": "Not for sale",
+      "shopNote": "The shop never opened. What is on the shelves is only for looking at.",
+      "questions": "Questions on the board",
+      "chooseQuestion": "Pick a question and the chalk writes the answer here.",
+      "dial": "A lock with eight rings. The code decides where each gap rests",
+      "name": "Name",
+      "code": "Code",
+      "unlock": "Unlock",
+      "loginHint": "Type anything. Change one letter and all eight rings move.",
+      "loginSafe": "This is an exhibit: nothing is sent or stored. Do not type a password you really use.",
+      "welcome": "All eight gaps line up at the top, and the lock is open."
     },
     "white": {
       "reveal": "Photo {number} of {total}: {alt}. Press to let the next one bleed through",
@@ -188,7 +205,23 @@
       "letters": "Drops of ink gather into the words WALKER GENE",
       "lettersHint": "Press to scatter the letters.",
       "again": "{alt}. Press to let it bleed out of the ink again",
-      "shake": "Shake the tree"
+      "shake": "Shake the tree",
+      "pick": "Photo {number} of {total}: {alt}. Press to let the ink spread into it",
+      "pickHint": "Draw one out and the ink brings its colours back.",
+      "pack": "Put it in the envelope",
+      "unpack": "Take it out",
+      "receipt": "Receipt",
+      "receiptEmpty": "Nothing packed yet.",
+      "item": "0",
+      "total": "Total",
+      "count": "{count, plural, one {# item} other {# items}}",
+      "receiptNote": "The shop never opened, so nothing is charged. Follow a name to see the work in the museum.",
+      "slipHint": "Press a slip and the ink spreads from there.",
+      "sign": "Sign",
+      "signName": "Name",
+      "signHint": "Up to 12 characters. Nothing is sent or stored.",
+      "signed": "The ink has gathered into “{name}”. Press it to scatter the letters.",
+      "signature": "Drops of ink gather into “{name}”"
     }
   },
   "data": {
