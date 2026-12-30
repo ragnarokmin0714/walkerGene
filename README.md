@@ -8,11 +8,11 @@ A museum for one person's work: the software I write, the websites I made when I
 |---|---|
 | Entrance | A globe of orbits. Each numbered node leads to one work |
 | Works | A slanted wall of screenshots, filtered by category. Some works can be tried on the page |
-| Early works | Two sites from a front-end course in 2018, restored to look and move as they did then, and two home page designs from the same time, built for the first time in 2026 |
+| Early works | Two sites from a front-end course in 2018, restored to look and move as they did then, and two home page designs from the same time, *Crimson Construction* and *White Traces*, built for the first time in 2026 with four new pages each |
 | Data room | Lines, commits and tests counted from Git, and a studio with one room per project |
-| Effects lab | Nearly a hundred animations in five groups, shown one at a time. Change the seed, move the sliders, copy the code |
+| Effects lab | About a hundred animations in five groups, shown one at a time. Change the seed, move the sliders, copy the code |
 
-The button at the top right switches between six looks. *Night museum* and *Day museum* are the building with its lights off and on. *Signal intercept* and *Satellite tracking* borrow the mood of computer screens in spy films, the first from the 1990s and the second from recent years. *Team board* is cream paper covered in colour-coded panels, with a ticker along the bottom. *Thesis* is black print on white paper: a turning wheel of small print, numbered sections, and a row of pixel travellers walking along the bottom.
+The site opens in the *Thesis* look, black print on white paper: a turning wheel of small print, numbered sections, and a row of pixel travellers walking along the bottom. The button at the top right switches to five others. *Night museum* and *Day museum* are the building with its lights off and on. *Signal intercept* and *Satellite tracking* borrow the mood of computer screens in spy films, the first from the 1990s and the second from recent years. *Team board* is cream paper covered in colour-coded panels, with a ticker along the bottom.
 
 ## Getting started
 
@@ -30,10 +30,12 @@ pnpm dev        # http://localhost:3001
 client/               Next.js static site (TypeScript, Tailwind, shadcn/ui, next-intl)
   messages/           Interface text, one file per language. exhibits/ holds the lab's exhibits
   media/              Original images; `pnpm media` converts them into public/media
-  src/app/            Pages. (museum) is the site itself, (restored) holds the old sites and the two home page designs
+  src/app/            Pages. (museum) is the site itself, (restored) holds the old sites and the two designs
   src/app/looks/      Stylesheets of the looks other than night and day
   src/content/        Works, early works, photos, the lab's groups and their order, statistics
   src/effects/        Effect components. They know nothing about the pages and can be reused elsewhere
+  src/refs/           Single-file pages laid out like the videos some effects came from
+  public/refs/        The older single-file pages, plus the ones built from src/refs
   scripts/            Image and font conversion, CSP, effect comparison
   test/               Unit tests and browser tests
 server/
@@ -54,6 +56,7 @@ Run these in `client/`.
 | `pnpm test:e2e` | Browser tests against `out/`, so build first. With `ALL_BROWSERS=1` they also run in Firefox and WebKit, the engine behind Safari |
 | `pnpm media` | Converts new or changed images in `media/` |
 | `pnpm photos` | Downloads the old sites' photos from Wikimedia Commons, checks each licence, then crops and converts them |
+| `pnpm refs` | Packs each page in `src/refs/` into one HTML file. `pnpm dev` and `pnpm build` do this first |
 | `pnpm fonts` | Rebuilds the Chinese and Japanese font subsets after headings or the Chaser page change |
 | `pnpm share` | Takes a new link preview image of the entrance. Build first |
 | `pnpm effects:compare` | Compares effects with the pages they came from, frame by frame. Only works on a machine that has those pages |
@@ -81,17 +84,23 @@ It reads the local repositories listed in `server/jobs/projects.json` and writes
 4. Write its name, its description and the words drawn in the picture in `messages/exhibits/`, in every language. The name of a new slider goes in `messages/`. Then run `pnpm fonts`. TypeScript or a test reports whatever is missing.
 5. If it was taken from another page, add a case under `scripts/effects/cases/` and run `pnpm effects:compare <name>`.
 
-An effect that belongs to one page only, such as those of the two home page designs, skips steps 3 to 5.
+An effect that belongs to one page only, such as those of the two designs, skips steps 3 to 5.
 
 `core/stage.ts` takes care of size, pixel ratio, pausing and cleaning up, so an engine only draws one frame. When a value eases towards a target, check `view.still`: with animations off, time does not advance and the value has to jump to the target.
 
+## Reference pages
+
+`/refs/index.html` lists the 25 videos behind the lab's effects and links to the page rebuilt from each, so the two can be compared. Four videos repeat earlier ones and share their pages; three are still to do. Nothing in the museum links there, and search engines are told to skip it. The first eleven pages came before the lab. The later ones are laid out like the video but drawn by the same engines as the lab, without React. Brands, accounts and project names are replaced, and the figures are made up.
+
+To add one, create `client/src/refs/<name>/` with an `index.html` and a `page.ts`, mount effects with `mount` from `kit.ts`, list it in `src/refs/index.html` and run `pnpm refs`.
+
 ## Adding a look
 
-1. Add its name to `THEMES` in `client/src/lib/themes.ts`, and its label and description under `nav.looks` in every language.
+1. Add its name to `THEMES` in `client/src/lib/themes.ts`, where the first one is the default, and its label and description under `nav.looks` in every language.
 2. Create `client/src/app/looks/<name>.css` and import it in `globals.css`. Set every colour that the night look sets, both on `:root` and on `.dark`, which marks the display cases. A test compares them. A light look also goes into `LIGHT_THEMES`.
 3. Add its thumbnail to `looks/menu.css`.
 
-Decoration belongs in the stylesheet, which finds components by their `data-slot` attribute. The restored sites and the two home page designs keep their own colours in every look.
+Decoration belongs in the stylesheet, which finds components by their `data-slot` attribute. The restored sites and the two designs keep their own colours in every look.
 
 ## Deployment
 
@@ -105,7 +114,7 @@ Put `client/out/` on any static host.
 
 ## What stays out
 
-- Other people's photos, articles and commercial fonts. The restored sites and the two home page designs use CC0 and public domain photos instead, and their notes say what was replaced.
+- Other people's photos, articles and commercial fonts. The restored sites and the two designs use CC0 and public domain photos instead, and their notes say what was replaced.
 - Names and portraits of the people in the 2018 team project. They appear only as code letters.
 - Titles, logos, stills and on-screen wording from films.
 - Trackers. The site contacts another one only after a visitor presses “Start” on a work.
@@ -113,5 +122,6 @@ Put `client/out/` on any static host.
 ## Credits
 
 - Chinese and Japanese headings use subsets of Noto Serif TC and Noto Serif JP, under the SIL Open Font License 1.1. The licence text is in `client/public/fonts/OFL.txt`.
-- Photos come from Wikimedia Commons, all CC0 or public domain. Authors and sources are listed in `client/src/content/photos.json` and in the notes of each restored site and home page design.
+- The pages in `client/src/refs` embed Inter and JetBrains Mono, also under the SIL Open Font License 1.1.
+- Photos come from Wikimedia Commons, all CC0 or public domain. Authors and sources are listed in `client/src/content/photos.json` and in the notes of each restored site and design.
 - The coastlines on the orbit tracker and the satellite globe come from [Natural Earth](https://www.naturalearthdata.com/), which is in the public domain.
