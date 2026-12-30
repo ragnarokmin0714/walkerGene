@@ -29,15 +29,17 @@ const coverOf = ({ naturalWidth, naturalHeight }: HTMLImageElement, { width, hei
   return ratio < 1 ? [ratio, 1] : [1, 1 / ratio]
 }
 
-export default defineShader<InkPhotoParams>(({ pictures, delay = 0, seed = 4 }, redraw) => {
+export default defineShader<InkPhotoParams>(({ pictures, delay, seed = 4 }, redraw) => {
   const random = createRandom(seed)
   const images: HTMLImageElement[] = []
   const anywhere = (): Point => [random.range(0.25, 0.75), random.range(0.3, 0.7)]
   let current = 0
-  /** 正在被蓋過去的那一張；第一次是白紙 */
-  let previous: number | null = null
+  /** 正在被蓋過去的那一張；null 是白紙 */
+  let previous: number | null = delay === undefined ? 0 : null
   let origin = anywhere()
-  let start = delay
+  /** 現在這一張從什麼時候開始暈；不用等的第一張一開始就暈好了 */
+  const first = delay ?? -SPREAD
+  let start = first
   let lastHit: InkPhotoParams['hit']
   let touched = false
 
@@ -59,16 +61,17 @@ export default defineShader<InkPhotoParams>(({ pictures, delay = 0, seed = 4 }, 
     pixelRatio: (ratio) => Math.min(ratio, 1.5),
     build: (gl) => {
       const locate = createScreenShader(gl, FRAGMENT)
-      const names = ['before', 'after', 'size', 'beforeFit', 'afterFit', 'origin', 'progress', 'blank', 'seed'] as const
+      const names = ['before', 'after', 'size', 'beforeFit', 'afterFit', 'origin', 'progress', 'empty', 'blank', 'seed'] as const
       const uniforms = Object.fromEntries(names.map((name) => [name, locate(name)]))
       let ready = false
 
       return ({ view, time, params: { hit, every, onReveal } }) => {
         if (!images.length) {
-          // 還沒載好之前是一張白紙
+          // 還沒載好：要從白紙暈開的先鋪白紙，其他的讓墊在下面的照片露出來
+          gl.uniform1f(uniforms.empty, previous === null ? 0 : 1)
           gl.uniform1f(uniforms.blank, 1)
           gl.uniform1f(uniforms.progress, -1)
-          start = time + delay
+          start = time + first
 
           return
         }
@@ -89,6 +92,7 @@ export default defineShader<InkPhotoParams>(({ pictures, delay = 0, seed = 4 }, 
         gl.uniform2f(uniforms.beforeFit, ...coverOf(images[previous ?? current], view))
         gl.uniform2f(uniforms.afterFit, ...coverOf(images[current], view))
         gl.uniform2f(uniforms.origin, ...origin)
+        gl.uniform1f(uniforms.empty, 0)
         gl.uniform1f(uniforms.blank, previous === null ? 1 : 0)
         gl.uniform1f(uniforms.seed, seed + current * 7.3)
         gl.uniform1f(uniforms.progress, view.still ? 1 : clamp((time - start) / SPREAD))

@@ -3,7 +3,7 @@ export const FRAGMENT = `precision highp float;
 varying vec2 v;
 uniform sampler2D before, after;
 uniform vec2 size, beforeFit, afterFit, origin;
-uniform float progress, blank, seed;
+uniform float progress, empty, blank, seed;
 
 float hash(vec2 p) {
   vec3 q = fract(vec3(p.xyx) * .1031);
@@ -30,6 +30,8 @@ float fbm(vec2 p) {
 vec3 grey(vec3 color) { return vec3(pow(dot(color, vec3(.3, .59, .11)), 1.15)); }
 
 void main() {
+  // 照片還沒載好：什麼都不畫，看得到墊在下面的那一張
+  if (empty > .5) { gl_FragColor = vec4(0.); return; }
   vec2 uv = v * .5 + .5;
   vec2 shape = vec2(size.x / size.y, 1.);
   vec2 p = uv * shape;

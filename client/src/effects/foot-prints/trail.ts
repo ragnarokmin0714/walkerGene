@@ -1,3 +1,4 @@
+import { clamp } from '../core/math'
 import type { Point } from '../core/types'
 
 export interface Step {
@@ -7,9 +8,15 @@ export interface Step {
   heading: number
   /** 左腳是 -1，右腳是 1 */
   foot: 1 | -1
+  /** 腳印多長 */
+  length: number
+  /** 在路線的第幾段；小數是那一段走了多少 */
+  at: number
 }
 
 const SAMPLES = 24
+/** 一步跨多遠，是腳印長度的幾倍 */
+const STRIDE = 1.25
 
 /** 通過每一個點的平滑曲線（Catmull–Rom） */
 function curve(points: readonly Point[]): Point[] {
@@ -28,24 +35,37 @@ function curve(points: readonly Point[]): Point[] {
   })
 }
 
-/** 沿著路線每隔一步放一個腳印，左右腳輪流 */
-export function layTrail(path: readonly Point[], width: number, height: number, stride: number): Step[] {
-  const line = curve(path.map(([x, y]): Point => [x * width, y * height]))
+/** 沿著路線一步放一個腳印，左右腳輪流；lengthAt 是走了多遠之後腳印該多長 */
+export function layTrail(path: readonly Point[], lengthAt: (walked: number) => number): Step[] {
+  const line = curve(path)
   const steps: Step[] = []
-  let left = 0
+  let walked = 0
+  let next = lengthAt(0) * STRIDE
 
   line.slice(1).forEach(([x, y], i) => {
     const [fromX, fromY] = line[i]
-    const length = Math.hypot(x - fromX, y - fromY)
+    const distance = Math.hypot(x - fromX, y - fromY)
     const heading = Math.atan2(x - fromX, fromY - y)
 
-    for (; left <= length; left += stride) {
-      const k = length ? left / length : 0
+    while (distance && next <= walked + distance) {
+      const k = (next - walked) / distance
+      const length = lengthAt(next)
 
-      steps.push({ x: fromX + (x - fromX) * k, y: fromY + (y - fromY) * k, heading, foot: steps.length % 2 ? 1 : -1 })
+      steps.push({
+        x: fromX + (x - fromX) * k, y: fromY + (y - fromY) * k,
+        heading, foot: steps.length % 2 ? 1 : -1, length, at: (i + k) / SAMPLES,
+      })
+      next += length * STRIDE
     }
-    left -= length
+    walked += distance
   })
 
   return steps
 }
+
+/** 走近之後的腳印多長；窄的畫面小一點 */
+export const footLength = (width: number, size = 54) => size * clamp(width / 1280, 0.56, 1)
+
+/** 會踩到不能踩的東西嗎 */
+export const isDry = (dry: readonly DOMRect[], { x, y }: Pick<Step, 'x' | 'y'>, margin: number) => dry.some(({ left, right, top, bottom }) => (
+  x > left - margin && x < right + margin && y > top - margin && y < bottom + margin))

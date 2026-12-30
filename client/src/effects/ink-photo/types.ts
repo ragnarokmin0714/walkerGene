@@ -6,7 +6,7 @@ export interface InkPhotoParams {
   hit?: { at?: readonly [number, number], to?: number }
   /** 暈開的是第幾張 */
   onReveal?: (index: number) => void
-  /** 晚幾秒開始，讓幾張照片輪流出現 */
+  /** 第一張幾秒後才從白紙上暈開，讓幾張照片輪流出現；沒給就一開始就在 */
   delay?: number
   /** 沒有人點的時候，每隔幾秒自己換一張；沒給就不換 */
   every?: number

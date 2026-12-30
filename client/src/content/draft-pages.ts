@@ -1,6 +1,6 @@
 import type { DraftLook } from './drafts'
 import type { PhotoId } from './photos'
-import type { FootPrintsParams } from '../effects/foot-prints/types'
+import type { FootPrintsParams, Road } from '../effects/foot-prints/types'
 import type { Localized } from '../i18n/routing'
 
 /** 首頁以外的四頁，順序和選單一樣，也是網址的最後一段 */
@@ -75,8 +75,30 @@ export const GALLERY_PHOTOS = {
   ],
 } as const satisfies Record<DraftLook, readonly PhotoId[]>
 
-/** 素白行跡四個分頁的腳印：每一頁走不同的路，一樣從選單走到底 */
-export const PAGE_TRAILS: Readonly<Record<DraftPage, FootPrintsParams>> = {
+/** 素白行跡每一頁的光路；從自己的籤頁出發，所以五條都不一樣。數字是離籤頁幾個頁寬 */
+export const LIGHT_ROADS: Readonly<Record<DraftPage | 'home', Road>> = {
+  // 停在關於的前面，文字才不會跨在路的邊上
+  home: {
+    wall: 'left',
+    wide: [[0.2, 0.66], [0.62, 1], [1.04, 1.36], [1.4, 1.68]],
+    narrow: [[0.24, 1.1], [1.5, 2.3], [2.7, 3.4], [3.8, 4.5], [4.8, 5.4], [6, 6.5]],
+  },
+  gallery: { wall: 'right', wide: [[0.1, 0.24], [0.26, 0.46], [0.5, 0.7]], narrow: [[0.3, 0.9], [1.2, 1.9], [2.2, 2.9]], repeats: true },
+  shopping: { wall: 'left', wide: [[0.12, 0.34], [0.42, 0.68]], narrow: [[0.3, 1.1], [1.5, 2.3], [2.7, 3.5]], repeats: true },
+  qa: { wall: 'right', wide: [[0.06, 0.16], [0.2, 0.34], [0.38, 0.54]], narrow: [[0.2, 0.7], [1, 1.5], [1.8, 2.3]], repeats: true },
+  login: { wall: 'right', wide: [[0.08, 0.24], [0.3, 0.62]], narrow: [[0.2, 0.8], [1.1, 1.8]], repeats: true },
+}
+
+/** 白紙那個版本的腳印：佔整頁的比例，一樣從選單走到底，碰到文字就跳過去。手機排成一欄，走另一條 */
+export const FOOT_PATHS: Readonly<Record<DraftPage | 'home', FootPrintsParams>> = {
+  home: {
+    path: [
+      [0.33, 0.035], [0.24, 0.075], [0.08, 0.12], [0.3, 0.27], [0.5, 0.315], [0.72, 0.345], [0.93, 0.42], [0.95, 0.58],
+      [0.8, 0.66], [0.4, 0.72], [0.29, 0.77], [0.31, 0.86], [0.62, 0.872], [0.95, 0.885], [0.95, 0.99],
+    ],
+    avoid: '.white-title, .white-hint, .white-about li, .white-about p, .ink-word button',
+    narrow: [[0.8, 0.06], [0.2, 0.1], [0.06, 0.2], [0.5, 0.3], [0.95, 0.36], [0.9, 0.5], [0.1, 0.56], [0.05, 0.7], [0.9, 0.76], [0.94, 0.9]],
+  },
   gallery: {
     path: [[0.3, 0.05], [0.12, 0.2], [0.05, 0.45], [0.16, 0.7], [0.5, 0.94], [0.95, 0.97]],
     avoid: '.white-title, .white-hint, .ink-sheets button',
