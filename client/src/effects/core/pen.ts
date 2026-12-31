@@ -188,14 +188,24 @@ function createShapes(ctx: CanvasRenderingContext2D) {
 
 /** 把常用的畫法包成一組，每個特效帶自己的預設字型與顏色 */
 export function createPen(ctx: CanvasRenderingContext2D, defaults: PenDefaults) {
-  const text = (value: string, x: number, y: number, style: TextStyle = {}) => {
-    const { size = defaults.size, color = defaults.color, align = 'left' } = style
-    const { weight = defaults.weight ?? 400, font = defaults.font } = style
-
+  const setFont = ({ size = defaults.size, weight = defaults.weight ?? 400, font = defaults.font }: TextStyle) => {
     ctx.font = `${weight} ${size}px ${font}`
+  }
+
+  const text = (value: string, x: number, y: number, style: TextStyle = {}) => {
+    const { color = defaults.color, align = 'left' } = style
+
+    setFont(style)
     ctx.textAlign = align
     ctx.fillStyle = color
     ctx.fillText(value, x, y)
+  }
+
+  /** 這段字會有多寬 */
+  const widthOf = (value: string, style: TextStyle = {}): number => {
+    setFont(style)
+
+    return ctx.measureText(value).width
   }
 
   const glow = (x: number, y: number, radius: number, color: string, alpha = 1) => {
@@ -212,7 +222,7 @@ export function createPen(ctx: CanvasRenderingContext2D, defaults: PenDefaults) 
     ctx.globalAlpha = before
   }
 
-  return { ctx, font: defaults.font, text, glow, ...createLines(ctx), ...createShapes(ctx) }
+  return { ctx, font: defaults.font, text, widthOf, glow, ...createLines(ctx), ...createShapes(ctx) }
 }
 
 export type Pen = ReturnType<typeof createPen>

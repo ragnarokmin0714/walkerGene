@@ -417,7 +417,12 @@
       "bulk": "How common big trades are",
       "fee": "Cost per trade, %",
       "keep": "Notes kept",
-      "surprise": "How often big news comes"
+      "surprise": "How often big news comes",
+      "gap": "How far away the line is",
+      "boast": "Confidence (negative is too modest)",
+      "open": "How different a view can be",
+      "light": "Where the light comes from",
+      "cards": "Cards"
     }
   },
   "footer": {

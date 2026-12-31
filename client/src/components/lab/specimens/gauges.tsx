@@ -1,5 +1,5 @@
 import {
-  Cable, CalendarClock, Contrast, DraftingCompass, FolderTree, Hand, Hexagon, House, Map, Radar, Satellite,
+  Cable, CalendarClock, CloudSunRain, Contrast, DraftingCompass, FolderTree, Hand, Hexagon, House, Map, Radar, Satellite,
 } from 'lucide-react'
 import { HexMark } from '@/components/site/HexMark'
 import { AerialScan } from '@/effects/aerial-scan'
@@ -8,11 +8,12 @@ import { HalftoneDiff } from '@/effects/halftone-diff'
 import { HexRadar } from '@/effects/hex-radar'
 import { HouseBuild } from '@/effects/house-build'
 import { OrbitTrack } from '@/effects/orbit-track'
+import { OutcomeFan } from '@/effects/outcome-fan'
 import { PalmScan } from '@/effects/palm-scan'
 import { SignalScope } from '@/effects/signal-scope'
 import { TwoClocks } from '@/effects/two-clocks'
 import { WireRing } from '@/effects/wire-ring'
-import { define, PAPER, SPEED, type Displays } from './define'
+import { define, PAPER, SHEET, SPEED, type Displays } from './define'
 import { FILES, FOLDERS, LEDGER, LEDGER_DAYS, ledgerDay } from './samples/site'
 
 const DRAFT = { cursor: 'Walker', project: 'HOUSE 01' }
@@ -115,6 +116,16 @@ export const GAUGES = {
     ],
     params: ({ seed, shift, speed }, { halftoneDiff: { captions } }) => ({
       seed, shift, speed, labels: captions,
+    }),
+  }),
+  outcomeFan: define({
+    icon: CloudSunRain,
+    Effect: OutcomeFan,
+    frame: SHEET,
+    seed: 9,
+    sliders: [{ key: 'nodes', min: 80, max: 420, step: 10, initial: 260, rebuild: true }, SPEED],
+    params: ({ seed, nodes, speed }, { outcomeFan: { captions: { hub, links, outcomes, clues } } }) => ({
+      seed, nodes, speed, hub, links, outcomes: Object.values(outcomes), names: Object.values(clues),
     }),
   }),
 } satisfies Displays

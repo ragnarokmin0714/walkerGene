@@ -12,6 +12,7 @@ export type SliderKey =
   | 'orbits' | 'smoothness' | 'jumps' | 'lean' | 'heat' | 'groups' | 'link' | 'tail' | 'dust' | 'spin'
   | 'tilt' | 'links' | 'spikes' | 'petals' | 'probes' | 'walkers' | 'lead' | 'edge' | 'robots'
   | 'reach' | 'pass' | 'bulk' | 'fee' | 'keep' | 'surprise'
+  | 'gap' | 'boast' | 'open' | 'light' | 'cards'
 export type Values = Partial<Record<SliderKey, number>>
 
 /** 每件展品的名稱、說明與圖上的字，已經是目前的語言 */
@@ -32,6 +33,8 @@ export const SPEED: SliderSpec = { key: 'speed', min: 0, max: 4, step: 0.1, init
 
 /** 線條是深色的特效要襯一張淺色的紙 */
 export const PAPER = 'size-full rounded-lg bg-paper p-5'
+/** 同樣是淺色，但偏冷、偏白，給藍紫色字的那一組 */
+export const SHEET = 'size-full rounded-lg bg-sheet p-5'
 
 export interface Settings {
   /** 沒有用到亂數的特效沒有種子 */

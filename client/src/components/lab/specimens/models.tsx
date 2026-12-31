@@ -1,8 +1,10 @@
 import {
   AudioWaveform, ChartNoAxesColumn, CloudLightning, Copy, Cylinder, DoorOpen, Filter, Footprints, Funnel, Grid3x3, Link2, Magnet,
-  Mountain, Network, Newspaper, Route, Scaling, ScanSearch, Sigma, Signpost, TableProperties, Trophy, Umbrella, Waypoints, Zap,
+  MessagesSquare, Mountain, MountainSnow, Network, Newspaper, Route, Ruler, Scaling, ScanSearch, Sigma, Signpost, Split,
+  TableProperties, Trophy, Umbrella, Waypoints, Zap,
 } from 'lucide-react'
 import { BanditLanes } from '@/effects/bandit-lanes'
+import { BeliefField } from '@/effects/belief-field'
 import { CapitalTree } from '@/effects/capital-tree'
 import { CrowdLattice } from '@/effects/crowd-lattice'
 import { DropHistogram } from '@/effects/drop-histogram'
@@ -24,11 +26,14 @@ import { ParticleFilter } from '@/effects/particle-filter'
 import { PayoffMatrix } from '@/effects/payoff-matrix'
 import { PosteriorFan } from '@/effects/posterior-fan'
 import { RandomWalker } from '@/effects/random-walker'
+import { ReturnSurface } from '@/effects/return-surface'
 import { SignalSieve } from '@/effects/signal-sieve'
+import { StrikePaths } from '@/effects/strike-paths'
 import { TailCloud } from '@/effects/tail-cloud'
+import { TrustCurve } from '@/effects/trust-curve'
 import { WaveletMap } from '@/effects/wavelet-map'
 import { whole } from '@/lib/number'
-import { define, SPEED, type Displays } from './define'
+import { define, SHEET, SPEED, type Displays } from './define'
 import { RANKED } from './samples/market'
 
 /** 尾巴厚度的滑桿往右是越厚；特效的參數相反，2 最厚 */
@@ -316,5 +321,49 @@ export const MODELS = {
     seed: 9,
     sliders: [{ key: 'spread', min: 0.3, max: 2, step: 0.1, initial: 1 }, SPEED],
     params: ({ seed, spread, speed }, { newsBend: { captions } }) => ({ seed, spread, speed, labels: captions }),
+  }),
+  strikePaths: define({
+    icon: Split,
+    Effect: StrikePaths,
+    frame: SHEET,
+    seed: 9,
+    sliders: [
+      { key: 'spread', min: 0.4, max: 2, step: 0.1, initial: 1 },
+      { key: 'gap', min: -1.5, max: 1.5, step: 0.1, initial: 0 },
+      SPEED,
+    ],
+    params: ({ seed, spread, gap, speed }, { strikePaths: { captions } }) => ({ seed, spread, gap, speed, labels: captions }),
+  }),
+  trustCurve: define({
+    icon: Ruler,
+    Effect: TrustCurve,
+    frame: SHEET,
+    seed: 9,
+    sliders: [{ key: 'boast', min: -1, max: 1, step: 0.05, initial: 0.4, rebuild: true }, SPEED],
+    params: ({ seed, boast, speed }, { trustCurve: { captions: { missed, apart, hard, ...labels } } }) => ({
+      seed, lean: boast, speed, labels: { ...labels, parts: [missed, apart, hard] as const },
+    }),
+  }),
+  beliefField: define({
+    icon: MessagesSquare,
+    Effect: BeliefField,
+    frame: SHEET,
+    seed: 9,
+    sliders: [{ key: 'open', min: 0.1, max: 2, step: 0.05, initial: 0.7, rebuild: true }, SPEED],
+    params: ({ seed, open, speed }, { beliefField: { captions } }) => ({
+      seed, reach: open, speed, labels: {
+        belief: captions.belief, round: captions.round, sides: [captions.no, captions.yes] as const,
+        news: [[captions.bad1, captions.bad2], [captions.good1, captions.good2]] as const,
+      },
+    }),
+  }),
+  returnSurface: define({
+    icon: MountainSnow,
+    Effect: ReturnSurface,
+    frame: SHEET,
+    seed: 16,
+    sliders: [{ key: 'fee', min: 0, max: 0.3, step: 0.01, initial: 0.05 }, SPEED],
+    // 滑桿是百分之幾，特效要的是萬分之幾
+    params: ({ seed, fee = 0, speed }, { returnSurface: { captions } }) => ({ seed, fee: fee * 100, speed, labels: captions }),
   }),
 } satisfies Displays

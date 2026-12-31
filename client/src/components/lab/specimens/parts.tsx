@@ -1,11 +1,12 @@
 import {
-  AppWindow, BatteryCharging, BellRing, Bot, CircleGauge, Database, Gauge, GitBranch, Grid3x3, Hash, Keyboard,
+  AppWindow, BatteryCharging, BellRing, Bot, CircleGauge, Database, GalleryThumbnails, Gauge, GitBranch, Grid3x3, Hash, Keyboard,
   LayoutDashboard, LayoutGrid, ListChecks, RectangleEllipsis, Soup, Spade, Split, SquareTerminal, Workflow,
 } from 'lucide-react'
 import { AlertStack } from '@/effects/alert-stack'
 import { AppWipe } from '@/effects/app-wipe'
 import { ArcGauge } from '@/effects/arc-gauge'
 import { BranchGraph } from '@/effects/branch-graph'
+import { CardFlight } from '@/effects/card-flight'
 import { CardLinks } from '@/effects/card-links'
 import { ChargeBar } from '@/effects/charge-bar'
 import { ClassDiagram } from '@/effects/class-diagram'
@@ -222,5 +223,13 @@ export const PARTS = {
     frame: PAPER,
     sliders: [{ key: 'keep', min: 1, max: 9, step: 1, initial: 5, rebuild: true }, SPEED],
     params: ({ seed, keep, speed }, { sortingBowl: { captions } }) => ({ seed, keep, speed, labels: captions }),
+  }),
+  cardFlight: define({
+    icon: GalleryThumbnails,
+    Effect: CardFlight,
+    className: 'rounded-lg bg-sheet',
+    seed: 9,
+    sliders: [{ key: 'cards', min: 9, max: 30, step: 1, initial: 18, rebuild: true }, SPEED],
+    params: ({ seed, cards, speed }) => ({ seed, cards, speed }),
   }),
 } satisfies Displays

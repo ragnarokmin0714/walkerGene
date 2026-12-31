@@ -1,11 +1,13 @@
 import {
-  Atom, AudioLines, BrainCircuit, Compass, Dna, Donut, Droplets, Earth, Fan, Flower2, LoaderPinwheel, Orbit, Ribbon,
+  Atom, AudioLines, Boxes, BrainCircuit, Compass, Dna, Donut, Droplets, Earth, Fan, Flower2, Landmark, LoaderPinwheel, Orbit, Ribbon,
   Shapes, Share2, Shuffle, Sparkles, SunDim, Target, Waves, Wind,
 } from 'lucide-react'
+import { CodeBall } from '@/effects/code-ball'
 import { CompassStar } from '@/effects/compass-star'
 import { ContourCloud } from '@/effects/contour-cloud'
 import { DriftDashes } from '@/effects/drift-dashes'
 import { EchoLines } from '@/effects/echo-lines'
+import { Engraving } from '@/effects/engraving'
 import { FiberBloom } from '@/effects/fiber-bloom'
 import { FiberTorus } from '@/effects/fiber-torus'
 import { FlowLines } from '@/effects/flow-lines'
@@ -24,7 +26,7 @@ import { SparkFlight } from '@/effects/spark-flight'
 import { StrandSwarm } from '@/effects/strand-swarm'
 import { TwistStrands } from '@/effects/twist-strands'
 import { hueToRgb } from '@/lib/color'
-import { define, PAPER, SPEED, type Displays } from './define'
+import { define, PAPER, SHEET, SPEED, type Displays } from './define'
 import { fibersOf, STARS } from './samples/projects'
 import { CITIES, CODE } from './samples/site'
 
@@ -242,5 +244,27 @@ export const FORMS = {
     seed: 5,
     sliders: [SPEED],
     params: ({ seed, speed }, { sharedStars: { captions } }) => ({ seed, speed, stars: STARS, labels: captions }),
+  }),
+  codeBall: define({
+    icon: Boxes,
+    Effect: CodeBall,
+    frame: SHEET,
+    seed: 9,
+    sliders: [{ key: 'nodes', min: 800, max: 8000, step: 100, initial: 5000, rebuild: true }, SPEED],
+    params: ({ seed, nodes, speed }, { codeBall: { captions } }) => ({
+      seed, nodes, speed, labels: { kinds: Object.values(captions.kinds), groups: captions.groups },
+    }),
+  }),
+  engraving: define({
+    icon: Landmark,
+    Effect: Engraving,
+    className: 'rounded-lg',
+    seed: 9,
+    sliders: [
+      { key: 'light', min: -1, max: 1, step: 0.1, initial: -0.5 },
+      { key: 'density', min: 0.6, max: 1.6, step: 0.1, initial: 1 },
+      SPEED,
+    ],
+    params: ({ seed, light, density, speed }) => ({ seed, light, density, speed }),
   }),
 } satisfies Displays

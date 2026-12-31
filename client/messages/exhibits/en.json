@@ -106,6 +106,25 @@
       "users": "Projects using each"
     }
   },
+  "codeBall": {
+    "name": "Ball of code",
+    "text": "A whole project squeezed into one ball. Each dot is a function, a class or a variable; each line is who calls whom, or who belongs where. The ball turns slowly and names pop up on the near side. After a while it is coloured by group instead, and the parts that call each other a lot turn out to sit together. The project and its names are random.",
+    "captions": {
+      "groups": "Largest groups",
+      "kinds": {
+        "function": "Function",
+        "class": "Class",
+        "method": "Method",
+        "module": "Module",
+        "variable": "Variable",
+        "external": "External"
+      }
+    }
+  },
+  "engraving": {
+    "name": "Engraved hall",
+    "text": "A domed lecture hall without a drop of grey. The lines are evenly spaced; dark places are cut thick, light places thin, and the brightest are left out. Move the light and the whole building is cut again."
+  },
   "posteriorFan": {
     "name": "Forecast fan",
     "text": "White dots are measurements, and the blue line is the likeliest path through them. Past “now” there is nothing to go on, so the possible range opens like a fan. The data is simulated.",
@@ -368,6 +387,57 @@
       "good": "Free shipping from tomorrow",
       "bad": "The factory closes for three days",
       "guess": "Most likely {value}"
+    }
+  },
+  "strikePaths": {
+    "name": "Above the line",
+    "text": "At the close, will it be above the line or below? Two hundred and forty possible paths leave from now, and the bars on the right count where they end. The less time is left, the shorter the paths and the surer the answer. The prices are simulated.",
+    "captions": {
+      "past": "Before",
+      "now": "Now",
+      "close": "Close",
+      "strike": "The line",
+      "chance": "{value} end above"
+    }
+  },
+  "trustCurve": {
+    "name": "True to your word",
+    "text": "When someone says “seventy percent sure”, does it happen seventy percent of the time? Every claim goes into one of ten boxes, and each box is checked against what happened. Inside the band means true to your word; people who are too sure get a flatter curve. The questions are random.",
+    "captions": {
+      "said": "How sure they said",
+      "came": "How often it came true",
+      "score": "Error, lower is better",
+      "missed": "Missed by",
+      "apart": "Told apart",
+      "hard": "Hard anyway",
+      "gap": "Off by {value}",
+      "count": "{count} checked"
+    }
+  },
+  "beliefField": {
+    "name": "Field of belief",
+    "text": "Six hundred and sixty people feel good or bad about the same thing and talk each other round. But nobody listens to a view too far from their own. The ringed ones speak loudly; a growing circle is a piece of news. The less difference people can stand, the more camps there are.",
+    "captions": {
+      "belief": "What people think",
+      "no": "Against",
+      "yes": "In favour",
+      "round": "Round {round} / {total}",
+      "bad1": "Two hours in the queue",
+      "bad2": "Prices may go up",
+      "good1": "A friend says it is great",
+      "good2": "Second one half price"
+    }
+  },
+  "returnSurface": {
+    "name": "Landscape of returns",
+    "text": "How many hours should the fast and the slow line cover? All 1,089 pairs are really tried. Good results stand high and bad ones low, which makes a mountain. Each time the days move on, the mountain grows again, and the old peak may no longer be the peak. A to D are the best of each quarter. The prices are simulated.",
+    "captions": {
+      "fast": "FAST LINE, H",
+      "slow": "SLOW LINE, H",
+      "scale": "RETURN",
+      "spread": "All results",
+      "best": "BEST PAIR",
+      "window": "Window {window} / {total}"
     }
   },
   "glowArea": {
@@ -692,6 +762,10 @@
       "heap": "{count} thrown out"
     }
   },
+  "cardFlight": {
+    "name": "Cards take off",
+    "text": "A tidy grid comes loose, turns into rows sliding past each other, then flies into two rings around a small lecture hall and back again. Every picture on the cards is drawn from the seed; none of them is a photo."
+  },
   "housePlan": {
     "name": "Automatic drafting",
     "text": "The cursor draws a two-storey house on its own: walls, doors and windows first, then the dimensions, then six finished sheets."
@@ -748,6 +822,31 @@
       "left": "Original",
       "right": "Reprint",
       "diff": "Gap in each column"
+    }
+  },
+  "outcomeFan": {
+    "name": "Fan of clues",
+    "text": "Tomorrow’s weather has six possible answers, and each one holds a big bundle of clues. When its turn comes, its lines light up one by one; the same clue often points to several answers. The bar below shows what kinds of clues they are. The data is random.",
+    "captions": {
+      "hub": "Weather station",
+      "links": "{count} clues",
+      "outcomes": {
+        "rain": "Rain",
+        "dry": "No rain",
+        "windy": "Windy",
+        "calm": "Calm",
+        "storm": "Thunder",
+        "quiet": "No thunder"
+      },
+      "clues": {
+        "pressure": "Pressure",
+        "humidity": "Humidity",
+        "cloud": "Clouds",
+        "sea": "Sea heat",
+        "wind": "Wind",
+        "radar": "Radar",
+        "knee": "Grandma’s knee"
+      }
     }
   }
 }
