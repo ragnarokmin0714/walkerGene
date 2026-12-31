@@ -91,7 +91,7 @@ An effect that belongs to one page only, such as those of the two designs and of
 
 ## Reference pages
 
-`/refs/index.html` lists the 25 videos behind the lab's effects and links to the page rebuilt from each, so the two can be compared. Four videos repeat earlier ones and share their pages; three are still to do. Nothing in the museum links there, and search engines are told to skip it. The first eleven pages came before the lab. The later ones are laid out like the video but drawn by the same engines as the lab, without React. Brands, accounts and project names are replaced, and the figures are made up.
+`/refs/index.html` lists the 26 videos behind the lab's effects and links to the page rebuilt from each, so the two can be compared. Four videos repeat earlier ones and share their pages; one is still to do. Nothing in the museum links there, and search engines are told to skip it. The first eleven pages came before the lab. The later ones are laid out like the video but drawn by the same engines as the lab, without React. Brands, accounts and project names are replaced, and the figures are made up.
 
 To add one, create `client/src/refs/<name>/` with an `index.html` and a `page.ts`, mount effects with `mount` from `kit.ts`, list it in `src/refs/index.html` and run `pnpm refs`.
 
@@ -123,6 +123,6 @@ Put `client/out/` on any static host.
 ## Credits
 
 - Chinese and Japanese headings use subsets of Noto Serif TC and Noto Serif JP, under the SIL Open Font License 1.1. The licence text is in `client/public/fonts/OFL.txt`.
-- The pages in `client/src/refs` embed Inter and JetBrains Mono, also under the SIL Open Font License 1.1.
+- The pages in `client/src/refs` embed Inter, JetBrains Mono and Instrument Serif, also under the SIL Open Font License 1.1.
 - Photos come from Wikimedia Commons, all CC0 or public domain. Authors and sources are listed in `client/src/content/photos.json` and in the notes of each restored site and design.
 - The coastlines on the orbit tracker and the satellite globe come from [Natural Earth](https://www.naturalearthdata.com/), which is in the public domain.

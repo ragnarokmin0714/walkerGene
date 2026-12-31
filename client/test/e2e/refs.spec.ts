@@ -7,9 +7,9 @@ const names = readdirSync(path.resolve(import.meta.dirname, '../../out/refs'), {
   .filter((entry) => entry.isDirectory())
   .map(({ name }) => name)
 
-test('索引列出二十五支影片，每一條連結都打得開', async ({ page, request }) => {
+test('索引列出二十六支影片，每一條連結都打得開', async ({ page, request }) => {
   await page.goto('/refs/index.html')
-  await expect(page.getByRole('listitem')).toHaveCount(25)
+  await expect(page.getByRole('listitem')).toHaveCount(26)
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex')
 
   const links = await page.getByRole('link').evaluateAll((all) => all.map((link) => (link as HTMLAnchorElement).href))

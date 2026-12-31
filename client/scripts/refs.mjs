@@ -14,8 +14,10 @@ const ROOT = path.resolve(import.meta.dirname, '..')
 const PAGES = path.join(ROOT, 'src/refs')
 const OUT = path.join(ROOT, 'public/refs')
 
-/** 字型寫在頁面裡，授權也要跟著走 */
-const LICENCE = '\n<!-- Fonts: Inter and JetBrains Mono, SIL Open Font License 1.1, https://openfontlicense.org -->'
+/** 字型寫在頁面裡，授權也要跟著走；只列出這一頁真的用到的 */
+const FONTS = ['Inter', 'JetBrains Mono', 'Instrument Serif']
+const licenceFor = (html) =>
+  `\n<!-- Fonts: ${FONTS.filter((name) => html.includes(name)).join(', ')}, SIL Open Font License 1.1, https://openfontlicense.org -->`
 
 const escapeScript = (code) => code.replaceAll('</script', '<\\/script')
 
@@ -37,7 +39,7 @@ function inline({ output }) {
   if (!html.includes('<head>')) throw new Error('頁面沒有 <head>')
   if (/(?:src|href)="\.?\/assets/.test(html)) throw new Error('還有檔案沒有寫進 HTML')
 
-  return html.replace('<head>', `<head>${LICENCE}`)
+  return html.replace('<head>', `<head>${licenceFor(html)}`)
 }
 
 async function bundle(name) {

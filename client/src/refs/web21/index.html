@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Swarm desk in daylight</title>
+</head>
+<body>
+<div class="window">
+  <div class="bar"><span aria-hidden="true"><i></i><i></i><i></i></span><p><b>murmur</b> — two thousand opinions, one desk</p><small>paper money only</small></div>
+  <header>
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <h1>MURMUR <small>swarm desk · demo</small></h1>
+    <dl id="figures"></dl>
+    <p class="lamp">Prices <b id="ping"></b></p>
+    <p class="lamp pink">Swarm <b>2,000 agents</b></p>
+    <time id="clock"></time>
+  </header>
+  <div class="tape"><b>Fills</b><div class="marquee" id="tape"></div></div>
+
+  <main>
+    <div class="left">
+      <article class="portfolio">
+        <h2>Portfolio <i>paper account</i> <em class="good">live</em></h2>
+        <div class="total"><p>All-time P&amp;L</p><strong id="total"></strong></div>
+        <ul class="notes" id="notes"></ul>
+        <svg class="donut" viewBox="0 0 120 120" role="img" aria-label="Win rate as a ring"><g id="donut"></g><text x="60" y="60" id="rate"></text><text x="60" y="76" class="small">win rate</text></svg>
+        <ul class="assets" id="assets"></ul>
+        <svg class="equity" viewBox="0 0 180 130" role="img" aria-label="Equity going up, with drawdowns below"><g id="equity"></g></svg>
+        <dl class="small-figures" id="small"></dl>
+      </article>
+      <article class="trust">
+        <h2>Calibration <i>said vs. came true</i> <em class="good">well calibrated</em></h2>
+        <canvas id="trust" role="img" aria-label="Predicted chance against how often it came true"></canvas>
+      </article>
+      <article class="strike amber">
+        <h2>Dispersion <i>240 paths to the close</i> <em id="chance"></em></h2>
+        <canvas id="strike" role="img" aria-label="Paths that end above or below the line, counted on the right"></canvas>
+      </article>
+    </div>
+
+    <section class="engine">
+      <header>
+        <h2>Code atlas</h2>
+        <span class="select">murmur-core</span>
+        <span class="chip">Dashboard</span>
+        <button type="button" id="reindex">+ Index</button>
+      </header>
+      <div class="atlas">
+        <form class="filters" id="filters">
+          <p><b id="nodes"></b> nodes</p>
+          <fieldset><legend>Colour by</legend><div class="pick"><button type="button" data-by="kind" aria-pressed="true">Type</button><button type="button" data-by="group" aria-pressed="false">Community</button></div></fieldset>
+          <fieldset id="kinds"><legend>Node types</legend></fieldset>
+          <fieldset id="links"><legend>Edge types</legend></fieldset>
+        </form>
+        <div class="ball">
+          <canvas id="ball" role="img" aria-label="Five thousand dots packed into a slowly turning ball"></canvas>
+          <div class="zoom"><button type="button" data-zoom="1.2" aria-label="Zoom in">+</button><button type="button" data-zoom="0.84" aria-label="Zoom out">−</button><button type="button" data-zoom="0">Fit</button></div>
+        </div>
+      </div>
+      <div class="console">
+        <p class="title"><b>Call console</b><span><i class="live">Live</i> streaming <b id="rows"></b> rows</span></p>
+        <table>
+          <thead><tr><th>Time</th><th>Call</th><th>File</th><th>ms</th></tr></thead>
+          <tbody id="calls"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <section class="bench">
+    <h2>Workbench <i>graph and simulation</i></h2>
+    <ol class="steps" id="steps"></ol>
+    <div class="run">
+      <dl class="cards" id="cards"></dl>
+      <h3>Simulation <i>agent field</i></h3>
+      <div class="field"><canvas id="field" role="img" aria-label="Hundreds of agents turning red or green as they convince each other"></canvas></div>
+      <h3>Agent actions <i>live</i></h3>
+      <ul class="actions" id="actions"></ul>
+      <p class="report"><b>Report agent</b> P(up) <strong id="forecast"></strong> <em id="call"></em></p>
+      <pre class="log" id="log" aria-label="System log"></pre>
+    </div>
+    <div class="graph">
+      <h3>Relationship graph</h3>
+      <canvas id="fan" role="img" aria-label="Six outcomes, each tied to a bundle of clues"></canvas>
+      <aside id="card">
+        <h4>Node details</h4>
+        <dl><dt>Name</dt><dd id="node"></dd><dt>Type</dt><dd class="outcome">Outcome</dd><dt>Labels</dt><dd><span>Entity</span> <span class="green">Outcome</span></dd></dl>
+        <p id="summary"></p>
+        <p>Relationships <b id="count"></b></p>
+        <div class="mix" id="mix" aria-hidden="true"></div>
+      </aside>
+      <p class="toast">Memory graph · updating in real time</p>
+    </div>
+  </section>
+  <footer><span class="lamp">Connected</span><span>v0.9 demo</span><span>made-up numbers</span><span>exposure 0.27%</span><span>30 fps</span><b>MURMUR · 2026</b></footer>
+</div>
+<script type="module" src="./page.ts"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Parameter landscape lab</title>
+</head>
+<body>
+<main class="sheet">
+  <svg class="wires" id="wires" viewBox="0 0 1080 1350" aria-hidden="true"></svg>
+
+  <header>
+    <h1>Parameter <b>Landscape</b> Lab</h1>
+    <p>FERN/USD <i>·</i> 1h candles</p>
+    <p class="rule"><strong>Two-average crossover</strong> <span>Long / cash</span> <span class="violet">Rolling backtest · 2h step</span></p>
+  </header>
+  <dl class="price"><dt>Last price</dt><dd id="last"></dd><dt>24h return</dt><dd id="day"></dd></dl>
+  <svg class="pulse" viewBox="0 0 292 26" preserveAspectRatio="none" role="img" aria-label="Volume of the last hours"><g id="pulse"></g></svg>
+
+  <section class="strip">
+    <p class="legend"><b class="dot violet">In-sample</b> <span class="violet">240h</span> <i id="fast-name"></i> <i class="teal" id="slow-name"></i> <b class="dot orange">Out-of-sample</b> <span class="orange">96h</span></p>
+    <svg viewBox="0 0 984 88" preserveAspectRatio="none" role="img" aria-label="Price with a fast and a slow average; the last part is held out"><g id="strip"></g></svg>
+  </section>
+
+  <section class="grid-search">
+    <p class="fast"><b>Fast line</b> <span>2–34h, step 1h</span></p>
+    <p class="slow"><b>Slow line</b> <span>36–100h, step 2h</span></p>
+    <div class="cells fast-cells" id="fast-cells" aria-hidden="true"></div>
+    <div class="cells slow-cells" id="slow-cells" aria-hidden="true"></div>
+    <p class="times"><b>×</b><span>33 × 33</span></p>
+    <div class="cells results" id="results" aria-hidden="true"></div>
+    <p class="pairs"><strong>1,089</strong> <b>pairs</b><br>Grid search<br>5 bps per side</p>
+  </section>
+  <p class="pill formula">Hold = 1 if fast &gt; slow, else 0</p>
+  <p class="pill goal">Objective: best net return</p>
+  <p class="pill window" id="window"></p>
+
+  <section class="surface">
+    <h2 class="dot violet">Net return surface</h2>
+    <canvas id="surface" role="img" aria-label="Every pair of averages as a landscape, with the best of each quarter pinned"></canvas>
+  </section>
+
+  <section class="regions">
+    <h2 class="dot green">Best parameters by region <small>in-sample</small></h2>
+    <table>
+      <thead><tr><th><span class="hidden">Region</span></th><th>Pair</th><th>0</th><th>Net return</th><th>MDD</th></tr></thead>
+      <tbody id="regions"></tbody>
+    </table>
+  </section>
+
+  <section class="cost">
+    <h2 class="dot orange">Cost sensitivity</h2>
+    <p><span id="cost-low"></span><span id="cost-high"></span></p>
+    <svg viewBox="0 0 270 84" role="img" aria-label="Net return of the best pair as trading gets more expensive"><g id="cost"></g></svg>
+    <p class="axis"><i>0</i><i>5</i><i>10</i><i>15</i><i>20</i><i>25</i><i>30</i></p>
+    <p class="axis-name">bps per side</p>
+  </section>
+
+  <div class="chip" aria-hidden="true"><svg viewBox="0 0 40 40"><g fill="none" stroke-width="1.6"><ellipse cx="20" cy="20" rx="15" ry="5.6" stroke="#e9b949"/><ellipse cx="20" cy="20" rx="15" ry="5.6" stroke="#74b98a" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="15" ry="5.6" stroke="#a58ae6" transform="rotate(-60 20 20)"/></g><circle cx="20" cy="20" r="2.6" fill="#fff"/></svg></div>
+  <p class="exam"><b>Out-of-sample test</b><span class="violet">locked pair <i id="locked"></i></span></p>
+  <p class="held orange">Held out · 96h</p>
+
+  <section class="panels">
+    <article class="in">
+      <h2 class="dot violet">In-sample <b id="in-net"></b></h2>
+      <svg viewBox="0 0 470 100" preserveAspectRatio="none" role="img" aria-label="Worth of the best pair while it was being picked"><g id="in-line"></g></svg>
+      <p><span>240h</span><span id="in-trades"></span><b id="in-drop"></b></p>
+    </article>
+    <article class="out">
+      <h2 class="dot orange">Out-of-sample <b id="out-net"></b></h2>
+      <svg viewBox="0 0 470 100" preserveAspectRatio="none" role="img" aria-label="Worth of the same pair on hours it had never seen"><g id="out-line"></g></svg>
+      <p><span>96h</span><span id="out-trades"></span><b id="out-drop"></b></p>
+    </article>
+  </section>
+  <footer>Simulated prices. The pair is picked on the violet part only; the orange part shows what happened next.</footer>
+</main>
+<script type="module" src="./page.ts"></script>
+</body>
+</html>
