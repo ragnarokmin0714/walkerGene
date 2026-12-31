@@ -10,7 +10,7 @@ export interface DraftQuestion {
 export const DRAFT_QUESTIONS: Readonly<Record<DraftLook, Localized<readonly DraftQuestion[]>>> = {
   red: {
     'zh-TW': [
-      { question: '這是以前的網站嗎？', answer: '不是。2018 年只畫了一張首頁的圖，沒有做成網站。首頁是 2026 年照著圖做的，另外四頁圖上沒有，是順著同一種風格新設計的。' },
+      { question: '這是以前的網站嗎？', answer: '不是。2018 年八、九月間只畫了一張首頁的圖，沒有做成網站。首頁是 2026 年照著圖做的，另外四頁圖上沒有，是順著同一種風格新設計的。' },
       { question: '照片是誰拍的？', answer: '圖上原本的照片是別的攝影師的作品，全部換掉了。現在這些取自 Wikimedia Commons，授權是 CC0 或公有領域，作者都列在右上角的「作品說明」裡。' },
       { question: '儀器上的數字是真的嗎？', answer: '是真的。捲到哪裡、滑鼠在哪裡、畫面多大，都是當下量出來的。' },
       { question: '商店什麼時候開？', answer: '不會開。鐵捲門拉得起來，架上是博物館的作品，只能看，不賣。' },
@@ -18,7 +18,7 @@ export const DRAFT_QUESTIONS: Readonly<Record<DraftLook, Localized<readonly Draf
       { question: '黑板上畫的東西會留著嗎？', answer: '不會。拿起下面的粉筆就能畫，離開這一頁就擦掉了。' },
     ],
     en: [
-      { question: 'Is this an old website?', answer: 'No. In 2018 it was one picture of a home page, never a site. The home page was built from that picture in 2026. The other four pages are not in the picture. They are new, designed in the same style.' },
+      { question: 'Is this an old website?', answer: 'No. In August or September 2018 it was one picture of a home page, never a site. The home page was built from that picture in 2026. The other four pages are not in the picture. They are new, designed in the same style.' },
       { question: 'Who took the photos?', answer: 'The photos in the picture were another photographer’s work, so all of them were replaced. These come from Wikimedia Commons under CC0 or in the public domain. The authors are listed in the notes at the top right.' },
       { question: 'Are the numbers on the instruments real?', answer: 'Yes. How far you have scrolled, where your mouse is and how big your screen is are all measured as you look.' },
       { question: 'When does the shop open?', answer: 'It does not. The shutter goes up, and the museum’s works are on the shelves to look at. Nothing is for sale.' },
@@ -26,7 +26,7 @@ export const DRAFT_QUESTIONS: Readonly<Record<DraftLook, Localized<readonly Draf
       { question: 'Will my chalk drawing stay?', answer: 'No. Pick up the chalk below and draw. It is wiped when you leave the page.' },
     ],
     ja: [
-      { question: 'これは昔のサイトですか？', answer: 'いいえ。2018 年に描いたのはトップページの絵一枚だけで、サイトにはなりませんでした。トップページは 2026 年に絵のとおりに作り、残りの四ページは絵にないので、同じ作風で新しくデザインしました。' },
+      { question: 'これは昔のサイトですか？', answer: 'いいえ。2018 年の 8〜9 月ごろに描いたのはトップページの絵一枚だけで、サイトにはなりませんでした。トップページは 2026 年に絵のとおりに作り、残りの四ページは絵にないので、同じ作風で新しくデザインしました。' },
       { question: '写真は誰が撮ったものですか？', answer: '絵にあった写真は別の写真家の作品だったので、すべて替えました。いまの写真は Wikimedia Commons の CC0 かパブリックドメインのものです。作者は右上の「このページについて」に載せています。' },
       { question: '計器の数字は本物ですか？', answer: '本物です。スクロールした位置、マウスの場所、画面の大きさを、その場で測っています。' },
       { question: 'ショップはいつ開きますか？', answer: '開きません。シャッターは上がりますが、棚にあるのは博物館の作品で、見るだけです。売り物ではありません。' },

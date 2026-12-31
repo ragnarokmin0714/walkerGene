@@ -43,5 +43,6 @@
 .white-gallery .white-title { justify-self: start; margin-top: 3rem; padding-left: 0; }
 
 @media (width < 48rem) {
-  .ink-sheets { grid-area: 3 / 1; padding: 1.5rem 0 0; }
+  /* 上面留兩行的高度給大圖的說明，英文在窄的手機上會折成兩行 */
+  .ink-sheets { grid-area: 3 / 1; padding: 3.75rem 0 0; }
 }
